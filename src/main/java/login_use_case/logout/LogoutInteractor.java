@@ -1,11 +1,13 @@
 package login_use_case.logout;
 
 import login_use_case.change_password.ChangePasswordOutputData;
+import login_use_case.login.LoginInputBoundary;
+import login_use_case.login.LoginInputData;
 
 /**
  * The Logout Interactor.
  */
-public class LogoutInteractor implements LogoutInputBoundary {
+public class LogoutInteractor implements LogoutInputBoundary, LoginInputBoundary {
     private LogoutUserDataAccessInterface userDataAccessObject;
     private LogoutOutputBoundary logoutPresenter;
 
@@ -24,6 +26,11 @@ public class LogoutInteractor implements LogoutInputBoundary {
         LogoutOutputData logoutOutputData = new LogoutOutputData(username);
         // * tell the presenter to prepare a success view.
         logoutPresenter.prepareSuccessView(logoutOutputData);
+
+    }
+
+    @Override
+    public void execute(LoginInputData loginInputData) {
 
     }
 }
