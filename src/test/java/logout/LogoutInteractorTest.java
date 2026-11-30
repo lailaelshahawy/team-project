@@ -36,6 +36,3 @@ public class LogoutInteractorTest {
         assertNull(userRepository.getCurrentUsername());
     }
 }
-
-
-// test already logged out case...
