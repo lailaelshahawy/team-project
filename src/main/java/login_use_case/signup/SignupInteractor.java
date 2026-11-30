@@ -28,16 +28,16 @@ public class SignupInteractor implements login_use_case.signup.SignupInputBounda
             userPresenter.prepareFailView("Passwords don't match.");
         }
         else if ("".equals(signupInputData.getPassword())) {
-            userPresenter.prepareFailView("New password cannot be empty");
+            userPresenter.prepareFailView("New password cannot be empty.");
         }
         else if ("".equals(signupInputData.getUsername())) {
-            userPresenter.prepareFailView("Username cannot be empty");
+            userPresenter.prepareFailView("Username cannot be empty.");
         }
         else if (signupInputData.getUsername().contains(",")) {
-            userPresenter.prepareFailView("Username cannot contain comma");
+            userPresenter.prepareFailView("Username cannot contain commas.");
         }
         else if (signupInputData.getPassword().contains(",")) {
-            userPresenter.prepareFailView("Password cannot contain comma");
+            userPresenter.prepareFailView("Password cannot contain commas.");
         }
         else {
             final User user = userFactory.create(signupInputData.getUsername(),
