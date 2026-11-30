@@ -22,8 +22,9 @@ import java.util.concurrent.ExecutionException;
  */
 public class TriviaView extends JPanel implements PropertyChangeListener {
     private final TriviaViewModel viewModel;
-    private final SubmitTriviaAnswerController submitController;
-    private final ReviewTriviaResultsController reviewController;
+    private StartTriviaQuizController startController;
+    private SubmitTriviaAnswerController submitController;
+    private ReviewTriviaResultsController reviewController;
 
     private final JComboBox<String> category = new JComboBox<>(new String[]{
             "science", "geography", "history", "music", "film_and_tv", "sport_and_leisure",
@@ -42,14 +43,9 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
     private final JTextArea reviewArea = new JTextArea(12, 40);
     private final JScrollPane reviewScroll = new JScrollPane(reviewArea);
 
-    public TriviaView(StartTriviaQuizController startController,
-                      SubmitTriviaAnswerController submitController,
-                      ReviewTriviaResultsController reviewController,
-                      TriviaViewModel viewModel) {
+    public TriviaView(TriviaViewModel viewModel) {
         super(new BorderLayout(8, 8));
         this.viewModel = viewModel;
-        this.submitController = submitController;
-        this.reviewController = reviewController;
         viewModel.addPropertyChangeListener(this);
 
         JPanel settings = new JPanel();
@@ -86,13 +82,13 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
         submitButton.setEnabled(false);
         reviewButton.setEnabled(false);
 
-        startButton.addActionListener(event -> startQuiz(startController));
+        startButton.addActionListener(event -> startQuiz());
         submitButton.addActionListener(event -> submitController.submit(getSelectedAnswer()));
         reviewButton.addActionListener(event -> reviewController.review());
     }
 
     /** The API call is slow, so run it off the Swing thread. */
-    private void startQuiz(StartTriviaQuizController startController) {
+    private void startQuiz() {
         String selectedCategory = (String) category.getSelectedItem();
         String selectedDifficulty = (String) difficulty.getSelectedItem();
         startButton.setEnabled(false);
@@ -118,6 +114,18 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
                 startButton.setEnabled(true);
             }
         }.execute();
+    }
+
+    public void setStartTriviaQuizController(StartTriviaQuizController startController) {
+        this.startController = startController;
+    }
+
+    public void setSubmitTriviaAnswerController(SubmitTriviaAnswerController submitController) {
+        this.submitController = submitController;
+    }
+
+    public void setReviewTriviaResultsController(ReviewTriviaResultsController reviewController) {
+        this.reviewController = reviewController;
     }
 
     private String getSelectedAnswer() {

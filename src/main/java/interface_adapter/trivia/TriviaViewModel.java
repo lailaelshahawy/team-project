@@ -8,6 +8,7 @@ import java.beans.PropertyChangeSupport;
  * Shared by the Start, Submit Answer, and Review Results presenters.
  */
 public class TriviaViewModel {
+    public static final String VIEW_NAME = "trivia";
     public static final String STATE_PROPERTY = "state";
 
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
