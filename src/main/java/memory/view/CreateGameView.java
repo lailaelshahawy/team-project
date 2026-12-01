@@ -1,9 +1,11 @@
+
 package memory.view;
 
 import memory.interface_adapter.create_game.CreateGameController;
 import memory.interface_adapter.create_game.CreateGameViewModel;
 import memory.interface_adapter.create_game.CreateGameViewModelListener;
 import memory.entity.Difficulty;
+import memory.entity.Progress;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,6 +14,7 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
 
     private final CreateGameController createGameController;
     private final CreateGameViewModel createGameViewModel;
+    private final Progress progress;
 
     private Difficulty selectedDifficulty = Difficulty.EASY;
 
@@ -21,13 +24,17 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
 
     private final JButton startButton;
     private final JLabel errorMessageLabel;
+    private final JLabel totalScoreLabel;
+    private final JPanel progressPanel;
 
     public CreateGameView(
             CreateGameController createGameController,
-            CreateGameViewModel createGameViewModel) {
+            CreateGameViewModel createGameViewModel,
+            Progress progress) {
 
         this.createGameController = createGameController;
         this.createGameViewModel = createGameViewModel;
+        this.progress = progress;
 
         this.easyButton = new JToggleButton("Easy (3 × 4)");
         this.mediumButton = new JToggleButton("Medium (4 × 4)");
@@ -35,18 +42,32 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
 
         this.startButton = new JButton("Start Game");
         this.errorMessageLabel = new JLabel(" ");
+        this.totalScoreLabel = new JLabel();
+        this.progressPanel = new JPanel();
 
         createGameViewModel.addListener(this);
 
         initializeView();
         initializeButtonListeners();
+        updateProgress();
+
+        // Refresh statistics whenever this screen becomes visible again.
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentShown(java.awt.event.ComponentEvent e) {
+                updateProgress();
+            }
+        });
     }
 
     private void initializeView() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        JLabel titleLabel = new JLabel("Create Your Game");
+        JLabel titleLabel = new JLabel("Memory Game");
         JLabel difficultyLabel = new JLabel("Select a difficulty:");
+
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 26));
+        totalScoreLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         difficultyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -63,12 +84,21 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         difficultyGroup.add(mediumButton);
         difficultyGroup.add(hardButton);
 
-        // Select Easy by default.
         easyButton.setSelected(true);
 
-        add(Box.createVerticalStrut(40));
-        add(titleLabel);
+        // Progress statistics.
+        progressPanel.setLayout(new GridLayout(0, 3, 15, 8));
+        progressPanel.setMaximumSize(new Dimension(500, 150));
+        progressPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         add(Box.createVerticalStrut(25));
+        add(titleLabel);
+        add(Box.createVerticalStrut(15));
+        add(totalScoreLabel);
+        add(Box.createVerticalStrut(10));
+        add(progressPanel);
+        add(Box.createVerticalStrut(25));
+
         add(difficultyLabel);
         add(Box.createVerticalStrut(15));
         add(easyButton);
@@ -101,10 +131,37 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         );
     }
 
+    private void updateProgress() {
+        totalScoreLabel.setText(
+                "Total Score: " + progress.getTotalScore()
+        );
+
+        progressPanel.removeAll();
+
+        progressPanel.add(new JLabel("Difficulty"));
+        progressPanel.add(new JLabel("Games Won"));
+        progressPanel.add(new JLabel("Games Lost"));
+
+        for (Difficulty difficulty : Difficulty.values()) {
+            progressPanel.add(new JLabel(difficulty.toString()));
+
+            progressPanel.add(new JLabel(
+                    String.valueOf(progress.getGamesWon(difficulty))
+            ));
+
+            progressPanel.add(new JLabel(
+                    String.valueOf(progress.getGamesLost(difficulty))
+            ));
+        }
+
+        revalidate();
+        repaint();
+    }
+
     @Override
     public void createGameViewModelChanged() {
-        errorMessageLabel.setText(createGameViewModel.getErrorMessage());
-
-            // Navigate to MemoryGameView here later.
-        }
+        errorMessageLabel.setText(
+                createGameViewModel.getErrorMessage()
+        );
     }
+}

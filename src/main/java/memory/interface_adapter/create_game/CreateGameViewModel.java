@@ -25,15 +25,6 @@ public class CreateGameViewModel {
         notifyListeners();
     }
 
-    public MemoryGame getMemoryGame() {
-        return memoryGame;
-    }
-
-    public void setMemoryGame(MemoryGame memoryGame) {
-        this.memoryGame = memoryGame;
-        notifyListeners();
-    }
-
     public void addListener(CreateGameViewModelListener listener) {
         listeners.add(listener);
     }

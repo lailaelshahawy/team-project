@@ -6,18 +6,18 @@ import java.util.List;
 
 public class ImageDataAccessObject implements ImageDataAccessInterface {
     private final List<String> images = List.of(
-            "images/cat.png",
-            "images/crab.png",
-            "images/dog.png",
-            "images/fish.png",
-            "images/hamster.png",
-            "images/hedgehog.png",
-            "images/king_julian.png",
-            "images/monkey.png",
-            "images/plankton.png",
-            "images/rabbit.png",
-            "images/seal.png",
-            "images/spider.png"
+            "/images/cat.png",
+            "/images/crab.png",
+            "/images/dog.png",
+            "/images/fish.png",
+            "/images/hamster.png",
+            "/images/hedgehog.png",
+            "/images/king_julian.png",
+            "/images/monkey.png",
+            "/images/plankton.png",
+            "/images/rabbit.png",
+            "/images/seal.png",
+            "/images/spider.png"
     );
 
     @Override

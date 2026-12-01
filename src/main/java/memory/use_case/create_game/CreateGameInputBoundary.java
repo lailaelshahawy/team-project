@@ -1,6 +1,5 @@
 package memory.use_case.create_game;
 
-
 /**
  * Input Boundary for actions which are related to creating a memory game.
  */
