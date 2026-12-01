@@ -7,9 +7,11 @@ import memory.entity.MemoryGame;
  */
 public class CreateGameOutputData {
     private final MemoryGame game;
+    private final String instructions;
 
-    public CreateGameOutputData(MemoryGame game) {
-        this.game = game;
+    public CreateGameOutputData(MemoryGame memoryGame, String instructions) {
+        this.game = memoryGame;
+        this.instructions = instructions;
     }
 
     /**
@@ -18,6 +20,10 @@ public class CreateGameOutputData {
      */
     public MemoryGame getGame() {
         return game;
+    }
+
+    public String getInstructions() {
+        return instructions;
     }
 }
 

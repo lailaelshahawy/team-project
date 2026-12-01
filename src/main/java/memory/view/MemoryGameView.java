@@ -20,13 +20,14 @@ public class MemoryGameView extends JPanel
     private final MemoryGameViewModel memoryGameViewModel;
     private final ViewManagerModel viewManagerModel;
     private final PlayGameController playGameController;
-
     private final JPanel boardPanel;
     private final JLabel mistakesLeftLabel;
     private final JButton endGameButton;
+    private final List<JButton> cardButtons = new java.util.ArrayList<>();
 
     private MemoryGame previousGame;
     private boolean gameOverMessageShown = false;
+    private boolean previewing = true;
 
     /**
      * Creates the view for an active memory game.
@@ -94,6 +95,7 @@ public class MemoryGameView extends JPanel
     private void displayBoard(MemoryGame memoryGame) {
 
         boardPanel.removeAll();
+        cardButtons.clear();
 
         int rows = memoryGame.getDifficulty().getRows();
         int columns = memoryGame.getDifficulty().getColumns();
@@ -119,6 +121,7 @@ public class MemoryGameView extends JPanel
                         new Dimension(100, 120)
                 );
 
+                cardButtons.add(cardButton);
                 updateCardButton(cardButton, card);
 
                 final int rowPosition = rowIndex;
@@ -129,7 +132,7 @@ public class MemoryGameView extends JPanel
                     MemoryGame currentGame =
                             memoryGameViewModel.getMemoryGame();
 
-                    if (currentGame == null || currentGame.isGameOver()) {
+                    if (currentGame == null || currentGame.isGameOver() || previewing) {
                         return;
                     }
 
@@ -184,9 +187,14 @@ public class MemoryGameView extends JPanel
         if (memoryGame != previousGame) {
             previousGame = memoryGame;
             gameOverMessageShown = false;
+            previewing = true;
         }
 
         displayBoard(memoryGame);
+
+        if (previewing) {
+            startPreview();
+        }
 
         SelectionResult selectionResult =
                 memoryGameViewModel.getSelectionResult();
@@ -238,7 +246,7 @@ public class MemoryGameView extends JPanel
 
         String imagePath;
 
-        if (card.isFaceUp() || card.isMatched()) {
+        if (previewing || card.isFaceUp() || card.isMatched()) {
             imagePath = card.getImagePath();
         } else {
             imagePath = "/images/back_of_card.png";
@@ -264,5 +272,53 @@ public class MemoryGameView extends JPanel
             button.setText("");
 
         }
+
+    /**
+     * Starts the card preview phase by revealing all cards for three seconds.
+     * Once the timer expires, ends the preview phase and refreshes the board
+     * to display only face-up and matched cards.
+     */
+    /**
+     * Starts the card preview phase by revealing all cards for three seconds.
+     * Once the timer expires, ends the preview phase and refreshes the board
+     * to display only face-up and matched cards.
+     */
+    private void startPreview() {
+        previewing = true;
+        refreshCards();
+
+        Timer previewTimer = new Timer(3000, event -> {
+            previewing = false;
+            refreshCards();
+        });
+
+        previewTimer.setRepeats(false);
+        previewTimer.start();
     }
+    /**
+     * Refreshes all card buttons to reflect the current state of the game
+     * and the preview phase.
+     */
+    /**
+     * Refreshes all card buttons to reflect the current state of the game
+     * and the preview phase.
+     */
+    private void refreshCards() {
+        MemoryGame memoryGame = memoryGameViewModel.getMemoryGame();
+
+        if (memoryGame == null) {
+            return;
+        }
+
+        List<List<Card>> layout = memoryGame.getBoard().getLayout();
+
+        int index = 0;
+
+        for (List<Card> row : layout) {
+            for (Card card : row) {
+                updateCardButton(cardButtons.get(index), card);
+                index++;
+            }
+        }
+    }}
 

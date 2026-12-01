@@ -12,9 +12,12 @@ public class CreateGameViewModel {
 
     private final List<CreateGameViewModelListener> listeners =
             new ArrayList<>();
-
     private String errorMessage = "";
-    private MemoryGame memoryGame;
+    private final String instructions;
+
+    public CreateGameViewModel(String instructions) {
+        this.instructions = instructions;
+    }
 
     public String getErrorMessage() {
         return errorMessage;
@@ -33,5 +36,9 @@ public class CreateGameViewModel {
         for (CreateGameViewModelListener listener : listeners) {
             listener.createGameViewModelChanged();
         }
+    }
+
+    public String getInstructions(){
+        return instructions;
     }
 }

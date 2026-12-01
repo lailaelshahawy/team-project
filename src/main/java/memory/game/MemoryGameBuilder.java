@@ -21,6 +21,7 @@ import memory.use_case.record_result.RecordResultInteractor;
 
 import memory.view.CreateGameView;
 import memory.view.MemoryGameView;
+import memory.entity.MemoryGame;
 
 import javax.swing.JFrame;
 
@@ -36,7 +37,7 @@ public class MemoryGameBuilder {
 
         // Create the ViewModels.
         CreateGameViewModel createGameViewModel =
-                new CreateGameViewModel();
+                new CreateGameViewModel(MemoryGame.getInstructions());
 
         MemoryGameViewModel memoryGameViewModel =
                 new MemoryGameViewModel();

@@ -18,6 +18,13 @@ public class MemoryGame {
     private Card secondSelectedCard;
     private boolean waitingForMismatch;
     private boolean gameOver;
+    private static final String INSTRUCTIONS =
+            "Match all the card pairs to win. "
+                    + "You have 10 chances to make mistakes, and any unused "
+                    + "chances will be added to your score. "
+                    + "All cards will be briefly revealed at the beginning "
+                    + "of the game.";
+
 
     public MemoryGame(Difficulty difficulty, Board board) {
         this.gameId = UUID.randomUUID().toString();
@@ -91,6 +98,9 @@ public class MemoryGame {
 
         return SelectionResult.MISMATCH;
     }
+    public static String getInstructions() {
+        return INSTRUCTIONS;
+    }
 
     /**
      * Hides the two cards after an unsuccessful match.
@@ -133,4 +143,5 @@ public class MemoryGame {
     public boolean isGameOver() {
         return gameOver;
     }
+
 }

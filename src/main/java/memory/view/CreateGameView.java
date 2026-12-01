@@ -26,6 +26,7 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
     private final JLabel errorMessageLabel;
     private final JLabel totalScoreLabel;
     private final JPanel progressPanel;
+    private final String instructions;
 
     public CreateGameView(
             CreateGameController createGameController,
@@ -44,6 +45,7 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         this.errorMessageLabel = new JLabel(" ");
         this.totalScoreLabel = new JLabel();
         this.progressPanel = new JPanel();
+        this.instructions = createGameViewModel.getInstructions();
 
         createGameViewModel.addListener(this);
 
@@ -78,6 +80,10 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         errorMessageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        JLabel instructionsLabel = new JLabel(instructions);
+        instructionsLabel.setAlignmentX(CENTER_ALIGNMENT);
+        instructionsLabel.setFont(new Font("Arial", Font.BOLD, 12));
+
         // Group difficulty buttons so only one can be selected.
         ButtonGroup difficultyGroup = new ButtonGroup();
         difficultyGroup.add(easyButton);
@@ -110,6 +116,8 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         add(startButton);
         add(Box.createVerticalStrut(15));
         add(errorMessageLabel);
+        add(Box.createVerticalStrut(25));
+        add(instructionsLabel);
     }
 
     private void initializeButtonListeners() {

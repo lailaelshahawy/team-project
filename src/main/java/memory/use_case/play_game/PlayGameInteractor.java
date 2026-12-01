@@ -3,13 +3,16 @@ package memory.use_case.play_game;
 import memory.entity.MemoryGame;
 import memory.entity.SelectionResult;
 import memory.use_case.record_result.RecordResultInputBoundary;
+import memory.use_case.record_result.RecordResultInputData;
 
 public class PlayGameInteractor implements PlayGameInputBoundary {
 
     private final PlayGameOutputBoundary playGamePresenter;
+    private final RecordResultInputBoundary recordResultInteractor;
 
-    public PlayGameInteractor(PlayGameOutputBoundary playGamePresenter, RecordResultInputBoundary recordGameResultInteractor) {
+    public PlayGameInteractor(PlayGameOutputBoundary playGamePresenter, RecordResultInputBoundary recordResultInteractor) {
         this.playGamePresenter = playGamePresenter;
+        this.recordResultInteractor = recordResultInteractor;
     }
 
     @Override
@@ -21,6 +24,12 @@ public class PlayGameInteractor implements PlayGameInputBoundary {
                 inputData.getRow(),
                 inputData.getColumn()
         );
+
+        if (memoryGame.isGameOver()) {
+            recordResultInteractor.execute(
+                    new RecordResultInputData(memoryGame)
+            );
+        }
 
         PlayGameOutputData outputData =
                 new PlayGameOutputData(memoryGame, result);
