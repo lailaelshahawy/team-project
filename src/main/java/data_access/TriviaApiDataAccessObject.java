@@ -1,6 +1,6 @@
 package data_access;
 
-import entity.TriviaQuestion;
+import entity.trivia_entity.TriviaQuestion;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONException;

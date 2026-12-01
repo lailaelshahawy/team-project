@@ -1,6 +1,6 @@
 package use_case.review_trivia_results;
 
-import entity.TriviaSession;
+import entity.trivia_entity.TriviaSession;
 
 public interface ReviewTriviaResultsDataAccessInterface {
     /**

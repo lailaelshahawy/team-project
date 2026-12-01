@@ -1,15 +1,10 @@
 package login;
 
-import login_data_access.InMemoryUserDataAccessObject;
-import login_entity.UserFactory;
-import login_entity.User;
-import login_use_case.login.*;
-import login_use_case.signup.SignupInputBoundary;
-import login_use_case.signup.SignupInputData;
-import login_use_case.signup.SignupInteractor;
-import login_use_case.signup.SignupUserDataAccessInterface;
+import data_access.login_data_access.InMemoryUserDataAccessObject;
+import entity.login_entity.UserFactory;
+import entity.login_entity.User;
 import org.junit.jupiter.api.Test;
-import signup.SignupInteractorTest;
+import use_case.login_use_case.login.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 

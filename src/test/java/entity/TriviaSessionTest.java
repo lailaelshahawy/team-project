@@ -2,6 +2,9 @@ package entity;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import entity.trivia_entity.TriviaQuestion;
+import entity.trivia_entity.TriviaSession;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;

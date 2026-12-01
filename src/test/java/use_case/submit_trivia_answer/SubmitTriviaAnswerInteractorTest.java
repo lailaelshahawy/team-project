@@ -1,6 +1,6 @@
 package use_case.submit_trivia_answer;
 
-import entity.TriviaSession;
+import entity.trivia_entity.TriviaSession;
 import org.junit.Test;
 import use_case.TriviaTestData;
 

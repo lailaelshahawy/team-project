@@ -1,6 +1,6 @@
 package use_case.review_trivia_results;
 
-import entity.TriviaSession;
+import entity.trivia_entity.TriviaSession;
 import org.junit.Test;
 import use_case.TriviaTestData;
 import use_case.review_trivia_results.ReviewTriviaResultsOutputData.QuestionReview;

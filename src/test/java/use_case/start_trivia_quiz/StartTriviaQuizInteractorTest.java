@@ -1,7 +1,7 @@
 package use_case.start_trivia_quiz;
 
-import entity.TriviaQuestion;
-import entity.TriviaSession;
+import entity.trivia_entity.TriviaQuestion;
+import entity.trivia_entity.TriviaSession;
 import org.junit.Test;
 import use_case.TriviaTestData;
 
