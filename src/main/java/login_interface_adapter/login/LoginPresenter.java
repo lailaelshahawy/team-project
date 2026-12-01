@@ -3,6 +3,7 @@ package login_interface_adapter.login;
 import login_interface_adapter.ViewManagerModel;
 import login_interface_adapter.logged_in.LoggedInState;
 import login_interface_adapter.logged_in.LoggedInViewModel;
+import login_interface_adapter.home.HomeViewModel;
 import login_use_case.login.LoginOutputBoundary;
 import login_use_case.login.LoginOutputData;
 
@@ -35,7 +36,7 @@ public class LoginPresenter implements LoginOutputBoundary {
         this.loginViewModel.notifyStateChanged();
 
         // switch to the logged in view
-        this.viewManagerModel.setState(LoggedInViewModel.VIEW_NAME);
+        this.viewManagerModel.setState(HomeViewModel.VIEW_NAME);
         this.viewManagerModel.notifyViewChanged();
     }
 
