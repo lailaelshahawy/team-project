@@ -30,6 +30,8 @@ import login_view.LoggedInView;
 import login_view.LoginView;
 import login_view.SignupView;
 import login_view.ViewManager;
+import login_interface_adapter.home.HomeViewModel;
+import login_view.HomeView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -53,6 +55,8 @@ public class AppBuilder {
     private LoggedInViewModel loggedInViewModel;
     private LoggedInView loggedInView;
     private LoginView loginView;
+    private HomeViewModel homeViewModel;
+    private HomeView homeView;
 
     public AppBuilder() {
         cardPanel.setLayout(cardLayout);
@@ -76,6 +80,13 @@ public class AppBuilder {
         loggedInViewModel = new LoggedInViewModel();
         loggedInView = new LoggedInView(loggedInViewModel);
         cardPanel.add(loggedInView, LoggedInViewModel.VIEW_NAME);
+        return this;
+    }
+
+    public AppBuilder addHomeView() {
+        homeViewModel = new HomeViewModel();
+        homeView = new HomeView(homeViewModel);
+        cardPanel.add(homeView, HomeViewModel.VIEW_NAME);
         return this;
     }
 
