@@ -1,8 +1,8 @@
 package login_interface_adapter.logout;
 
 import login_interface_adapter.ViewManagerModel;
-import login_interface_adapter.logged_in.LoggedInState;
-import login_interface_adapter.logged_in.LoggedInViewModel;
+import login_interface_adapter.home.HomeState;
+import login_interface_adapter.home.HomeViewModel;
 import login_interface_adapter.login.LoginState;
 import login_interface_adapter.login.LoginViewModel;
 import login_use_case.logout.LogoutOutputBoundary;
@@ -13,15 +13,15 @@ import login_use_case.logout.LogoutOutputData;
  */
 public class LogoutPresenter implements LogoutOutputBoundary {
 
-    private LoggedInViewModel loggedInViewModel;
+    private HomeViewModel homeViewModel;
     private ViewManagerModel viewManagerModel;
     private LoginViewModel loginViewModel;
 
     public LogoutPresenter(ViewManagerModel viewManagerModel,
-                          LoggedInViewModel loggedInViewModel,
+                           HomeViewModel homeViewModel,
                            LoginViewModel loginViewModel) {
         this.viewManagerModel = viewManagerModel;
-        this.loggedInViewModel = loggedInViewModel;
+        this.homeViewModel = homeViewModel;
         this.loginViewModel = loginViewModel;    }
 
     @Override
@@ -29,16 +29,16 @@ public class LogoutPresenter implements LogoutOutputBoundary {
         // We need to switch to the login view, which should have
         // an empty username and password.
 
-        // We also need to set the username in the LoggedInState to
+        // We also need to set the username in the HomeState to
         // the empty string.
 
-        // have prepareSuccessView update the LoggedInState
-        // 1. get the LoggedInState out of the appropriate View Model,
-        final LoggedInState loggedInState = loggedInViewModel.getState();
+        // have prepareSuccessView update the HomeState
+        // 1. get the HomeState out of the appropriate View Model,
+        final HomeState homeState = homeViewModel.getState();
         // 2. set the username in the state to the empty string
-        loggedInState.setUsername(response.getUsername());
+        homeState.setUsername(response.getUsername());
         // 3. notify so that the View that is listening is updated.
-        this.loggedInViewModel.notifyStateChanged();
+        this.homeViewModel.notifyStateChanged();
 
         // have prepareSuccessView update the LoginState
         // 1. get the LoginState out of the appropriate View Model,

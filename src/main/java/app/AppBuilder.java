@@ -3,8 +3,8 @@ package app;
 import login_data_access.FileUserDataAccessObject;
 import login_entity.UserFactory;
 import login_interface_adapter.ViewManagerModel;
-import login_interface_adapter.logged_in.ChangePasswordController;
-import login_interface_adapter.logged_in.ChangePasswordPresenter;
+import login_interface_adapter.home.ChangePasswordController;
+import login_interface_adapter.home.ChangePasswordPresenter;
 import login_interface_adapter.logged_in.LoggedInViewModel;
 import login_interface_adapter.login.LoginController;
 import login_interface_adapter.login.LoginPresenter;
@@ -103,7 +103,7 @@ public class AppBuilder {
 
     public AppBuilder addLoginUseCase() {
         final LoginOutputBoundary loginOutputBoundary = new LoginPresenter(viewManagerModel,
-                loggedInViewModel, loginViewModel);
+                homeViewModel, loginViewModel);
         final LoginInputBoundary loginInteractor = new LoginInteractor(
                 userDataAccessObject, loginOutputBoundary);
 
@@ -113,13 +113,13 @@ public class AppBuilder {
     }
 
     public AppBuilder addChangePasswordUseCase() {
-        final ChangePasswordOutputBoundary changePasswordOutputBoundary = new ChangePasswordPresenter(loggedInViewModel);
+        final ChangePasswordOutputBoundary changePasswordOutputBoundary = new ChangePasswordPresenter(homeViewModel);
 
         final ChangePasswordInputBoundary changePasswordInteractor =
                 new ChangePasswordInteractor(userDataAccessObject, changePasswordOutputBoundary, userFactory);
 
         ChangePasswordController changePasswordController = new ChangePasswordController(changePasswordInteractor);
-        loggedInView.setChangePasswordController(changePasswordController);
+        homeView.setChangePasswordController(changePasswordController);
         return this;
     }
 
@@ -129,13 +129,12 @@ public class AppBuilder {
      */
     public AppBuilder addLogoutUseCase() {
         final LogoutOutputBoundary logoutOutputBoundary = new LogoutPresenter(viewManagerModel,
-                loggedInViewModel, loginViewModel);
+                homeViewModel, loginViewModel);
 
         final LogoutInputBoundary logoutInteractor =
                 new LogoutInteractor(userDataAccessObject, logoutOutputBoundary);
 
         final LogoutController logoutController = new LogoutController(logoutInteractor);
-        loggedInView.setLogoutController(logoutController);
         homeView.setLogoutController(logoutController);
         return this;
     }

@@ -1,11 +1,10 @@
 package login_view;
 
-import login_interface_adapter.logged_in.ChangePasswordController;
+import login_interface_adapter.home.ChangePasswordController;
 import login_interface_adapter.logged_in.LoggedInState;
 import login_interface_adapter.logged_in.LoggedInViewModel;
 import login_interface_adapter.logged_in.LoggedInViewModelListener;
 import login_interface_adapter.logout.LogoutController;
-import login_interface_adapter.signup.SignupState;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;

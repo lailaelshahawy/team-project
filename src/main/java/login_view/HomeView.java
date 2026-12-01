@@ -1,8 +1,12 @@
 package login_view;
 
 import login_interface_adapter.home.HomeViewModel;
+import login_interface_adapter.home.HomeState;
+import login_interface_adapter.home.ChangePasswordController;
 import login_interface_adapter.logout.LogoutController;
 
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.*;
         import java.awt.*;
 
@@ -10,9 +14,45 @@ public class HomeView extends JPanel {
 
     private final HomeViewModel homeViewModel;
     private LogoutController logoutController;
+    private ChangePasswordController changePasswordController;
+    private final JLabel passwordErrorField = new JLabel();
+    private final JTextField passwordInputField = new JTextField(15);
+    private final JButton changePasswordButton = new JButton("Change Password");
 
     public HomeView(HomeViewModel homeViewModel) {
         this.homeViewModel = homeViewModel;
+        passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
+
+            private void documentListenerHelper() {
+                final HomeState currentState = homeViewModel.getState();
+                currentState.setPassword(passwordInputField.getText());
+                homeViewModel.setState(currentState);
+            }
+
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                documentListenerHelper();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                documentListenerHelper();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                documentListenerHelper();
+            }
+        });
+
+        changePasswordButton.addActionListener(evt -> {
+            final HomeState currentState = homeViewModel.getState();
+
+            this.changePasswordController.execute(
+                    currentState.getPassword(),
+                    currentState.getUsername()
+            );
+        });
 
         JLabel title = new JLabel("Welcome to BrainMaxxing!");
         JLabel subtitle = new JLabel("What would you like to do today?");
@@ -48,10 +88,21 @@ public class HomeView extends JPanel {
         this.add(progressButton);
         this.add(Box.createVerticalStrut(15));
         this.add(achievementsButton);
+        this.add(Box.createVerticalStrut(20));
+
+        this.add(new JLabel("Enter your new password:"));
+        this.add(passwordInputField);
+        this.add(passwordErrorField);
+        this.add(changePasswordButton);
+
         this.add(Box.createVerticalStrut(30));
         this.add(logoutButton);
     }
     public void setLogoutController(LogoutController logoutController) {
         this.logoutController = logoutController;
+
+    }
+    public void setChangePasswordController(ChangePasswordController changePasswordController) {
+        this.changePasswordController = changePasswordController;
     }
 }
