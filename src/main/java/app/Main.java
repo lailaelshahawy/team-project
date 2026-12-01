@@ -13,6 +13,10 @@ public class Main {
                 .addLoginUseCase()
                 .addLogoutUseCase()
                 .addChangePasswordUseCase()
+                .addTriviaView()
+                .addStartTriviaQuizUseCase()
+                .addSubmitTriviaAnswerUseCase()
+                .addReviewTriviaResultsUseCase()
                 .build();
 
         application.pack();
