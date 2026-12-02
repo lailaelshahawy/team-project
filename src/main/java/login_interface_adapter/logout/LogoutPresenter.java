@@ -45,6 +45,7 @@ public class LogoutPresenter implements LogoutOutputBoundary {
         final LoginState loginState = loginViewModel.getState();
         // 2. set the username in the state to be the username of the user that just logged out,
         loginState.setUsername(response.getUsername());
+        loginState.setPassword("");
         // 3. notify so that the View that is listening is updated.
         loginViewModel.notifyStateChanged();
 
