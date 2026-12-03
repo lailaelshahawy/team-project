@@ -1,7 +1,7 @@
 package use_case.review_trivia_results;
 
-import entity.TriviaQuestion;
-import entity.TriviaSession;
+import entity.trivia_entity.TriviaQuestion;
+import entity.trivia_entity.TriviaSession;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -5,9 +5,119 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/progress_tracker/ViewProgressDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/progress_tracker/ViewProgressDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/data_access/InMemoryTriviaSessionDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/data_access/InMemoryTriviaSessionDataAccessObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/data_access/TriviaApiDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/data_access/TriviaApiDataAccessObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/TriviaQuestion.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/TriviaSession.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_data_access/FileUserDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/data_access/login_data_access/FileUserDataAccessObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_data_access/InMemoryUserDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/data_access/login_data_access/InMemoryUserDataAccessObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/login_entity/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_entity/UserFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/login_entity/UserFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/ViewManagerModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/ViewManagerModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/ViewManagerModelListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/ViewManagerModelListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/logged_in/ChangePasswordController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/logged_in/ChangePasswordController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/logged_in/ChangePasswordPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/logged_in/ChangePasswordPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/logged_in/LoggedInState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/logged_in/LoggedInState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/logged_in/LoggedInViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/logged_in/LoggedInViewModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/logged_in/LoggedInViewModelListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/logged_in/LoggedInViewModelListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/login/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/login/LoginController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/login/LoginPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/login/LoginPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/login/LoginState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/login/LoginState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/login/LoginViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/login/LoginViewModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/login/LoginViewModelListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/login/LoginViewModelListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/logout/LogoutController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/logout/LogoutController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/logout/LogoutPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/logout/LogoutPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/signup/SignupController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/signup/SignupController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/signup/SignupPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/signup/SignupPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/signup/SignupState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/signup/SignupState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/signup/SignupViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/signup/SignupViewModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_interface_adapter/signup/SignupViewModelListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/login_interface_adapter/signup/SignupViewModelListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/change_password/ChangePasswordInputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/change_password/ChangePasswordInputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/change_password/ChangePasswordInputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/change_password/ChangePasswordInputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/change_password/ChangePasswordInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/change_password/ChangePasswordInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/change_password/ChangePasswordOutputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/change_password/ChangePasswordOutputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/change_password/ChangePasswordOutputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/change_password/ChangePasswordOutputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/change_password/ChangePasswordUserDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/change_password/ChangePasswordUserDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/login/LoginInputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/login/LoginInputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/login/LoginInputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/login/LoginInputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/login/LoginInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/login/LoginInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/login/LoginOutputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/login/LoginOutputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/login/LoginOutputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/login/LoginOutputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/login/LoginUserDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/login/LoginUserDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/logout/LogoutInputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/logout/LogoutInputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/logout/LogoutInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/logout/LogoutInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/logout/LogoutOutputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/logout/LogoutOutputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/logout/LogoutOutputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/logout/LogoutOutputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/logout/LogoutUserDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/logout/LogoutUserDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/signup/SignupInputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/signup/SignupInputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/signup/SignupInputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/signup/SignupInputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/signup/SignupInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/signup/SignupInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/signup/SignupOutputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/signup/SignupOutputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/signup/SignupOutputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/signup/SignupOutputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_use_case/signup/SignupUserDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/login_use_case/signup/SignupUserDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_view/LabelTextPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/login_view/LabelTextPanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_view/LoggedInView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/login_view/LoggedInView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_view/LoginView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/login_view/LoginView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_view/SignupView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/login_view/SignupView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/login_view/ViewManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/login_view/ViewManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/data_access/ImageDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/data_access/memory_data_access/MemoryGameImageDataAccessObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/entity/Board.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/memory_entity/Board.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/entity/Card.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/memory_entity/Card.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/entity/Difficulty.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/memory_entity/Difficulty.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/entity/MemoryGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/memory_entity/MemoryGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/entity/Progress.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/memory_entity/Progress.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/entity/SelectionResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/memory_entity/SelectionResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/game/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/game/MemoryGameBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/MemoryGameBuilder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/ViewManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/ViewManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/ViewManagerModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/ViewManagerModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/ViewManagerModelListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/ViewManagerModelListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/create_game/CreateGameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/create_game/CreateGameController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/create_game/CreateGamePresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/create_game/CreateGamePresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/create_game/CreateGameViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/create_game/CreateGameViewModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/create_game/CreateGameViewModelListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/create_game/CreateGameViewModelListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/memory_game/MemoryGameViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/memory_game/MemoryGameViewModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/memory_game/MemoryGameViewModelListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/memory_game/MemoryGameViewModelListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/play_game/PlayGameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/play_game/PlayGameController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/interface_adapter/play_game/PlayGamePresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/memory_interface_adapter/play_game/PlayGamePresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/create_game/CreateGameInputBoundary.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/create_game/CreateGameInputData.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/create_game/CreateGameInteractor.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/create_game/CreateGameOutputBoundary.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/create_game/CreateGameOutputData.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/create_game/ImageDataAccessInterface.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/play_game/PlayGameInputBoundary.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/play_game/PlayGameInputData.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/play_game/PlayGameInteractor.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/play_game/PlayGameOutputBoundary.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/play_game/PlayGameOutputData.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/record_result/RecordResultInputBoundary.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/record_result/RecordResultInputData.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/use_case/record_result/RecordResultInteractor.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/view/CreateGameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/memory_view/CreateGameView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/memory/view/MemoryGameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/memory_view/MemoryGameView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/progress_tracker/ScoreRecord.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ScoreRecord.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/progress_tracker/ViewProgressDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ViewProgressDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/shared/shared_entity/Player.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/shared/shared_interface/Game.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/review_trivia_results/ReviewTriviaResultsDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/review_trivia_results/ReviewTriviaResultsDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/review_trivia_results/ReviewTriviaResultsInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/review_trivia_results/ReviewTriviaResultsInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/start_trivia_quiz/StartTriviaQuizDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/start_trivia_quiz/StartTriviaQuizDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/start_trivia_quiz/StartTriviaQuizInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/start_trivia_quiz/StartTriviaQuizInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/start_trivia_quiz/StartTriviaQuizSessionDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/start_trivia_quiz/StartTriviaQuizSessionDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/submit_trivia_answer/SubmitTriviaAnswerDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/submit_trivia_answer/SubmitTriviaAnswerDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/submit_trivia_answer/SubmitTriviaAnswerInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/submit_trivia_answer/SubmitTriviaAnswerInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/entity/TriviaQuestionTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/entity/TriviaQuestionTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/entity/TriviaSessionTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/entity/TriviaSessionTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/login/LoginInteractorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/login/LoginInteractorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/logout/LogoutInteractorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/logout/LogoutInteractorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/signup/SignupInteractorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/signup/SignupInteractorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/use_case/TriviaTestData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/use_case/TriviaTestData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/use_case/review_trivia_results/ReviewTriviaResultsInteractorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/use_case/review_trivia_results/ReviewTriviaResultsInteractorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/use_case/start_trivia_quiz/StartTriviaQuizInteractorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/use_case/start_trivia_quiz/StartTriviaQuizInteractorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/use_case/submit_trivia_answer/SubmitTriviaAnswerInteractorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/use_case/submit_trivia_answer/SubmitTriviaAnswerInteractorTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,22 +145,22 @@
     &quot;assignee&quot;: &quot;Fatma055&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Misty-Unicorn/team-project.git",
-    "accountId": "73bbc981-8b5f-4567-93a8-8b8862e000cc"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Misty-Unicorn/team-project.git&quot;,
+    &quot;accountId&quot;: &quot;73bbc981-8b5f-4567-93a8-8b8862e000cc&quot;
   },
-  "recentNewPullRequestHead": {
-    "server": {
-      "useHttp": false,
-      "host": "github.com",
-      "port": null,
-      "suffix": null
+  &quot;recentNewPullRequestHead&quot;: {
+    &quot;server&quot;: {
+      &quot;useHttp&quot;: false,
+      &quot;host&quot;: &quot;github.com&quot;,
+      &quot;port&quot;: null,
+      &quot;suffix&quot;: null
     },
-    "owner": "lailaelshahawy",
-    "repository": "team-project"
+    &quot;owner&quot;: &quot;lailaelshahawy&quot;,
+    &quot;repository&quot;: &quot;team-project&quot;
   }
-}]]></component>
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
@@ -125,7 +235,9 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Main.executor": "Run",
+    "Application.MemoryGameDemo.executor": "Run",
     "Application.TriviaDemo.executor": "Run",
+    "Application.app.MemoryGameDemo.executor": "Run",
     "JUnit.LoginInteractorTest.executor": "Run",
     "JUnit.LogoutInteractorTest.executor": "Run",
     "JUnit.SignupInteractorTest.executor": "Run",
@@ -134,10 +246,11 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "chore/project-architecture-setup",
     "git.auto.fetch.suggestion.counter": "1",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/FatamahAlzahra/IdeaProjects/team-project/src/main/java",
+    "last_directory_selection": "C:/Users/alsad/IdeaProjects/team-project/src/main/java/use_case",
+    "last_opened_file_path": "C:/Users/alsad/IdeaProjects/team-project/src/main/java/use_case",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -152,12 +265,63 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\alsad\IdeaProjects\team-project\src\main\java\use_case" />
+      <recent name="C:\Users\alsad\IdeaProjects\team-project\src\main\java\use_case\memory_use_case" />
       <recent name="$PROJECT_DIR$/src/main/java" />
       <recent name="$PROJECT_DIR$/src/main" />
       <recent name="$PROJECT_DIR$/src/login-interface/java" />
     </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="interface_adapter.memory_interface_adapter" />
+    </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.app.MemoryGameDemo">
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="app.Main" />
+      <module name="TeamProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="app.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MemoryGameDemo" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="MemoryGameDemo" />
+      <module name="TeamProject" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TriviaDemo" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="app.TriviaDemo" />
+      <module name="TeamProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="app.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="app.MemoryGameDemo" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="app.MemoryGameDemo" />
+      <module name="TeamProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="app.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="team-project" />
       <method v="2">
@@ -169,6 +333,14 @@
       <option name="filePath" />
       <method v="2" />
     </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.app.MemoryGameDemo" />
+        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.TriviaDemo" />
+        <item itemvalue="Application.MemoryGameDemo" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>

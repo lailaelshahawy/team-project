@@ -1,6 +1,8 @@
 package entity;
 
 import java.util.List;
+
+import entity.trivia_entity.TriviaQuestion;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;

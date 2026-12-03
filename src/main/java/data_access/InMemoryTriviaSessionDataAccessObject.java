@@ -1,6 +1,6 @@
 package data_access;
 
-import entity.TriviaSession;
+import entity.trivia_entity.TriviaSession;
 import use_case.review_trivia_results.ReviewTriviaResultsDataAccessInterface;
 import use_case.start_trivia_quiz.StartTriviaQuizSessionDataAccessInterface;
 import use_case.submit_trivia_answer.SubmitTriviaAnswerDataAccessInterface;

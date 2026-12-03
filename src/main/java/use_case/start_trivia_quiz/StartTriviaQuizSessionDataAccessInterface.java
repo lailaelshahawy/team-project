@@ -1,6 +1,6 @@
 package use_case.start_trivia_quiz;
 
-import entity.TriviaSession;
+import entity.trivia_entity.TriviaSession;
 
 /**
  * Where the Start Trivia Quiz use case stores the quiz it has just created,

@@ -1,13 +1,12 @@
 package logout;
 
-import login_data_access.InMemoryUserDataAccessObject;
-import login_entity.UserFactory;
-import login_entity.User;
-import login_use_case.login.LoginInputBoundary;
-import login_use_case.logout.LogoutInputBoundary;
-import login_use_case.logout.LogoutInteractor;
-import login_use_case.logout.LogoutOutputBoundary;
-import login_use_case.logout.LogoutOutputData;
+import data_access.login_data_access.InMemoryUserDataAccessObject;
+import entity.login_entity.UserFactory;
+import entity.login_entity.User;
+import use_case.login_use_case.logout.LogoutInputBoundary;
+import use_case.login_use_case.logout.LogoutInteractor;
+import use_case.login_use_case.logout.LogoutOutputBoundary;
+import use_case.login_use_case.logout.LogoutOutputData;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,10 +1,10 @@
 package signup;
 
-import login_data_access.InMemoryUserDataAccessObject;
-import login_entity.UserFactory;
-import login_entity.User;
-import login_use_case.signup.*;
+import data_access.login_data_access.InMemoryUserDataAccessObject;
+import entity.login_entity.UserFactory;
+import entity.login_entity.User;
 import org.junit.jupiter.api.Test;
+import use_case.login_use_case.signup.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
