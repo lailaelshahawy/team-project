@@ -1,10 +1,13 @@
 package view.login_view;
 
+import interface_adapter.login_interface_adapter.ViewManagerModel;
 import interface_adapter.login_interface_adapter.logged_in.ChangePasswordController;
 import interface_adapter.login_interface_adapter.logged_in.LoggedInState;
 import interface_adapter.login_interface_adapter.logged_in.LoggedInViewModel;
 import interface_adapter.login_interface_adapter.logged_in.LoggedInViewModelListener;
 import interface_adapter.login_interface_adapter.logout.LogoutController;
+import use_case.progress_tracker.ProgressView;
+import use_case.progress_tracker.ProgressViewModel;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -22,6 +25,10 @@ public class LoggedInView extends JPanel implements ActionListener, LoggedInView
     private final JLabel passwordErrorField = new JLabel();
     private ChangePasswordController changePasswordController = null;
     private LogoutController logoutController;
+    private ProgressViewModel progressViewModel;
+    private ViewManagerModel viewManagerModel;
+    private ProgressView progressView;
+    private final JButton viewProgressButton = new JButton("View Progress");
 
     private final JLabel username;
 
@@ -92,6 +99,20 @@ public class LoggedInView extends JPanel implements ActionListener, LoggedInView
                 }
         );
 
+        buttons.add(viewProgressButton);
+
+        viewProgressButton.addActionListener(evt -> {
+            if (progressViewModel != null && viewManagerModel != null) {
+                String activeUser = loggedInViewModel.getState().getUsername();
+                progressViewModel.getState().setUsername(activeUser);
+                viewManagerModel.setState(ProgressViewModel.VIEW_NAME);
+                viewManagerModel.notifyViewChanged();
+                if (progressView != null) {
+                    progressView.refreshProgress();
+                }
+            }
+        });
+
         this.add(title);
         this.add(usernameInfo);
         this.add(username);
@@ -141,5 +162,16 @@ public class LoggedInView extends JPanel implements ActionListener, LoggedInView
         else {
             JOptionPane.showMessageDialog(this, state.getPasswordError());
         }
+    }
+    public void setProgressViewModel(ProgressViewModel progressViewModel) {
+        this.progressViewModel = progressViewModel;
+    }
+
+    public void setViewManagerModel(ViewManagerModel viewManagerModel) {
+        this.viewManagerModel = viewManagerModel;
+    }
+
+    public void setProgressView(ProgressView progressView) {
+        this.progressView = progressView;
     }
 }

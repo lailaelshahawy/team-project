@@ -2,17 +2,27 @@ package use_case.submit_trivia_answer;
 
 import entity.trivia_entity.TriviaQuestion;
 import entity.trivia_entity.TriviaSession;
+import java.time.LocalDateTime;
+import use_case.progress_tracker.ScoreRecord;
+import use_case.progress_tracker.ViewProgressDataAccessInterface;
+import use_case.login_use_case.login.LoginUserDataAccessInterface;
 
 import java.util.List;
 
 public class SubmitTriviaAnswerInteractor implements SubmitTriviaAnswerInputBoundary {
     private final SubmitTriviaAnswerDataAccessInterface sessionDataAccess;
     private final SubmitTriviaAnswerOutputBoundary presenter;
+    private final LoginUserDataAccessInterface userDataAccess;
+    private final ViewProgressDataAccessInterface progressDataAccess;
 
     public SubmitTriviaAnswerInteractor(SubmitTriviaAnswerDataAccessInterface sessionDataAccess,
-                                        SubmitTriviaAnswerOutputBoundary presenter) {
+                                        SubmitTriviaAnswerOutputBoundary presenter,
+                                        LoginUserDataAccessInterface userDataAccess,
+                                        ViewProgressDataAccessInterface progressDataAccess) {
         this.sessionDataAccess = sessionDataAccess;
         this.presenter = presenter;
+        this.userDataAccess = userDataAccess;
+        this.progressDataAccess = progressDataAccess;
     }
 
     @Override
@@ -37,6 +47,16 @@ public class SubmitTriviaAnswerInteractor implements SubmitTriviaAnswerInputBoun
 
         SubmitTriviaAnswerOutputData output;
         if (session.isComplete()) {
+            String username = userDataAccess.getCurrentUsername();
+            if (username != null && !username.isBlank()) {
+                progressDataAccess.saveScoreRecord(new ScoreRecord(
+                        username,
+                        "Trivia",
+                        session.getScore(),
+                        TriviaSession.QUESTION_COUNT,
+                        LocalDateTime.now()
+                ));
+            }
             output = new SubmitTriviaAnswerOutputData(correct, answered.getCorrectAnswer(),
                     session.getScore(), TriviaSession.QUESTION_COUNT, true,
                     0, "", List.of());

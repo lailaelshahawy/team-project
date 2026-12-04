@@ -6,6 +6,13 @@
   <component name="ChangeListManager">
     <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/app/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/submit_trivia_answer/SubmitTriviaAnswerInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/submit_trivia_answer/SubmitTriviaAnswerInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/login_view/LoggedInView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/login_view/LoggedInView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/use_case/submit_trivia_answer/SubmitTriviaAnswerInteractorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/use_case/submit_trivia_answer/SubmitTriviaAnswerInteractorTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,61 +58,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000073" />
-      <entry key="MS500" value="1.0014904875087505" />
-      <entry key="S2" value="1.1964862143006896" />
-      <entry key="S5" value="1.5215942967649634" />
-      <entry key="S10" value="1.7222151463536821" />
-      <entry key="S30" value="1.9107019837496133" />
-      <entry key="S60" value="2.153965219858442" />
-      <entry key="M2" value="2.9550271312268057" />
-      <entry key="M5" value="5.642186831982341" />
-      <entry key="M10" value="8.39410155339776" />
-      <entry key="M15" value="9.829598290321766" />
-      <entry key="M30" value="11.65828471755587" />
-      <entry key="H1" value="12.75614773340621" />
-      <entry key="H2" value="13.358576610016527" />
-      <entry key="H4" value="13.674248170110078" />
-      <entry key="D1" value="13.944993456360168" />
-      <entry key="W1" value="13.992124229527267" />
+      <entry key="MS100" value="1.0068554338092275" />
+      <entry key="MS500" value="1.5537195267434298" />
+      <entry key="S2" value="3.208617888072509" />
+      <entry key="S5" value="4.607181776835255" />
+      <entry key="S10" value="5.9824281716429075" />
+      <entry key="S30" value="10.607726928016373" />
+      <entry key="S60" value="14.040213036795416" />
+      <entry key="M2" value="16.630739087031035" />
+      <entry key="M5" value="22.226114462804944" />
+      <entry key="M10" value="38.58809902268483" />
+      <entry key="M15" value="53.38336913034079" />
+      <entry key="M30" value="79.61384813858518" />
+      <entry key="H1" value="99.77257019621737" />
+      <entry key="H2" value="112.35576698591721" />
+      <entry key="H4" value="119.39899360444603" />
+      <entry key="D1" value="125.69247121566626" />
+      <entry key="W1" value="126.81218689877201" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.042573430837545E-137" />
-      <entry key="S2" value="5.682332768571787E-35" />
-      <entry key="S5" value="2.003598349722195E-14" />
-      <entry key="S10" value="1.4154851994006138E-7" />
-      <entry key="S30" value="0.005211568425392092" />
-      <entry key="S60" value="0.07219119354458749" />
-      <entry key="M2" value="0.26868418923447557" />
-      <entry key="M5" value="0.5911488436852168" />
-      <entry key="M10" value="0.7688620446381893" />
-      <entry key="M15" value="0.8392646832682549" />
-      <entry key="M30" value="0.9161139029991056" />
-      <entry key="H1" value="0.9571383928142814" />
-      <entry key="H2" value="0.9783344994501018" />
-      <entry key="H4" value="0.9891079311430587" />
-      <entry key="D1" value="0.998176361232997" />
-      <entry key="W1" value="0.9997392763342456" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="4.1527459191E-312" />
+      <entry key="S5" value="2.8011356708342014E-125" />
+      <entry key="S10" value="5.292575621409857E-63" />
+      <entry key="S30" value="1.7426989011010225E-21" />
+      <entry key="S60" value="4.174564529506063E-11" />
+      <entry key="M2" value="6.46108700568725E-6" />
+      <entry key="M5" value="0.008396962926523881" />
+      <entry key="M10" value="0.0916349438070644" />
+      <entry key="M15" value="0.20325476943823195" />
+      <entry key="M30" value="0.4508378527122936" />
+      <entry key="H1" value="0.6714446013725132" />
+      <entry key="H2" value="0.8194172327773631" />
+      <entry key="H4" value="0.9052166772532226" />
+      <entry key="D1" value="0.983540144889269" />
+      <entry key="W1" value="0.9976318337416081" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.008200911590811568" />
-      <entry key="MS500" value="0.3840719141449275" />
-      <entry key="S2" value="0.9815511915564485" />
-      <entry key="S5" value="1.428478274975946" />
-      <entry key="S10" value="1.6742650725527195" />
-      <entry key="S30" value="1.898937218861098" />
-      <entry key="S60" value="2.2132369905175895" />
-      <entry key="M2" value="3.209410984011141" />
-      <entry key="M5" value="6.218664104984068" />
-      <entry key="M10" value="9.151468075173375" />
-      <entry key="M15" value="10.659798937775328" />
-      <entry key="M30" value="12.568988727178871" />
-      <entry key="H1" value="13.710320553559047" />
-      <entry key="H2" value="14.335357197285118" />
-      <entry key="H4" value="14.662560559046613" />
-      <entry key="D1" value="14.943034574617883" />
-      <entry key="W1" value="14.991844119525954" />
+      <entry key="MS100" value="0.9459197521400082" />
+      <entry key="MS500" value="1.533988146625936" />
+      <entry key="S2" value="3.1986766613124407" />
+      <entry key="S5" value="4.601659249489471" />
+      <entry key="S10" value="5.978903660260344" />
+      <entry key="S30" value="10.60561768334064" />
+      <entry key="S60" value="14.038797444358895" />
+      <entry key="M2" value="16.629885998998702" />
+      <entry key="M5" value="22.23325263578703" />
+      <entry key="M10" value="38.67653281876581" />
+      <entry key="M15" value="53.58244932563752" />
+      <entry key="M30" value="80.06039151678567" />
+      <entry key="H1" value="100.44088189012277" />
+      <entry key="H2" value="113.17328457859843" />
+      <entry key="H4" value="120.30316331643277" />
+      <entry key="D1" value="126.67582202598524" />
+      <entry key="W1" value="127.809791302409" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -120,37 +127,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Application.MemoryGameDemo.executor": "Run",
-    "Application.TriviaDemo.executor": "Run",
-    "Application.app.MemoryGameDemo.executor": "Run",
-    "JUnit.LoginInteractorTest.executor": "Run",
-    "JUnit.LogoutInteractorTest.executor": "Run",
-    "JUnit.SignupInteractorTest.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "git.auto.fetch.suggestion.counter": "1",
-    "kotlin-language-version-configured": "true",
-    "last_directory_selection": "C:/Users/alsad/IdeaProjects/team-project/src/main/java/use_case",
-    "last_opened_file_path": "C:/Users/alsad/IdeaProjects/team-project/src/main/java/use_case",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.MemoryGameDemo.executor&quot;: &quot;Run&quot;,
+    &quot;Application.TriviaDemo.executor&quot;: &quot;Run&quot;,
+    &quot;Application.app.MemoryGameDemo.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LoginInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LogoutInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.SignupInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_directory_selection&quot;: &quot;C:/Users/alsad/IdeaProjects/team-project/src/main/java/use_case&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/alsad/IdeaProjects/team-project/src/main/java/use_case&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\alsad\IdeaProjects\team-project\src\main\java\use_case" />
@@ -163,7 +170,7 @@
       <recent name="interface_adapter.memory_interface_adapter" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.app.MemoryGameDemo">
+  <component name="RunManager" selected="Application.Main">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="app.Main" />
       <module name="TeamProject" />
@@ -223,10 +230,10 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.app.MemoryGameDemo" />
         <item itemvalue="Application.Main" />
-        <item itemvalue="Application.TriviaDemo" />
         <item itemvalue="Application.MemoryGameDemo" />
+        <item itemvalue="Application.app.MemoryGameDemo" />
+        <item itemvalue="Application.TriviaDemo" />
       </list>
     </recent_temporary>
   </component>
