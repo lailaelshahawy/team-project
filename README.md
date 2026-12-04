@@ -45,8 +45,9 @@ As a player, I want to create and securely access my account so that my game res
 - Review Trivia Results
 
 ### Memory Challenge — Alsade
-1. Select a memory game difficulty 
-2. Play game on relevant board by flipping cards
+- Select a memory game difficulty 
+- Play game on relevant board by flipping cards
+- Have score recorded
 
 #### Use Case 1: Select a Memory Game Difficulty
 Primary actor: Player
@@ -63,8 +64,8 @@ Main success scenario:
 6. Player is ready to begin playing.
 
 Extensions:
-2a. Player decides not to start a game. System returns to the main menu.
-3a. Player does not select a difficulty. System prompts the player to select one before proceeding.
+2a. Player decides not to start a game (quit). System returns to the main menu.
+3a. Player does not select a difficulty. System is set to easy by default so an easy game would be generated. 
 
 #### Use Case 2: Play a Memory Game
 Primary actor: Player
@@ -104,7 +105,7 @@ Extensions:
 | Team member | Use case | Minimum functionality |
 | :--- | :---: | ---: |
 | Laila | Play Trivia challenge | Player selects a category and difficulty, answers 10 API-based multiple choice questions, and receives a final score with answer review|
-| Alsade | Play Memory challenge | Player can play an easy card matching game on a 3x4 grid and receives a final score with whether they won or lost|
+| Alsade | Play Memory challenge | Player can play an easy card matching game on a 3x4 grid and receives a final message on whether they won or lost|
 | Fatma | Player authentication | Player signs in into the app, player's username and password saved for future login, and user be able to logout anytime with automatic saving |
 | Angela | Progress tracking | Player can view highscores and score history for all games from logged in menu. |
 The MVP will be a Java Swing applications that allows users to register and log in, play a card-matching memory game, API-based trivia quiz game, and memory.view their saved game results. Each team member will use clean architecture to implement the use case they are leading.
@@ -127,7 +128,9 @@ The MVP will be a Java Swing applications that allows users to register and log 
 ### Memory Game Entities (Alsade)
 
 - **MemoryGame:** Represents a card matching game session with game ID, difficulty and score.
-- **Board:** Represents a game board with rows, columns, cards, difficulty.  
+- **Board:** Represents a game board with rows, columns, cards, difficulty.
+- **Card** Represents a game card that can be flipped etc. 
+- **Progress** Tracks the player's overall performance across memory games of different difficulty levels. It maintains the player's total score, as well as the number of games won and lost for each difficulty level 
 
 ### Progress Tracking Entities
 - **ScoreRecord:** Represents a single persisted game score entry for a player, including the username, game name (Trivia or Memory), achieved score, maximum score, and time played (playedAt). Used to build score history and compute per-game high scores.
@@ -141,8 +144,3 @@ The MVP will be a Java Swing applications that allows users to register and log 
 - **Documentation:** https://the-trivia-api.com/docs/
   
 - The Trivia Challenge will use The Trivia API to retrieve multiple-choice questions based on the player's selected category and difficulty level.
-
-- **API Name:** Deck of Cards API
-- **Documentation:** https://www.deckofcardsapi.com/
-  
-- The memory game will use the Deck of Cards API to retrieve the cards that will be displayed for matching. 
