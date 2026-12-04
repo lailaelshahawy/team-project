@@ -35,6 +35,7 @@ import use_case.login_use_case.logout.LogoutOutputBoundary;
 import use_case.login_use_case.signup.SignupInputBoundary;
 import use_case.login_use_case.signup.SignupInteractor;
 import use_case.login_use_case.signup.SignupOutputBoundary;
+import use_case.progress_tracker.*;
 import use_case.review_trivia_results.ReviewTriviaResultsInputBoundary;
 import use_case.review_trivia_results.ReviewTriviaResultsInteractor;
 import use_case.start_trivia_quiz.StartTriviaQuizInputBoundary;
@@ -56,6 +57,10 @@ public class AppBuilder {
     final UserFactory userFactory = new UserFactory();
     final ViewManagerModel viewManagerModel = new ViewManagerModel();
     ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
+    final FileProgressDataAccessObject progressDataAccessObject =
+            new FileProgressDataAccessObject("scores.csv");
+    private ProgressViewModel progressViewModel;
+    private ProgressView progressView;
 
     // set which data access implementation to use, can be any
     // of the classes from the data_access package
@@ -180,7 +185,10 @@ public class AppBuilder {
      */
     public AppBuilder addSubmitTriviaAnswerUseCase() {
         final SubmitTriviaAnswerInputBoundary submitTriviaAnswerInteractor = new SubmitTriviaAnswerInteractor(
-                triviaSessionDataAccessObject, new SubmitTriviaAnswerPresenter(triviaViewModel));
+                triviaSessionDataAccessObject,
+                new SubmitTriviaAnswerPresenter(triviaViewModel),
+                userDataAccessObject,
+                progressDataAccessObject);
 
         triviaView.setSubmitTriviaAnswerController(new SubmitTriviaAnswerController(submitTriviaAnswerInteractor));
         return this;
@@ -195,6 +203,28 @@ public class AppBuilder {
                 triviaSessionDataAccessObject, new ReviewTriviaResultsPresenter(triviaViewModel));
 
         triviaView.setReviewTriviaResultsController(new ReviewTriviaResultsController(reviewTriviaResultsInteractor));
+        return this;
+    }
+
+    public AppBuilder addProgressView() {
+        progressViewModel = new ProgressViewModel();
+        progressView = new ProgressView(progressViewModel, viewManagerModel);
+        cardPanel.add(progressView, ProgressViewModel.VIEW_NAME);
+        return this;
+    }
+
+    public AppBuilder addViewProgressUseCase() {
+        ViewProgressOutputBoundary presenter = new ViewProgressPresenter(progressViewModel);
+        ViewProgressInputBoundary interactor =
+                new ViewProgressInteractor(progressDataAccessObject, presenter);
+        ViewProgressController controller = new ViewProgressController(interactor);
+        progressView.setViewProgressController(controller);
+
+        if (loggedInView != null) {
+            loggedInView.setProgressViewModel(progressViewModel);
+            loggedInView.setViewManagerModel(viewManagerModel);
+            loggedInView.setProgressView(progressView);
+        }
         return this;
     }
 

@@ -106,7 +106,7 @@ Extensions:
 | Laila | Play Trivia challenge | Player selects a category and difficulty, answers 10 API-based multiple choice questions, and receives a final score with answer review|
 | Alsade | Play Memory challenge | Player can play an easy card matching game on a 3x4 grid and receives a final score with whether they won or lost|
 | Fatma | Player authentication | Player signs in into the app, player's username and password saved for future login, and user be able to logout anytime with automatic saving |
-| Angela | Progress tracking | XXX |
+| Angela | Progress tracking | Player can view highscores and score history for all games from logged in menu. |
 The MVP will be a Java Swing applications that allows users to register and log in, play a card-matching memory game, API-based trivia quiz game, and memory.view their saved game results. Each team member will use clean architecture to implement the use case they are leading.
 
 
@@ -128,6 +128,11 @@ The MVP will be a Java Swing applications that allows users to register and log 
 
 - **MemoryGame:** Represents a card matching game session with game ID, difficulty and score.
 - **Board:** Represents a game board with rows, columns, cards, difficulty.  
+
+### Progress Tracking Entities
+- **ScoreRecord:** Represents a single persisted game score entry for a player, including the username, game name (Trivia or Memory), achieved score, maximum score, and time played (playedAt). Used to build score history and compute per-game high scores.
+
+- **ProgressSummary:** Represents aggregated progress data for a player across games or within a selected game filter, including high scores by game and sorted past score records.
 
 ## API Usage 
 ### The Trivia API
