@@ -24,7 +24,6 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
     private SignupController signupController = null;
 
     private final JButton signUp;
-    private final JButton cancel;
     private final JButton toLogin;
 
     public SignupView(SignupViewModel signupViewModel) {
@@ -46,8 +45,7 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
         buttons.add(toLogin);
         signUp = new JButton(SignupViewModel.SIGNUP_BUTTON_LABEL);
         buttons.add(signUp);
-        cancel = new JButton(SignupViewModel.CANCEL_BUTTON_LABEL);
-        buttons.add(cancel);
+
 
         signUp.addActionListener(
                 // This creates an anonymous subclass of ActionListener and instantiates it.
@@ -74,7 +72,6 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
                 }
         );
 
-        cancel.addActionListener(this);
 
         addUsernameListener();
         addPasswordListener();
