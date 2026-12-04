@@ -23,6 +23,7 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
     private final JToggleButton hardButton;
 
     private final JButton startButton;
+    private final JButton backButton = new JButton("Back to Home");
     private final JLabel errorMessageLabel;
     private final JLabel totalScoreLabel;
     private final JPanel progressPanel;
@@ -62,6 +63,11 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         });
     }
 
+    public void setBackToHomeAction(Runnable backToHomeAction) {
+        backButton.setVisible(true);
+        backButton.addActionListener(e -> backToHomeAction.run());
+    }
+
     private void initializeView() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
@@ -78,6 +84,8 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         mediumButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         hardButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        backButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        backButton.setVisible(false);
         errorMessageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel instructionsLabel = new JLabel(instructions);
@@ -115,6 +123,8 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         add(Box.createVerticalStrut(25));
         add(startButton);
         add(Box.createVerticalStrut(15));
+        add(Box.createVerticalStrut(10));
+        add(backButton);
         add(errorMessageLabel);
         add(Box.createVerticalStrut(25));
         add(instructionsLabel);

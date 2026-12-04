@@ -166,6 +166,20 @@ public class AppBuilder {
     }
 
     /**
+     * Adds the Memory Game screen.
+     * @return this builder
+     */
+    public AppBuilder addMemoryGameView() {
+        MemoryGameBuilder memoryGameBuilder = new MemoryGameBuilder();
+        JPanel memoryGamePanel = memoryGameBuilder.buildPanel(() -> {
+            viewManagerModel.setState(HomeViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+        cardPanel.add(memoryGamePanel, HomeViewModel.MEMORY_VIEW_NAME);
+        return this;
+    }
+
+    /**
      * Adds the Start Trivia Quiz Use Case to the application.
      * @return this builder
      */

@@ -86,6 +86,11 @@ public class HomeView extends JPanel implements HomeViewModelListener {
             viewManagerModel.notifyViewChanged();
         });
 
+        memoryButton.addActionListener(e -> {
+            viewManagerModel.setState(HomeViewModel.MEMORY_VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(Box.createVerticalGlue());
 

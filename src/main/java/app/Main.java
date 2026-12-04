@@ -14,6 +14,7 @@ public class Main {
                 .addLogoutUseCase()
                 .addChangePasswordUseCase()
                 .addTriviaView()
+                .addMemoryGameView()
                 .addStartTriviaQuizUseCase()
                 .addSubmitTriviaAnswerUseCase()
                 .addReviewTriviaResultsUseCase()

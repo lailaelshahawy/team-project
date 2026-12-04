@@ -33,9 +33,7 @@ public class MemoryGameBuilder {
     private static final String CREATE_GAME_VIEW = "CREATE_GAME";
     private static final String MEMORY_GAME_VIEW = "MEMORY_GAME";
 
-    public JFrame build() {
-
-        // Create the shared Progress object.
+    public ViewManager buildPanel(Runnable backToHomeAction) {        // Create the shared Progress object.
         Progress progress = new Progress();
 
         // Create the ViewModels.
@@ -101,6 +99,9 @@ public class MemoryGameBuilder {
                         createGameViewModel,
                         progress
                 );
+        if (backToHomeAction != null) {
+            createGameView.setBackToHomeAction(backToHomeAction);
+        }
 
         // Create the Memory Game view.
         MemoryGameView memoryGameView =
@@ -118,9 +119,12 @@ public class MemoryGameBuilder {
         viewManagerModel.setState(CREATE_GAME_VIEW);
 
         // Create the application window.
+        return viewManager;
+    }
+    public JFrame build() {
         JFrame frame = new JFrame("Memory Game");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setContentPane(viewManager);
+        frame.setContentPane(buildPanel(null));
         frame.setSize(800, 600);
         frame.setLocationRelativeTo(null);
 

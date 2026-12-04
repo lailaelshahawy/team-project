@@ -6,6 +6,7 @@ import java.util.List;
 public class HomeViewModel {
 
     public static final String VIEW_NAME = "home";
+    public static final String MEMORY_VIEW_NAME = "memory";
 
     private final List<HomeViewModelListener> listeners = new ArrayList<>();
 
