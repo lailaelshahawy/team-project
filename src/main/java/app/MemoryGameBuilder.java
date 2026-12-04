@@ -21,6 +21,8 @@ import use_case.memory_use_case.create_game.ImageDataAccessInterface;
 import use_case.memory_use_case.play_game.PlayGameInteractor;
 import use_case.memory_use_case.play_game.PlayGameOutputBoundary;
 import use_case.memory_use_case.record_result.RecordResultInteractor;
+import use_case.progress_tracker.ViewProgressDataAccessInterface;
+import java.util.function.Supplier;
 
 import view.memory_view.CreateGameView;
 import view.memory_view.MemoryGameView;
@@ -33,7 +35,8 @@ public class MemoryGameBuilder {
     private static final String CREATE_GAME_VIEW = "CREATE_GAME";
     private static final String MEMORY_GAME_VIEW = "MEMORY_GAME";
 
-    public ViewManager buildPanel(Runnable backToHomeAction) {        // Create the shared Progress object.
+    public ViewManager buildPanel(Runnable backToHomeAction, ViewProgressDataAccessInterface progressDataAccess,
+                                  Supplier<String> currentUsernameSupplier) {        // Create the shared Progress object.
         Progress progress = new Progress();
 
         // Create the ViewModels.
@@ -64,7 +67,8 @@ public class MemoryGameBuilder {
 
         // Create the result interactor.
         RecordResultInteractor recordResultInteractor =
-                new RecordResultInteractor(progress);
+                new RecordResultInteractor(progress, progressDataAccess,
+                        currentUsernameSupplier);
 
         // Create the Create Game interactor.
         CreateGameInteractor createGameInteractor =
@@ -124,7 +128,7 @@ public class MemoryGameBuilder {
     public JFrame build() {
         JFrame frame = new JFrame("Memory Game");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setContentPane(buildPanel(null));
+        frame.setContentPane(buildPanel(null, null, null));
         frame.setSize(800, 600);
         frame.setLocationRelativeTo(null);
 

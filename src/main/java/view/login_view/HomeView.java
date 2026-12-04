@@ -7,6 +7,8 @@ import interface_adapter.login_interface_adapter.logout.LogoutController;
 import interface_adapter.login_interface_adapter.home.HomeViewModelListener;
 import interface_adapter.login_interface_adapter.ViewManagerModel;
 import interface_adapter.trivia.TriviaViewModel;
+import use_case.progress_tracker.ProgressView;
+import use_case.progress_tracker.ProgressViewModel;
 
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -19,6 +21,8 @@ public class HomeView extends JPanel implements HomeViewModelListener {
     private final ViewManagerModel viewManagerModel;
     private LogoutController logoutController;
     private ChangePasswordController changePasswordController;
+    private ProgressViewModel progressViewModel;
+    private ProgressView progressView;
     private final JLabel passwordErrorField = new JLabel();
     private final JTextField passwordInputField = new JTextField(15);
     private final JButton changePasswordButton = new JButton("Change Password");
@@ -91,6 +95,18 @@ public class HomeView extends JPanel implements HomeViewModelListener {
             viewManagerModel.notifyViewChanged();
         });
 
+        progressButton.addActionListener(evt -> {
+            if (progressViewModel != null && viewManagerModel != null) {
+                String activeUser = homeViewModel.getState().getUsername();
+                progressViewModel.getState().setUsername(activeUser);
+                viewManagerModel.setState(ProgressViewModel.VIEW_NAME);
+                viewManagerModel.notifyViewChanged();
+                if (progressView != null) {
+                    progressView.refreshProgress();
+                }
+            }
+        });
+
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(Box.createVerticalGlue());
 
@@ -130,6 +146,14 @@ public class HomeView extends JPanel implements HomeViewModelListener {
     }
     public void setChangePasswordController(ChangePasswordController changePasswordController) {
         this.changePasswordController = changePasswordController;
+    }
+
+    public void setProgressViewModel(ProgressViewModel progressViewModel) {
+        this.progressViewModel = progressViewModel;
+    }
+
+    public void setProgressView(ProgressView progressView) {
+        this.progressView = progressView;
     }
 
     @Override
