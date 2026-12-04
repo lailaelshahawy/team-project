@@ -5,6 +5,8 @@ import interface_adapter.start_trivia_quiz.StartTriviaQuizController;
 import interface_adapter.submit_trivia_answer.SubmitTriviaAnswerController;
 import interface_adapter.trivia.TriviaState;
 import interface_adapter.trivia.TriviaViewModel;
+import interface_adapter.login_interface_adapter.ViewManagerModel;
+import interface_adapter.login_interface_adapter.home.HomeViewModel;
 
 import javax.swing.*;
 import java.awt.BorderLayout;
@@ -22,6 +24,7 @@ import java.util.concurrent.ExecutionException;
  */
 public class TriviaView extends JPanel implements PropertyChangeListener {
     private final TriviaViewModel viewModel;
+    private final ViewManagerModel viewManagerModel;
     private StartTriviaQuizController startController;
     private SubmitTriviaAnswerController submitController;
     private ReviewTriviaResultsController reviewController;
@@ -31,6 +34,7 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
             "arts_and_literature", "food_and_drink", "general_knowledge", "society_and_culture"});
     private final JComboBox<String> difficulty = new JComboBox<>(new String[]{"easy", "medium", "hard"});
     private final JButton startButton = new JButton("Start quiz");
+    private final JButton backButton = new JButton("Back to Home");
 
     private final JLabel questionLabel = new JLabel(" ");
     private final JTextArea questionText = new JTextArea(3, 40);
@@ -43,9 +47,10 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
     private final JTextArea reviewArea = new JTextArea(12, 40);
     private final JScrollPane reviewScroll = new JScrollPane(reviewArea);
 
-    public TriviaView(TriviaViewModel viewModel) {
+    public TriviaView(TriviaViewModel viewModel,  ViewManagerModel viewManagerModel) {
         super(new BorderLayout(8, 8));
         this.viewModel = viewModel;
+        this.viewManagerModel = viewManagerModel;
         viewModel.addPropertyChangeListener(this);
 
         JPanel settings = new JPanel();
@@ -54,6 +59,7 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
         settings.add(new JLabel("Difficulty"));
         settings.add(difficulty);
         settings.add(startButton);
+        settings.add(backButton);
         add(settings, BorderLayout.NORTH);
 
         questionText.setEditable(false);
@@ -85,6 +91,10 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
         startButton.addActionListener(event -> startQuiz());
         submitButton.addActionListener(event -> submitController.submit(getSelectedAnswer()));
         reviewButton.addActionListener(event -> reviewController.review());
+        backButton.addActionListener(event -> {
+            viewManagerModel.setState(HomeViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
     }
 
     /** The API call is slow, so run it off the Swing thread. */

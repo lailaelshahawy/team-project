@@ -100,7 +100,7 @@ public class AppBuilder {
 
     public AppBuilder addHomeView() {
         homeViewModel = new HomeViewModel();
-        homeView = new HomeView(homeViewModel);
+        homeView = new HomeView(homeViewModel, viewManagerModel);
         cardPanel.add(homeView, HomeViewModel.VIEW_NAME);
         return this;
     }
@@ -160,7 +160,7 @@ public class AppBuilder {
      */
     public AppBuilder addTriviaView() {
         triviaViewModel = new TriviaViewModel();
-        triviaView = new TriviaView(triviaViewModel);
+        triviaView = new TriviaView(triviaViewModel, viewManagerModel);
         cardPanel.add(triviaView, TriviaViewModel.VIEW_NAME);
         return this;
     }

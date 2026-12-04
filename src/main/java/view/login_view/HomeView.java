@@ -5,6 +5,8 @@ import interface_adapter.login_interface_adapter.home.HomeState;
 import interface_adapter.login_interface_adapter.home.ChangePasswordController;
 import interface_adapter.login_interface_adapter.logout.LogoutController;
 import interface_adapter.login_interface_adapter.home.HomeViewModelListener;
+import interface_adapter.login_interface_adapter.ViewManagerModel;
+import interface_adapter.trivia.TriviaViewModel;
 
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -14,14 +16,17 @@ import java.awt.*;
 public class HomeView extends JPanel implements HomeViewModelListener {
 
     private final HomeViewModel homeViewModel;
+    private final ViewManagerModel viewManagerModel;
     private LogoutController logoutController;
     private ChangePasswordController changePasswordController;
     private final JLabel passwordErrorField = new JLabel();
     private final JTextField passwordInputField = new JTextField(15);
     private final JButton changePasswordButton = new JButton("Change Password");
 
-    public HomeView(HomeViewModel homeViewModel) {
+    public HomeView(HomeViewModel homeViewModel,
+                    ViewManagerModel viewManagerModel) {
         this.homeViewModel = homeViewModel;
+        this.viewManagerModel = viewManagerModel;
         this.homeViewModel.addListener(this);
         passwordInputField.setMaximumSize(passwordInputField.getPreferredSize());
         passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
@@ -74,6 +79,11 @@ public class HomeView extends JPanel implements HomeViewModelListener {
         accountButtons.add(logoutButton);
         logoutButton.addActionListener(evt -> {
             this.logoutController.execute();
+        });
+
+        triviaButton.addActionListener(e -> {
+            viewManagerModel.setState(TriviaViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
         });
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
