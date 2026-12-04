@@ -23,6 +23,7 @@ public class HomeView extends JPanel implements HomeViewModelListener {
     public HomeView(HomeViewModel homeViewModel) {
         this.homeViewModel = homeViewModel;
         this.homeViewModel.addListener(this);
+        passwordInputField.setMaximumSize(passwordInputField.getPreferredSize());
         passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
 
             private void documentListenerHelper() {
@@ -64,11 +65,20 @@ public class HomeView extends JPanel implements HomeViewModelListener {
         JButton progressButton = new JButton("Progress Tracker");
         JButton achievementsButton = new JButton("Achievements");
         JButton logoutButton = new JButton("Log Out");
+
+        Dimension smallButtonSize = new Dimension(120, 20);
+        changePasswordButton.setPreferredSize(smallButtonSize);
+        logoutButton.setPreferredSize(smallButtonSize);
+
+        JPanel accountButtons = new JPanel();
+        accountButtons.add(changePasswordButton);
+        accountButtons.add(logoutButton);
         logoutButton.addActionListener(evt -> {
             this.logoutController.execute();
         });
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.add(Box.createVerticalGlue());
 
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -92,13 +102,16 @@ public class HomeView extends JPanel implements HomeViewModelListener {
         this.add(achievementsButton);
         this.add(Box.createVerticalStrut(20));
 
-        this.add(new JLabel("Enter your new password:"));
+        JLabel passwordLabel = new JLabel("Enter your new password:");
+        passwordLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        passwordLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        this.add(passwordLabel);
         this.add(passwordInputField);
         this.add(passwordErrorField);
-        this.add(changePasswordButton);
-
         this.add(Box.createVerticalStrut(30));
-        this.add(logoutButton);
+        this.add(accountButtons);
+        this.add(Box.createVerticalGlue());
     }
     public void setLogoutController(LogoutController logoutController) {
         this.logoutController = logoutController;

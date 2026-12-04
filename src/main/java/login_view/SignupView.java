@@ -81,6 +81,7 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
         addRepeatPasswordListener();
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.add(Box.createVerticalGlue());
 
         this.add(title);
         this.add(usernameInfo);
