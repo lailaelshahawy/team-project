@@ -1,37 +1,54 @@
 package app;
 
-import login_data_access.FileUserDataAccessObject;
-import login_entity.UserFactory;
-import login_interface_adapter.ViewManagerModel;
-import login_interface_adapter.home.ChangePasswordController;
-import login_interface_adapter.home.ChangePasswordPresenter;
-import login_interface_adapter.logged_in.LoggedInViewModel;
-import login_interface_adapter.login.LoginController;
-import login_interface_adapter.login.LoginPresenter;
-import login_interface_adapter.login.LoginViewModel;
-import login_interface_adapter.logout.LogoutController;
-import login_interface_adapter.logout.LogoutPresenter;
-import login_interface_adapter.signup.SignupController;
-import login_interface_adapter.signup.SignupPresenter;
-import login_interface_adapter.signup.SignupViewModel;
-import login_use_case.change_password.ChangePasswordInputBoundary;
-import login_use_case.change_password.ChangePasswordInteractor;
-import login_use_case.change_password.ChangePasswordOutputBoundary;
-import login_use_case.login.LoginInputBoundary;
-import login_use_case.login.LoginInteractor;
-import login_use_case.login.LoginOutputBoundary;
-import login_use_case.logout.LogoutInputBoundary;
-import login_use_case.logout.LogoutInteractor;
-import login_use_case.logout.LogoutOutputBoundary;
-import login_use_case.signup.SignupInputBoundary;
-import login_use_case.signup.SignupInteractor;
-import login_use_case.signup.SignupOutputBoundary;
-import login_view.LoggedInView;
-import login_view.LoginView;
-import login_view.SignupView;
-import login_view.ViewManager;
-import login_interface_adapter.home.HomeViewModel;
-import login_view.HomeView;
+import data_access.login_data_access.FileUserDataAccessObject;
+import entity.login_entity.UserFactory;
+import interface_adapter.login_interface_adapter.ViewManagerModel;
+import interface_adapter.login_interface_adapter.home.ChangePasswordController;
+import interface_adapter.login_interface_adapter.home.ChangePasswordPresenter;
+import interface_adapter.login_interface_adapter.login.LoginController;
+import interface_adapter.login_interface_adapter.login.LoginPresenter;
+import interface_adapter.login_interface_adapter.login.LoginViewModel;
+import interface_adapter.login_interface_adapter.logout.LogoutController;
+import interface_adapter.login_interface_adapter.logout.LogoutPresenter;
+import interface_adapter.login_interface_adapter.signup.SignupController;
+import interface_adapter.login_interface_adapter.signup.SignupPresenter;
+import interface_adapter.login_interface_adapter.signup.SignupViewModel;
+import use_case.login_use_case.change_password.ChangePasswordInputBoundary;
+import use_case.login_use_case.change_password.ChangePasswordInteractor;
+import use_case.login_use_case.change_password.ChangePasswordOutputBoundary;
+import use_case.login_use_case.login.LoginInputBoundary;
+import use_case.login_use_case.login.LoginInteractor;
+import use_case.login_use_case.login.LoginOutputBoundary;
+import use_case.login_use_case.logout.LogoutInputBoundary;
+import use_case.login_use_case.logout.LogoutInteractor;
+import use_case.login_use_case.logout.LogoutOutputBoundary;
+import use_case.login_use_case.signup.SignupInputBoundary;
+import use_case.login_use_case.signup.SignupInteractor;
+import use_case.login_use_case.signup.SignupOutputBoundary;
+import view.login_view.LoginView;
+import view.login_view.SignupView;
+import view.login_view.ViewManager;
+import interface_adapter.login_interface_adapter.home.HomeViewModel;
+import view.login_view.HomeView;
+
+import data_access.InMemoryTriviaSessionDataAccessObject;
+import data_access.TriviaApiDataAccessObject;
+import interface_adapter.review_trivia_results.ReviewTriviaResultsController;
+import interface_adapter.review_trivia_results.ReviewTriviaResultsPresenter;
+import interface_adapter.start_trivia_quiz.StartTriviaQuizController;
+import interface_adapter.start_trivia_quiz.StartTriviaQuizPresenter;
+import interface_adapter.submit_trivia_answer.SubmitTriviaAnswerController;
+import interface_adapter.submit_trivia_answer.SubmitTriviaAnswerPresenter;
+import interface_adapter.trivia.TriviaViewModel;
+
+import use_case.review_trivia_results.ReviewTriviaResultsInputBoundary;
+import use_case.review_trivia_results.ReviewTriviaResultsInteractor;
+import use_case.start_trivia_quiz.StartTriviaQuizInputBoundary;
+import use_case.start_trivia_quiz.StartTriviaQuizInteractor;
+import use_case.submit_trivia_answer.SubmitTriviaAnswerInputBoundary;
+import use_case.submit_trivia_answer.SubmitTriviaAnswerInteractor;
+import view.TriviaView;
+
 
 import javax.swing.*;
 import java.awt.*;
@@ -52,11 +69,15 @@ public class AppBuilder {
     private SignupView signupView;
     private SignupViewModel signupViewModel;
     private LoginViewModel loginViewModel;
-    private LoggedInViewModel loggedInViewModel;
-    private LoggedInView loggedInView;
     private LoginView loginView;
     private HomeViewModel homeViewModel;
     private HomeView homeView;
+
+    // One trivia session store shared by the Start, Submit Answer, and Review Results use cases.
+    final InMemoryTriviaSessionDataAccessObject triviaSessionDataAccessObject =
+            new InMemoryTriviaSessionDataAccessObject();
+    private TriviaViewModel triviaViewModel;
+    private TriviaView triviaView;
 
     public AppBuilder() {
         cardPanel.setLayout(cardLayout);
@@ -76,12 +97,6 @@ public class AppBuilder {
         return this;
     }
 
-    public AppBuilder addLoggedInView() {
-        loggedInViewModel = new LoggedInViewModel();
-        loggedInView = new LoggedInView(loggedInViewModel);
-        cardPanel.add(loggedInView, LoggedInViewModel.VIEW_NAME);
-        return this;
-    }
 
     public AppBuilder addHomeView() {
         homeViewModel = new HomeViewModel();
@@ -139,13 +154,70 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Adds the Trivia Challenge screen.
+     * @return this builder
+     */
+    public AppBuilder addTriviaView() {
+        triviaViewModel = new TriviaViewModel();
+        triviaView = new TriviaView(triviaViewModel);
+        cardPanel.add(triviaView, TriviaViewModel.VIEW_NAME);
+        return this;
+    }
+
+    /**
+     * Adds the Start Trivia Quiz Use Case to the application.
+     * @return this builder
+     */
+    public AppBuilder addStartTriviaQuizUseCase() {
+        final StartTriviaQuizInputBoundary startTriviaQuizInteractor = new StartTriviaQuizInteractor(
+                new TriviaApiDataAccessObject(), triviaSessionDataAccessObject,
+                new StartTriviaQuizPresenter(triviaViewModel));
+
+        triviaView.setStartTriviaQuizController(new StartTriviaQuizController(startTriviaQuizInteractor));
+        return this;
+    }
+
+    /**
+     * Adds the Submit Trivia Answer Use Case to the application.
+     * @return this builder
+     */
+    public AppBuilder addSubmitTriviaAnswerUseCase() {
+        final SubmitTriviaAnswerInputBoundary submitTriviaAnswerInteractor = new SubmitTriviaAnswerInteractor(
+                triviaSessionDataAccessObject, new SubmitTriviaAnswerPresenter(triviaViewModel));
+
+        triviaView.setSubmitTriviaAnswerController(new SubmitTriviaAnswerController(submitTriviaAnswerInteractor));
+        return this;
+    }
+
+    /**
+     * Adds the Review Trivia Results Use Case to the application.
+     * @return this builder
+     */
+    public AppBuilder addReviewTriviaResultsUseCase() {
+        final ReviewTriviaResultsInputBoundary reviewTriviaResultsInteractor = new ReviewTriviaResultsInteractor(
+                triviaSessionDataAccessObject, new ReviewTriviaResultsPresenter(triviaViewModel));
+
+        triviaView.setReviewTriviaResultsController(new ReviewTriviaResultsController(reviewTriviaResultsInteractor));
+        return this;
+    }
+
     public JFrame build() {
-        final JFrame application = new JFrame("BrainMaxxing");
+        return build(SignupViewModel.VIEW_NAME);
+    }
+
+    /**
+     * Builds the application window, starting on the given view.
+     * @param initialViewName the VIEW_NAME of the screen to show first
+     * @return the application window
+     */
+    public JFrame build(String initialViewName) {
+        final JFrame application = new JFrame("NeuroArcade");
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
         application.add(cardPanel);
 
-        viewManagerModel.setState(SignupViewModel.VIEW_NAME);
+        viewManagerModel.setState(initialViewName);
         viewManagerModel.notifyViewChanged();
 
         return application;

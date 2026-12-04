@@ -1,24 +1,25 @@
 package app;
 
-import data_access.TriviaApiDataAccessObject;
-import interface_adapter.start_trivia_quiz.*;
-import use_case.start_trivia_quiz.StartTriviaQuizInteractor;
-import view.StartTriviaQuizView;
+import interface_adapter.trivia.TriviaViewModel;
+
 import javax.swing.*;
 
+/**
+ * Development launcher that opens the Trivia Challenge screen directly.
+ * All wiring is done by AppBuilder; this class only shows the window.
+ * Can be removed once the main menu can navigate to the trivia screen.
+ */
 public class TriviaDemo {
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            StartTriviaQuizViewModel model = new StartTriviaQuizViewModel();
-            StartTriviaQuizPresenter presenter = new StartTriviaQuizPresenter(model);
-            StartTriviaQuizInteractor interactor = new StartTriviaQuizInteractor(
-                    new TriviaApiDataAccessObject(), presenter);
-            JFrame frame = new JFrame("Start Trivia Quiz");
-            frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-            frame.add(new StartTriviaQuizView(new StartTriviaQuizController(interactor), model));
-            frame.setSize(650, 330);
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        });
+        JFrame application = new AppBuilder()
+                .addTriviaView()
+                .addStartTriviaQuizUseCase()
+                .addSubmitTriviaAnswerUseCase()
+                .addReviewTriviaResultsUseCase()
+                .build(TriviaViewModel.VIEW_NAME);
+
+        application.pack();
+        application.setLocationRelativeTo(null);
+        application.setVisible(true);
     }
 }

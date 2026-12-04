@@ -1,6 +1,6 @@
 package use_case.start_trivia_quiz;
 
-import entity.TriviaQuestion;
+import entity.trivia_entity.TriviaQuestion;
 
 import java.util.List;
 
