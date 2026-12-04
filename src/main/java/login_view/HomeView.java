@@ -4,13 +4,14 @@ import login_interface_adapter.home.HomeViewModel;
 import login_interface_adapter.home.HomeState;
 import login_interface_adapter.home.ChangePasswordController;
 import login_interface_adapter.logout.LogoutController;
+import login_interface_adapter.home.HomeViewModelListener;
 
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.*;
         import java.awt.*;
 
-public class HomeView extends JPanel {
+public class HomeView extends JPanel implements HomeViewModelListener {
 
     private final HomeViewModel homeViewModel;
     private LogoutController logoutController;
@@ -21,6 +22,7 @@ public class HomeView extends JPanel {
 
     public HomeView(HomeViewModel homeViewModel) {
         this.homeViewModel = homeViewModel;
+        this.homeViewModel.addListener(this);
         passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
 
             private void documentListenerHelper() {
@@ -104,5 +106,23 @@ public class HomeView extends JPanel {
     }
     public void setChangePasswordController(ChangePasswordController changePasswordController) {
         this.changePasswordController = changePasswordController;
+    }
+
+    @Override
+    public void stateChanged() {
+        // no updates to UI
+    }
+
+    @Override
+    public void passwordChanged() {
+        HomeState state = homeViewModel.getState();
+
+        if (state.getPasswordError() == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Password updated for " + state.getUsername());
+            passwordInputField.setText("");
+        } else {
+            JOptionPane.showMessageDialog(this, state.getPasswordError());
+        }
     }
 }
