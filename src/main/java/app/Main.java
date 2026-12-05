@@ -8,7 +8,7 @@ public class Main {
         JFrame application = appBuilder
                 .addLoginView()
                 .addSignupView()
-                .addLoggedInView()
+                .addHomeView()
                 .addProgressView()
                 .addSignupUseCase()
                 .addLoginUseCase()
@@ -16,6 +16,7 @@ public class Main {
                 .addChangePasswordUseCase()
                 .addViewProgressUseCase()
                 .addTriviaView()
+                .addMemoryGameView()
                 .addStartTriviaQuizUseCase()
                 .addSubmitTriviaAnswerUseCase()
                 .addReviewTriviaResultsUseCase()

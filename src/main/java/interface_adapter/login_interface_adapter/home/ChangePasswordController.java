@@ -1,4 +1,4 @@
-package interface_adapter.login_interface_adapter.logged_in;
+package interface_adapter.login_interface_adapter.home;
 
 import use_case.login_use_case.change_password.ChangePasswordInputBoundary;
 import use_case.login_use_case.change_password.ChangePasswordInputData;
@@ -19,8 +19,8 @@ public class ChangePasswordController {
      * @param username the user whose password to change
      */
     public void execute(String password, String username) {
-        final ChangePasswordInputData changePasswordInputData = new ChangePasswordInputData(username, password);
-
+        final ChangePasswordInputData changePasswordInputData =
+                new ChangePasswordInputData(password, username);
         userChangePasswordUseCaseInteractor.execute(changePasswordInputData);
     }
 }

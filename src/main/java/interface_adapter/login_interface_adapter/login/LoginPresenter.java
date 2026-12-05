@@ -1,8 +1,8 @@
 package interface_adapter.login_interface_adapter.login;
 
 import interface_adapter.login_interface_adapter.ViewManagerModel;
-import interface_adapter.login_interface_adapter.logged_in.LoggedInState;
-import interface_adapter.login_interface_adapter.logged_in.LoggedInViewModel;
+import interface_adapter.login_interface_adapter.home.HomeState;
+import interface_adapter.login_interface_adapter.home.HomeViewModel;
 import use_case.login_use_case.login.LoginOutputBoundary;
 import use_case.login_use_case.login.LoginOutputData;
 
@@ -12,30 +12,30 @@ import use_case.login_use_case.login.LoginOutputData;
 public class LoginPresenter implements LoginOutputBoundary {
 
     private final LoginViewModel loginViewModel;
-    private final LoggedInViewModel loggedInViewModel;
+    private final HomeViewModel homeViewModel;
     private final ViewManagerModel viewManagerModel;
 
     public LoginPresenter(ViewManagerModel viewManagerModel,
-                          LoggedInViewModel loggedInViewModel,
+                          HomeViewModel homeViewModel,
                           LoginViewModel loginViewModel) {
         this.viewManagerModel = viewManagerModel;
-        this.loggedInViewModel = loggedInViewModel;
+        this.homeViewModel = homeViewModel;
         this.loginViewModel = loginViewModel;
     }
 
     @Override
     public void prepareSuccessView(LoginOutputData response) {
-        // On success, update the loggedInViewModel's state
-        final LoggedInState loggedInState = loggedInViewModel.getState();
-        loggedInState.setUsername(response.getUsername());
-        this.loggedInViewModel.notifyStateChanged();
+        // On success, update the homeViewModel's state
+        final HomeState homeState = homeViewModel.getState();
+        homeState.setUsername(response.getUsername());
+        this.homeViewModel.notifyStateChanged();
 
         // and clear everything from the LoginViewModel's state
         this.loginViewModel.setState(new LoginState());
         this.loginViewModel.notifyStateChanged();
 
-        // switch to the logged in view
-        this.viewManagerModel.setState(LoggedInViewModel.VIEW_NAME);
+        // switch to the home view
+        this.viewManagerModel.setState(HomeViewModel.VIEW_NAME);
         this.viewManagerModel.notifyViewChanged();
     }
 

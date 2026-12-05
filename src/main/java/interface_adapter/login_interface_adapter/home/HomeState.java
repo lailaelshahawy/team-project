@@ -1,23 +1,21 @@
-package interface_adapter.login_interface_adapter.logged_in;
+package interface_adapter.login_interface_adapter.home;
 
 /**
- * The State information representing the logged-in user.
+ * The State information representing the logged-in user (homescreen).
  */
-public class LoggedInState {
+public class HomeState {
     private String username = "";
-
     private String password = "";
     private String passwordError;
 
-    public LoggedInState(LoggedInState copy) {
+    public HomeState(HomeState copy) {
         username = copy.username;
         password = copy.password;
         passwordError = copy.passwordError;
     }
 
     // Because of the previous copy constructor, the default constructor must be explicit.
-    public LoggedInState() {
-
+    public HomeState() {
     }
 
     public String getUsername() {

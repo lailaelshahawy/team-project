@@ -89,6 +89,7 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
         });
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.add(Box.createVerticalGlue());
 
         passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -137,8 +138,8 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
 
     private void setFields(LoginState state) {
         usernameInputField.setText(state.getUsername());
+        passwordInputField.setText(state.getPassword());
     }
-
     public void setLoginController(LoginController loginController) {
         this.loginController = loginController;
     }

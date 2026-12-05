@@ -1,7 +1,7 @@
 package use_case.progress_tracker;
 
 import interface_adapter.login_interface_adapter.ViewManagerModel;
-import interface_adapter.login_interface_adapter.logged_in.LoggedInViewModel;
+import interface_adapter.login_interface_adapter.home.HomeViewModel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -46,7 +46,7 @@ public class ProgressView extends JPanel implements PropertyChangeListener {
         // Bottom: Back button
         final JButton backButton = new JButton("Back");
         backButton.addActionListener(e -> {
-            viewManagerModel.setState(LoggedInViewModel.VIEW_NAME);
+            viewManagerModel.setState(HomeViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         });
 

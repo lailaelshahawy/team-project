@@ -1,20 +1,10 @@
 package app;
 
-import data_access.InMemoryTriviaSessionDataAccessObject;
-import data_access.TriviaApiDataAccessObject;
-import interface_adapter.review_trivia_results.ReviewTriviaResultsController;
-import interface_adapter.review_trivia_results.ReviewTriviaResultsPresenter;
-import interface_adapter.start_trivia_quiz.StartTriviaQuizController;
-import interface_adapter.start_trivia_quiz.StartTriviaQuizPresenter;
-import interface_adapter.submit_trivia_answer.SubmitTriviaAnswerController;
-import interface_adapter.submit_trivia_answer.SubmitTriviaAnswerPresenter;
-import interface_adapter.trivia.TriviaViewModel;
 import data_access.login_data_access.FileUserDataAccessObject;
 import entity.login_entity.UserFactory;
 import interface_adapter.login_interface_adapter.ViewManagerModel;
-import interface_adapter.login_interface_adapter.logged_in.ChangePasswordController;
-import interface_adapter.login_interface_adapter.logged_in.ChangePasswordPresenter;
-import interface_adapter.login_interface_adapter.logged_in.LoggedInViewModel;
+import interface_adapter.login_interface_adapter.home.ChangePasswordController;
+import interface_adapter.login_interface_adapter.home.ChangePasswordPresenter;
 import interface_adapter.login_interface_adapter.login.LoginController;
 import interface_adapter.login_interface_adapter.login.LoginPresenter;
 import interface_adapter.login_interface_adapter.login.LoginViewModel;
@@ -35,6 +25,22 @@ import use_case.login_use_case.logout.LogoutOutputBoundary;
 import use_case.login_use_case.signup.SignupInputBoundary;
 import use_case.login_use_case.signup.SignupInteractor;
 import use_case.login_use_case.signup.SignupOutputBoundary;
+import view.login_view.LoginView;
+import view.login_view.SignupView;
+import view.login_view.ViewManager;
+import interface_adapter.login_interface_adapter.home.HomeViewModel;
+import view.login_view.HomeView;
+
+import data_access.InMemoryTriviaSessionDataAccessObject;
+import data_access.TriviaApiDataAccessObject;
+import interface_adapter.review_trivia_results.ReviewTriviaResultsController;
+import interface_adapter.review_trivia_results.ReviewTriviaResultsPresenter;
+import interface_adapter.start_trivia_quiz.StartTriviaQuizController;
+import interface_adapter.start_trivia_quiz.StartTriviaQuizPresenter;
+import interface_adapter.submit_trivia_answer.SubmitTriviaAnswerController;
+import interface_adapter.submit_trivia_answer.SubmitTriviaAnswerPresenter;
+import interface_adapter.trivia.TriviaViewModel;
+
 import use_case.progress_tracker.*;
 import use_case.review_trivia_results.ReviewTriviaResultsInputBoundary;
 import use_case.review_trivia_results.ReviewTriviaResultsInteractor;
@@ -43,10 +49,7 @@ import use_case.start_trivia_quiz.StartTriviaQuizInteractor;
 import use_case.submit_trivia_answer.SubmitTriviaAnswerInputBoundary;
 import use_case.submit_trivia_answer.SubmitTriviaAnswerInteractor;
 import view.TriviaView;
-import view.login_view.LoggedInView;
-import view.login_view.LoginView;
-import view.login_view.SignupView;
-import view.login_view.ViewManager;
+
 
 import javax.swing.*;
 import java.awt.*;
@@ -71,9 +74,9 @@ public class AppBuilder {
     private SignupView signupView;
     private SignupViewModel signupViewModel;
     private LoginViewModel loginViewModel;
-    private LoggedInViewModel loggedInViewModel;
-    private LoggedInView loggedInView;
     private LoginView loginView;
+    private HomeViewModel homeViewModel;
+    private HomeView homeView;
 
     // One trivia session store shared by the Start, Submit Answer, and Review Results use cases.
     final InMemoryTriviaSessionDataAccessObject triviaSessionDataAccessObject =
@@ -99,10 +102,11 @@ public class AppBuilder {
         return this;
     }
 
-    public AppBuilder addLoggedInView() {
-        loggedInViewModel = new LoggedInViewModel();
-        loggedInView = new LoggedInView(loggedInViewModel);
-        cardPanel.add(loggedInView, LoggedInViewModel.VIEW_NAME);
+
+    public AppBuilder addHomeView() {
+        homeViewModel = new HomeViewModel();
+        homeView = new HomeView(homeViewModel, viewManagerModel);
+        cardPanel.add(homeView, HomeViewModel.VIEW_NAME);
         return this;
     }
 
@@ -119,7 +123,7 @@ public class AppBuilder {
 
     public AppBuilder addLoginUseCase() {
         final LoginOutputBoundary loginOutputBoundary = new LoginPresenter(viewManagerModel,
-                loggedInViewModel, loginViewModel);
+                homeViewModel, loginViewModel);
         final LoginInputBoundary loginInteractor = new LoginInteractor(
                 userDataAccessObject, loginOutputBoundary);
 
@@ -129,13 +133,13 @@ public class AppBuilder {
     }
 
     public AppBuilder addChangePasswordUseCase() {
-        final ChangePasswordOutputBoundary changePasswordOutputBoundary = new ChangePasswordPresenter(loggedInViewModel);
+        final ChangePasswordOutputBoundary changePasswordOutputBoundary = new ChangePasswordPresenter(homeViewModel);
 
         final ChangePasswordInputBoundary changePasswordInteractor =
                 new ChangePasswordInteractor(userDataAccessObject, changePasswordOutputBoundary, userFactory);
 
         ChangePasswordController changePasswordController = new ChangePasswordController(changePasswordInteractor);
-        loggedInView.setChangePasswordController(changePasswordController);
+        homeView.setChangePasswordController(changePasswordController);
         return this;
     }
 
@@ -145,13 +149,13 @@ public class AppBuilder {
      */
     public AppBuilder addLogoutUseCase() {
         final LogoutOutputBoundary logoutOutputBoundary = new LogoutPresenter(viewManagerModel,
-                loggedInViewModel, loginViewModel);
+                homeViewModel, loginViewModel);
 
         final LogoutInputBoundary logoutInteractor =
                 new LogoutInteractor(userDataAccessObject, logoutOutputBoundary);
 
         final LogoutController logoutController = new LogoutController(logoutInteractor);
-        loggedInView.setLogoutController(logoutController);
+        homeView.setLogoutController(logoutController);
         return this;
     }
 
@@ -161,8 +165,23 @@ public class AppBuilder {
      */
     public AppBuilder addTriviaView() {
         triviaViewModel = new TriviaViewModel();
-        triviaView = new TriviaView(triviaViewModel);
+        triviaView = new TriviaView(triviaViewModel, viewManagerModel);
         cardPanel.add(triviaView, TriviaViewModel.VIEW_NAME);
+        return this;
+    }
+
+    /**
+     * Adds the Memory Game screen.
+     * @return this builder
+     */
+    public AppBuilder addMemoryGameView() {
+        MemoryGameBuilder memoryGameBuilder = new MemoryGameBuilder();
+        JPanel memoryGamePanel = memoryGameBuilder.buildPanel(() -> {
+            viewManagerModel.setState(HomeViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        }, progressDataAccessObject,
+                () -> homeViewModel.getState().getUsername());
+        cardPanel.add(memoryGamePanel, HomeViewModel.MEMORY_VIEW_NAME);
         return this;
     }
 
@@ -219,11 +238,9 @@ public class AppBuilder {
                 new ViewProgressInteractor(progressDataAccessObject, presenter);
         ViewProgressController controller = new ViewProgressController(interactor);
         progressView.setViewProgressController(controller);
-
-        if (loggedInView != null) {
-            loggedInView.setProgressViewModel(progressViewModel);
-            loggedInView.setViewManagerModel(viewManagerModel);
-            loggedInView.setProgressView(progressView);
+        if (homeView != null) {
+            homeView.setProgressViewModel(progressViewModel);
+            homeView.setProgressView(progressView);
         }
         return this;
     }
@@ -238,7 +255,7 @@ public class AppBuilder {
      * @return the application window
      */
     public JFrame build(String initialViewName) {
-        final JFrame application = new JFrame("BrainMaxxing");
+        final JFrame application = new JFrame("NeuroArcade");
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
         application.add(cardPanel);
