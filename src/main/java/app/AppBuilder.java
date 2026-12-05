@@ -31,24 +31,25 @@ import view.login_view.ViewManager;
 import interface_adapter.login_interface_adapter.home.HomeViewModel;
 import view.login_view.HomeView;
 
-import data_access.InMemoryTriviaSessionDataAccessObject;
-import data_access.TriviaApiDataAccessObject;
-import interface_adapter.review_trivia_results.ReviewTriviaResultsController;
-import interface_adapter.review_trivia_results.ReviewTriviaResultsPresenter;
-import interface_adapter.start_trivia_quiz.StartTriviaQuizController;
-import interface_adapter.start_trivia_quiz.StartTriviaQuizPresenter;
-import interface_adapter.submit_trivia_answer.SubmitTriviaAnswerController;
-import interface_adapter.submit_trivia_answer.SubmitTriviaAnswerPresenter;
-import interface_adapter.trivia.TriviaViewModel;
+import data_access.trivia_data_access.InMemoryTriviaSessionDataAccessObject;
+import data_access.trivia_data_access.TriviaApiDataAccessObject;
+import data_access.trivia_data_access.TriviaResultDataAccessObject;
+import interface_adapter.trivia_interface_adapter.review_trivia_results.ReviewTriviaResultsController;
+import interface_adapter.trivia_interface_adapter.review_trivia_results.ReviewTriviaResultsPresenter;
+import interface_adapter.trivia_interface_adapter.start_trivia_quiz.StartTriviaQuizController;
+import interface_adapter.trivia_interface_adapter.start_trivia_quiz.StartTriviaQuizPresenter;
+import interface_adapter.trivia_interface_adapter.submit_trivia_answer.SubmitTriviaAnswerController;
+import interface_adapter.trivia_interface_adapter.submit_trivia_answer.SubmitTriviaAnswerPresenter;
+import interface_adapter.trivia_interface_adapter.TriviaViewModel;
 
 import use_case.progress_tracker.*;
-import use_case.review_trivia_results.ReviewTriviaResultsInputBoundary;
-import use_case.review_trivia_results.ReviewTriviaResultsInteractor;
-import use_case.start_trivia_quiz.StartTriviaQuizInputBoundary;
-import use_case.start_trivia_quiz.StartTriviaQuizInteractor;
-import use_case.submit_trivia_answer.SubmitTriviaAnswerInputBoundary;
-import use_case.submit_trivia_answer.SubmitTriviaAnswerInteractor;
-import view.TriviaView;
+import use_case.trivia_use_case.review_trivia_results.ReviewTriviaResultsInputBoundary;
+import use_case.trivia_use_case.review_trivia_results.ReviewTriviaResultsInteractor;
+import use_case.trivia_use_case.start_trivia_quiz.StartTriviaQuizInputBoundary;
+import use_case.trivia_use_case.start_trivia_quiz.StartTriviaQuizInteractor;
+import use_case.trivia_use_case.submit_trivia_answer.SubmitTriviaAnswerInputBoundary;
+import use_case.trivia_use_case.submit_trivia_answer.SubmitTriviaAnswerInteractor;
+import view.trivia_view.TriviaView;
 
 
 import javax.swing.*;
@@ -206,8 +207,7 @@ public class AppBuilder {
         final SubmitTriviaAnswerInputBoundary submitTriviaAnswerInteractor = new SubmitTriviaAnswerInteractor(
                 triviaSessionDataAccessObject,
                 new SubmitTriviaAnswerPresenter(triviaViewModel),
-                userDataAccessObject,
-                progressDataAccessObject);
+                new TriviaResultDataAccessObject(userDataAccessObject, progressDataAccessObject));
 
         triviaView.setSubmitTriviaAnswerController(new SubmitTriviaAnswerController(submitTriviaAnswerInteractor));
         return this;
