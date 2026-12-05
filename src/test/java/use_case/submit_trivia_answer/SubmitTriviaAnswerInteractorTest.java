@@ -1,12 +1,8 @@
 package use_case.submit_trivia_answer;
 
-import entity.login_entity.User;
 import entity.trivia_entity.TriviaSession;
 import org.junit.Test;
 import use_case.TriviaTestData;
-import use_case.login_use_case.login.LoginUserDataAccessInterface;
-import use_case.progress_tracker.ScoreRecord;
-import use_case.progress_tracker.ViewProgressDataAccessInterface;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,7 +10,6 @@ import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -41,49 +36,25 @@ public class SubmitTriviaAnswerInteractorTest {
         }
     }
 
-    private static class FakeUserStore implements LoginUserDataAccessInterface {
-        String currentUsername;
+    /** Fake result store: pretends a player is logged in and records saved scores. */
+    private static class FakeResultStore implements TriviaResultDataAccessInterface {
+        final String currentUsername;
+        final List<int[]> savedScores = new ArrayList<>();
+        String savedUsername;
 
-        FakeUserStore(String currentUsername) {
+        FakeResultStore(String currentUsername) {
             this.currentUsername = currentUsername;
-        }
-
-        @Override
-        public boolean existsByName(String username) {
-            return false;
-        }
-
-        @Override
-        public void save(User user) {
-        }
-
-        @Override
-        public User get(String username) {
-            return null;
-        }
-
-        @Override
-        public void setCurrentUsername(String name) {
-            this.currentUsername = name;
         }
 
         @Override
         public String getCurrentUsername() {
             return currentUsername;
         }
-    }
-
-    private static class FakeProgressStore implements ViewProgressDataAccessInterface {
-        final List<ScoreRecord> savedRecords = new ArrayList<>();
 
         @Override
-        public void saveScoreRecord(ScoreRecord record) {
-            savedRecords.add(record);
-        }
-
-        @Override
-        public List<ScoreRecord> getRecordsForUser(String username) {
-            return List.of();
+        public void saveTriviaResult(String username, int score, int maxScore) {
+            savedUsername = username;
+            savedScores.add(new int[]{score, maxScore});
         }
     }
 
@@ -108,24 +79,17 @@ public class SubmitTriviaAnswerInteractorTest {
 
     private SubmitTriviaAnswerInteractor newInteractor(FakeSessionStore store,
                                                        RecordingPresenter presenter,
-                                                       FakeProgressStore progressStore) {
-        return newInteractor(store, presenter, new FakeUserStore("Player"), progressStore);
-    }
-
-    private SubmitTriviaAnswerInteractor newInteractor(FakeSessionStore store,
-                                                       RecordingPresenter presenter,
-                                                       FakeUserStore userStore,
-                                                       FakeProgressStore progressStore) {
-        return new SubmitTriviaAnswerInteractor(store, presenter, userStore, progressStore);
+                                                       FakeResultStore resultStore) {
+        return new SubmitTriviaAnswerInteractor(store, presenter, resultStore);
     }
 
     @Test
     public void correctAnswerScoresAndShowsNextQuestion() {
         FakeSessionStore store = new FakeSessionStore(newSession());
         RecordingPresenter presenter = new RecordingPresenter();
-        FakeProgressStore progressStore = new FakeProgressStore();
+        FakeResultStore resultStore = new FakeResultStore("Player");
 
-        newInteractor(store, presenter, progressStore)
+        newInteractor(store, presenter, resultStore)
                 .execute(new SubmitTriviaAnswerInputData("Right"));
 
         SubmitTriviaAnswerOutputData out = presenter.success;
@@ -145,9 +109,9 @@ public class SubmitTriviaAnswerInteractorTest {
     public void incorrectAnswerReportsCorrectAnswerWithoutScoring() {
         FakeSessionStore store = new FakeSessionStore(newSession());
         RecordingPresenter presenter = new RecordingPresenter();
-        FakeProgressStore progressStore = new FakeProgressStore();
+        FakeResultStore resultStore = new FakeResultStore("Player");
 
-        newInteractor(store, presenter, progressStore)
+        newInteractor(store, presenter, resultStore)
                 .execute(new SubmitTriviaAnswerInputData("Wrong2"));
 
         assertFalse(presenter.success.isCorrect());
@@ -163,9 +127,9 @@ public class SubmitTriviaAnswerInteractorTest {
         }
         FakeSessionStore store = new FakeSessionStore(session);
         RecordingPresenter presenter = new RecordingPresenter();
-        FakeProgressStore progressStore = new FakeProgressStore();
+        FakeResultStore resultStore = new FakeResultStore("Player");
 
-        newInteractor(store, presenter, progressStore)
+        newInteractor(store, presenter, resultStore)
                 .execute(new SubmitTriviaAnswerInputData("Right"));
 
         SubmitTriviaAnswerOutputData out = presenter.success;
@@ -180,9 +144,9 @@ public class SubmitTriviaAnswerInteractorTest {
     public void failsWhenNoQuizStarted() {
         FakeSessionStore store = new FakeSessionStore(null);
         RecordingPresenter presenter = new RecordingPresenter();
-        FakeProgressStore progressStore = new FakeProgressStore();
+        FakeResultStore resultStore = new FakeResultStore("Player");
 
-        newInteractor(store, presenter, progressStore)
+        newInteractor(store, presenter, resultStore)
                 .execute(new SubmitTriviaAnswerInputData("Right"));
 
         assertEquals("There is no quiz in progress. Start a quiz first.", presenter.failure);
@@ -193,9 +157,9 @@ public class SubmitTriviaAnswerInteractorTest {
     public void failsWhenNoAnswerSelected() {
         FakeSessionStore store = new FakeSessionStore(newSession());
         RecordingPresenter presenter = new RecordingPresenter();
-        FakeProgressStore progressStore = new FakeProgressStore();
+        FakeResultStore resultStore = new FakeResultStore("Player");
 
-        newInteractor(store, presenter, progressStore)
+        newInteractor(store, presenter, resultStore)
                 .execute(new SubmitTriviaAnswerInputData(null));
 
         assertEquals("Please choose one of the answer options.", presenter.failure);
@@ -208,9 +172,9 @@ public class SubmitTriviaAnswerInteractorTest {
         TriviaSession done = TriviaTestData.finishedSession(Collections.nCopies(10, "Right"));
         FakeSessionStore store = new FakeSessionStore(done);
         RecordingPresenter presenter = new RecordingPresenter();
-        FakeProgressStore progressStore = new FakeProgressStore();
+        FakeResultStore resultStore = new FakeResultStore("Player");
 
-        newInteractor(store, presenter, progressStore)
+        newInteractor(store, presenter, resultStore)
                 .execute(new SubmitTriviaAnswerInputData("Right"));
 
         assertEquals("The quiz is already complete.", presenter.failure);
@@ -225,18 +189,31 @@ public class SubmitTriviaAnswerInteractorTest {
         }
         FakeSessionStore store = new FakeSessionStore(session);
         RecordingPresenter presenter = new RecordingPresenter();
-        FakeProgressStore progressStore = new FakeProgressStore();
-        FakeUserStore userStore = new FakeUserStore("Alice");
+        FakeResultStore resultStore = new FakeResultStore("Alice");
 
-        newInteractor(store, presenter, userStore, progressStore)
+        newInteractor(store, presenter, resultStore)
                 .execute(new SubmitTriviaAnswerInputData("Right"));
 
-        assertEquals(1, progressStore.savedRecords.size());
-        ScoreRecord record = progressStore.savedRecords.get(0);
-        assertEquals("Alice", record.getUsername());
-        assertEquals("Trivia", record.getGameName());
-        assertEquals(8, record.getScore());
-        assertEquals(10, record.getMaxScore());
-        assertNotNull(record.getPlayedAt());
+        assertEquals("Alice", resultStore.savedUsername);
+        assertEquals(1, resultStore.savedScores.size());
+        assertEquals(8, resultStore.savedScores.get(0)[0]);
+        assertEquals(10, resultStore.savedScores.get(0)[1]);
+    }
+
+    @Test
+    public void doesNotSaveScoreWhenNobodyIsLoggedIn() {
+        TriviaSession session = newSession();
+        for (int i = 0; i < 9; i++) {
+            session.submitAnswer("Right");
+        }
+        FakeSessionStore store = new FakeSessionStore(session);
+        RecordingPresenter presenter = new RecordingPresenter();
+        FakeResultStore resultStore = new FakeResultStore(null);
+
+        newInteractor(store, presenter, resultStore)
+                .execute(new SubmitTriviaAnswerInputData("Right"));
+
+        assertTrue(presenter.success.isQuizComplete());
+        assertTrue(resultStore.savedScores.isEmpty());
     }
 }

@@ -33,6 +33,7 @@ import view.login_view.HomeView;
 
 import data_access.InMemoryTriviaSessionDataAccessObject;
 import data_access.TriviaApiDataAccessObject;
+import data_access.TriviaResultDataAccessObject;
 import interface_adapter.review_trivia_results.ReviewTriviaResultsController;
 import interface_adapter.review_trivia_results.ReviewTriviaResultsPresenter;
 import interface_adapter.start_trivia_quiz.StartTriviaQuizController;
@@ -206,8 +207,7 @@ public class AppBuilder {
         final SubmitTriviaAnswerInputBoundary submitTriviaAnswerInteractor = new SubmitTriviaAnswerInteractor(
                 triviaSessionDataAccessObject,
                 new SubmitTriviaAnswerPresenter(triviaViewModel),
-                userDataAccessObject,
-                progressDataAccessObject);
+                new TriviaResultDataAccessObject(userDataAccessObject, progressDataAccessObject));
 
         triviaView.setSubmitTriviaAnswerController(new SubmitTriviaAnswerController(submitTriviaAnswerInteractor));
         return this;
