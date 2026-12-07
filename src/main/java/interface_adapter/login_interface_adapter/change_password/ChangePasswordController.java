@@ -1,4 +1,4 @@
-package interface_adapter.login_interface_adapter.home;
+package interface_adapter.login_interface_adapter.change_password;
 
 import use_case.login_use_case.change_password.ChangePasswordInputBoundary;
 import use_case.login_use_case.change_password.ChangePasswordInputData;

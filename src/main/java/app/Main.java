@@ -9,6 +9,7 @@ public class Main {
                 .addLoginView()
                 .addSignupView()
                 .addHomeView()
+                .addChangePasswordView()
                 .addProgressView()
                 .addSignupUseCase()
                 .addLoginUseCase()

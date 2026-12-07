@@ -1,17 +1,14 @@
 package view.login_view;
 
 import interface_adapter.login_interface_adapter.home.HomeViewModel;
-import interface_adapter.login_interface_adapter.home.HomeState;
-import interface_adapter.login_interface_adapter.home.ChangePasswordController;
 import interface_adapter.login_interface_adapter.logout.LogoutController;
 import interface_adapter.login_interface_adapter.home.HomeViewModelListener;
 import interface_adapter.login_interface_adapter.ViewManagerModel;
 import interface_adapter.trivia_interface_adapter.TriviaViewModel;
+import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModel;
 import use_case.progress_tracker.ProgressView;
 import use_case.progress_tracker.ProgressViewModel;
 
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import javax.swing.*;
 import java.awt.*;
 
@@ -20,11 +17,9 @@ public class HomeView extends JPanel implements HomeViewModelListener {
     private final HomeViewModel homeViewModel;
     private final ViewManagerModel viewManagerModel;
     private LogoutController logoutController;
-    private ChangePasswordController changePasswordController;
     private ProgressViewModel progressViewModel;
     private ProgressView progressView;
-    private final JLabel passwordErrorField = new JLabel();
-    private final JTextField passwordInputField = new JTextField(15);
+    private ChangePasswordViewModel changePasswordViewModel;
     private final JButton changePasswordButton = new JButton("Change Password");
 
     public HomeView(HomeViewModel homeViewModel,
@@ -32,38 +27,17 @@ public class HomeView extends JPanel implements HomeViewModelListener {
         this.homeViewModel = homeViewModel;
         this.viewManagerModel = viewManagerModel;
         this.homeViewModel.addListener(this);
-        passwordInputField.setMaximumSize(passwordInputField.getPreferredSize());
-        passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
-
-            private void documentListenerHelper() {
-                final HomeState currentState = homeViewModel.getState();
-                currentState.setPassword(passwordInputField.getText());
-                homeViewModel.setState(currentState);
-            }
-
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
-
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
-
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
-        });
 
         changePasswordButton.addActionListener(evt -> {
-            final HomeState currentState = homeViewModel.getState();
+            String activeUser = homeViewModel.getState().getUsername();
 
-            this.changePasswordController.execute(
-                    currentState.getPassword(),
-                    currentState.getUsername()
-            );
+            changePasswordViewModel.getState().setUsername(activeUser);
+            changePasswordViewModel.getState().setPassword("");
+            changePasswordViewModel.getState().setPasswordError(null);
+            changePasswordViewModel.notifyStateChanged();
+
+            viewManagerModel.setState(ChangePasswordViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
         });
 
         JLabel title = new JLabel("Welcome to NeuroArcade!");
@@ -129,23 +103,15 @@ public class HomeView extends JPanel implements HomeViewModelListener {
         this.add(progressButton);
         this.add(Box.createVerticalStrut(15));
 
-        JLabel passwordLabel = new JLabel("Enter your new password:");
-        passwordLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        passwordLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        this.add(passwordLabel);
-        this.add(passwordInputField);
-        this.add(passwordErrorField);
         this.add(Box.createVerticalStrut(30));
         this.add(accountButtons);
         this.add(Box.createVerticalGlue());
     }
+
     public void setLogoutController(LogoutController logoutController) {
         this.logoutController = logoutController;
 
-    }
-    public void setChangePasswordController(ChangePasswordController changePasswordController) {
-        this.changePasswordController = changePasswordController;
     }
 
     public void setProgressViewModel(ProgressViewModel progressViewModel) {
@@ -158,19 +124,10 @@ public class HomeView extends JPanel implements HomeViewModelListener {
 
     @Override
     public void stateChanged() {
-        passwordInputField.setText(homeViewModel.getState().getPassword());
     }
 
-    @Override
-    public void passwordChanged() {
-        HomeState state = homeViewModel.getState();
-
-        if (state.getPasswordError() == null) {
-            JOptionPane.showMessageDialog(this,
-                    "Password updated for " + state.getUsername());
-            passwordInputField.setText("");
-        } else {
-            JOptionPane.showMessageDialog(this, state.getPasswordError());
-        }
+    public void setChangePasswordViewModel(
+            ChangePasswordViewModel changePasswordViewModel) {
+        this.changePasswordViewModel = changePasswordViewModel;
     }
 }
