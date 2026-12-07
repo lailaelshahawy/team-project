@@ -29,10 +29,4 @@ public class HomeViewModel {
             listener.stateChanged();
         }
     }
-
-    public void notifyPasswordChangeUpdate() {
-        for (HomeViewModelListener listener : listeners) {
-            listener.passwordChanged();
-        }
-    }
 }

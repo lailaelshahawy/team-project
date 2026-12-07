@@ -7,8 +7,4 @@ public interface HomeViewModelListener {
      */
     void stateChanged();
 
-    /**
-     * A password change attempt occurred.
-     */
-    void passwordChanged();
 }

@@ -37,7 +37,7 @@ public class LogoutPresenter implements LogoutOutputBoundary {
         final HomeState homeState = homeViewModel.getState();
         // 2. set the username in the state to the empty string
         homeState.setUsername("");
-        homeState.setPassword("");        // 3. notify so that the View that is listening is updated.
+        // 3. notify so that the View that is listening is updated.
         this.homeViewModel.notifyStateChanged();
 
         // have prepareSuccessView update the LoginState

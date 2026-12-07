@@ -3,8 +3,10 @@ package app;
 import data_access.login_data_access.FileUserDataAccessObject;
 import entity.login_entity.UserFactory;
 import interface_adapter.login_interface_adapter.ViewManagerModel;
-import interface_adapter.login_interface_adapter.home.ChangePasswordController;
-import interface_adapter.login_interface_adapter.home.ChangePasswordPresenter;
+import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModel;
+import interface_adapter.login_interface_adapter.change_password.ChangePasswordController;
+import interface_adapter.login_interface_adapter.change_password.ChangePasswordPresenter;
+import interface_adapter.login_interface_adapter.home.HomeViewModel;
 import interface_adapter.login_interface_adapter.login.LoginController;
 import interface_adapter.login_interface_adapter.login.LoginPresenter;
 import interface_adapter.login_interface_adapter.login.LoginViewModel;
@@ -25,11 +27,12 @@ import use_case.login_use_case.logout.LogoutOutputBoundary;
 import use_case.login_use_case.signup.SignupInputBoundary;
 import use_case.login_use_case.signup.SignupInteractor;
 import use_case.login_use_case.signup.SignupOutputBoundary;
+import view.login_view.ChangePasswordView;
+import view.login_view.HomeView;
 import view.login_view.LoginView;
 import view.login_view.SignupView;
 import view.login_view.ViewManager;
-import interface_adapter.login_interface_adapter.home.HomeViewModel;
-import view.login_view.HomeView;
+
 
 import data_access.trivia_data_access.InMemoryTriviaSessionDataAccessObject;
 import data_access.trivia_data_access.TriviaApiDataAccessObject;
@@ -68,7 +71,6 @@ public class AppBuilder {
 
     // set which data access implementation to use, can be any
     // of the classes from the data_access package
-
     // DAO version using local file storage
     final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject("users.csv", userFactory);
 
@@ -78,6 +80,8 @@ public class AppBuilder {
     private LoginView loginView;
     private HomeViewModel homeViewModel;
     private HomeView homeView;
+    private ChangePasswordView changePasswordView;
+    private ChangePasswordViewModel changePasswordViewModel;
 
     // One trivia session store shared by the Start, Submit Answer, and Review Results use cases.
     final InMemoryTriviaSessionDataAccessObject triviaSessionDataAccessObject =
@@ -111,6 +115,14 @@ public class AppBuilder {
         return this;
     }
 
+    public AppBuilder addChangePasswordView() {
+        changePasswordViewModel = new ChangePasswordViewModel();
+        changePasswordView = new ChangePasswordView(changePasswordViewModel);
+        cardPanel.add(changePasswordView, ChangePasswordViewModel.VIEW_NAME);
+        homeView.setChangePasswordViewModel(changePasswordViewModel);
+        return this;
+    }
+
     public AppBuilder addSignupUseCase() {
         final SignupOutputBoundary signupOutputBoundary = new SignupPresenter(viewManagerModel,
                 signupViewModel, loginViewModel);
@@ -134,13 +146,13 @@ public class AppBuilder {
     }
 
     public AppBuilder addChangePasswordUseCase() {
-        final ChangePasswordOutputBoundary changePasswordOutputBoundary = new ChangePasswordPresenter(homeViewModel);
+        final ChangePasswordOutputBoundary changePasswordOutputBoundary = new ChangePasswordPresenter(changePasswordViewModel);
 
         final ChangePasswordInputBoundary changePasswordInteractor =
                 new ChangePasswordInteractor(userDataAccessObject, changePasswordOutputBoundary, userFactory);
 
         ChangePasswordController changePasswordController = new ChangePasswordController(changePasswordInteractor);
-        homeView.setChangePasswordController(changePasswordController);
+        changePasswordView.setChangePasswordController(changePasswordController);
         return this;
     }
 
@@ -157,6 +169,7 @@ public class AppBuilder {
 
         final LogoutController logoutController = new LogoutController(logoutInteractor);
         homeView.setLogoutController(logoutController);
+        changePasswordView.setLogoutController(logoutController);
         return this;
     }
 
