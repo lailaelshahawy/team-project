@@ -6,7 +6,7 @@ import interface_adapter.login_interface_adapter.home.ChangePasswordController;
 import interface_adapter.login_interface_adapter.logout.LogoutController;
 import interface_adapter.login_interface_adapter.home.HomeViewModelListener;
 import interface_adapter.login_interface_adapter.ViewManagerModel;
-import interface_adapter.trivia.TriviaViewModel;
+import interface_adapter.trivia_interface_adapter.TriviaViewModel;
 import use_case.progress_tracker.ProgressView;
 import use_case.progress_tracker.ProgressViewModel;
 
