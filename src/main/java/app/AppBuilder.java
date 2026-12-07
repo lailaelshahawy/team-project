@@ -32,6 +32,7 @@ import interface_adapter.login_interface_adapter.home.HomeViewModel;
 import view.login_view.HomeView;
 
 import data_access.trivia_data_access.InMemoryTriviaSessionDataAccessObject;
+import data_access.trivia_data_access.RetryingTriviaQuestionDataAccessObject;
 import data_access.trivia_data_access.TriviaApiDataAccessObject;
 import data_access.trivia_data_access.TriviaResultDataAccessObject;
 import interface_adapter.trivia_interface_adapter.review_trivia_results.ReviewTriviaResultsController;
@@ -56,6 +57,11 @@ import javax.swing.*;
 import java.awt.*;
 
 public class AppBuilder {
+    /** How many times to try loading trivia questions before showing an error. */
+    private static final int TRIVIA_API_MAX_ATTEMPTS = 3;
+    /** How long to wait between attempts to load trivia questions, in milliseconds. */
+    private static final long TRIVIA_API_RETRY_DELAY_MILLIS = 1000;
+
     private final JPanel cardPanel = new JPanel();
     private final CardLayout cardLayout = new CardLayout();
     final UserFactory userFactory = new UserFactory();
@@ -192,7 +198,9 @@ public class AppBuilder {
      */
     public AppBuilder addStartTriviaQuizUseCase() {
         final StartTriviaQuizInputBoundary startTriviaQuizInteractor = new StartTriviaQuizInteractor(
-                new TriviaApiDataAccessObject(), triviaSessionDataAccessObject,
+                new RetryingTriviaQuestionDataAccessObject(new TriviaApiDataAccessObject(),
+                        TRIVIA_API_MAX_ATTEMPTS, TRIVIA_API_RETRY_DELAY_MILLIS),
+                triviaSessionDataAccessObject,
                 new StartTriviaQuizPresenter(triviaViewModel));
 
         triviaView.setStartTriviaQuizController(new StartTriviaQuizController(startTriviaQuizInteractor));
