@@ -11,6 +11,7 @@ import java.util.Map;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 public class ViewProgressInteractorTest {
 
@@ -71,11 +72,13 @@ public class ViewProgressInteractorTest {
         assertEquals(Integer.valueOf(9), highScores.get("Trivia"));
         assertEquals(Integer.valueOf(8), highScores.get("Memory"));
 
-        // History is filtered to "Trivia" and sorted newest first
-        List<ScoreRecord> history = presenter.successOutput.getScoreHistory();
+        // History is filtered to "Trivia", sorted newest first, and formatted as strings
+        List<String> history = presenter.successOutput.getFormattedHistory();
         assertEquals(2, history.size());
-        assertEquals(newerTrivia, history.get(0));
-        assertEquals(olderTrivia, history.get(1));
+        assertTrue(history.get(0).contains("Trivia"));
+        assertTrue(history.get(0).contains("9 / 10"));
+        assertTrue(history.get(1).contains("Trivia"));
+        assertTrue(history.get(1).contains("6 / 10"));
     }
 
     @Test

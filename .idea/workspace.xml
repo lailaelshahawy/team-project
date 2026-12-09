@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -33,41 +31,41 @@
     &quot;assignee&quot;: &quot;Fatma055&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Misty-Unicorn/team-project.git",
-    "accountId": "73bbc981-8b5f-4567-93a8-8b8862e000cc"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Misty-Unicorn/team-project.git&quot;,
+    &quot;accountId&quot;: &quot;73bbc981-8b5f-4567-93a8-8b8862e000cc&quot;
   },
-  "recentNewPullRequestHead": {
-    "server": {
-      "useHttp": false,
-      "host": "github.com",
-      "port": null,
-      "suffix": null
+  &quot;recentNewPullRequestHead&quot;: {
+    &quot;server&quot;: {
+      &quot;useHttp&quot;: false,
+      &quot;host&quot;: &quot;github.com&quot;,
+      &quot;port&quot;: null,
+      &quot;suffix&quot;: null
     },
-    "owner": "lailaelshahawy",
-    "repository": "team-project"
+    &quot;owner&quot;: &quot;lailaelshahawy&quot;,
+    &quot;repository&quot;: &quot;team-project&quot;
   }
-}]]></component>
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5275548494584859" />
-      <entry key="MS500" value="3.609771269571095" />
-      <entry key="S2" value="7.337591263941572" />
-      <entry key="S5" value="13.946576402236122" />
-      <entry key="S10" value="22.795541565785584" />
-      <entry key="S30" value="41.31327736227322" />
-      <entry key="S60" value="51.52546812128713" />
-      <entry key="M2" value="62.89283476841024" />
-      <entry key="M5" value="85.31426662144774" />
-      <entry key="M10" value="106.58724137384968" />
-      <entry key="M15" value="118.25044894084408" />
-      <entry key="M30" value="133.83145368982127" />
-      <entry key="H1" value="143.5863499301472" />
-      <entry key="H2" value="149.06660714190653" />
-      <entry key="H4" value="151.97405295168838" />
-      <entry key="D1" value="154.48721451521521" />
-      <entry key="W1" value="154.92653462943483" />
+      <entry key="MS100" value="1.7227927121314546" />
+      <entry key="MS500" value="3.652848554929457" />
+      <entry key="S2" value="6.097167562329106" />
+      <entry key="S5" value="9.382447000534057" />
+      <entry key="S10" value="15.559954758396085" />
+      <entry key="S30" value="40.554322835974" />
+      <entry key="S60" value="60.696778024525095" />
+      <entry key="M2" value="80.30085515743833" />
+      <entry key="M5" value="109.38678908955826" />
+      <entry key="M10" value="133.69878512724986" />
+      <entry key="M15" value="146.65838272697331" />
+      <entry key="M30" value="163.8139536738013" />
+      <entry key="H1" value="174.50842106441237" />
+      <entry key="H2" value="180.50822362282406" />
+      <entry key="H4" value="183.68971121259085" />
+      <entry key="D1" value="186.4390823799467" />
+      <entry key="W1" value="186.91964008530869" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -89,23 +87,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.482632877091868" />
-      <entry key="MS500" value="3.5653040797765123" />
-      <entry key="S2" value="7.316683676301591" />
-      <entry key="S5" value="13.93427011117044" />
-      <entry key="S10" value="22.786751236068834" />
-      <entry key="S30" value="41.30817838080047" />
-      <entry key="S60" value="51.522255516634935" />
-      <entry key="M2" value="62.89082333781134" />
-      <entry key="M5" value="85.31311393571477" />
-      <entry key="M10" value="106.58649050175765" />
-      <entry key="M15" value="118.24988316940151" />
-      <entry key="M30" value="133.83112676731932" />
-      <entry key="H1" value="143.5861725748414" />
-      <entry key="H2" value="149.0665145464161" />
-      <entry key="H4" value="151.97400561270183" />
-      <entry key="D1" value="154.48720647520483" />
-      <entry key="W1" value="154.92653347710944" />
+      <entry key="MS100" value="1.6688517273497787" />
+      <entry key="MS500" value="3.60372477266174" />
+      <entry key="S2" value="6.077479451557024" />
+      <entry key="S5" value="9.372574012175912" />
+      <entry key="S10" value="15.55274116120998" />
+      <entry key="S30" value="40.54857401093103" />
+      <entry key="S60" value="60.69254322498394" />
+      <entry key="M2" value="80.29805334593209" />
+      <entry key="M5" value="109.38523131783028" />
+      <entry key="M10" value="133.6978110998351" />
+      <entry key="M15" value="146.6576621165654" />
+      <entry key="M30" value="163.8135455341587" />
+      <entry key="H1" value="174.50820193821235" />
+      <entry key="H2" value="180.5081098161303" />
+      <entry key="H4" value="183.68965318149375" />
+      <entry key="D1" value="186.4390725454372" />
+      <entry key="W1" value="186.91963867631426" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -120,35 +118,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Application.TriviaDemo.executor": "Run",
-    "JUnit.LoginInteractorTest.executor": "Run",
-    "JUnit.LogoutInteractorTest.executor": "Run",
-    "JUnit.SignupInteractorTest.executor": "Run",
-    "JUnit.ViewProgressInteractorTest.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "git.auto.fetch.suggestion.counter": "1",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/FatamahAlzahra/IdeaProjects/team-project/src/main/java",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.TriviaDemo.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LoginInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LogoutInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.SignupInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ViewProgressInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/FatamahAlzahra/IdeaProjects/team-project/src/main/java&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/main/java" />
