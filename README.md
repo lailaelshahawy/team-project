@@ -1,25 +1,18 @@
-# Team Project
+# NeuroArcade - Cognitive Minigames Swing Application
 
-Please keep this up-to-date with information about your project throughout the term.
+## Team Information
 
-The readme should include information such as:
-- a summary of what your application is all about
-- a list of the user stories, along with who is responsible for each one
-- information about the API(s) that your project uses 
-- screenshots or animations demonstrating current functionality
+### Team Members
+- Laila Elshahawy
+- Fatma Alzahra Al Hooti
+- Alsade Daley
+- Yeon Ji Kim
 
-By keeping this README up-to-date,
-your team will find it easier to prepare for the final presentation
-at the end of the term.
-
-
- # Cognitive mini-games application (Working title)
-    
 ## Domain: 
 
 **Educational entertainment**
 
-Cognitive Mini-Games is a Java desktop application which features short, interactive challenges in visual memory and general knowledge. Players can create accounts, play games at different difficulty levels, and review their past results and achievements. The application will use a Java Swing graphical user interface, follow Clean Architecture and SOLID principles, and persist account and game data between sessions.
+NeuroArcade is a Java desktop application which features short, interactive challenges in visual memory and general knowledge. Players can create accounts, play games at different difficulty levels, and review their past results and achievements. The application uses a Java Swing graphical user interface, follows Clean Architecture and SOLID principles, and saves account and game data between sessions.
 
 Our minimum viable product (MVP) consists of a card-matching memory game, API-powered trivia quiz, user authentication, and a player progress dashboard. Additional mini-games may be considered as future extensions, not as part of the initial MVP.
 
@@ -32,7 +25,7 @@ As a player, I want to flip cards to find matching pairs at different difficulty
 As a player, I want to complete a ten-question trivia quiz in a category and difficulty level of my choice so that I can test my knowledge, receive a final score, and review my answers after the quiz.
 
 ### User Story 3: Progress Tracking
-As a player, I want to memory.view my past game results, personal bests, and achievements so that I can monitor my progress over time.
+As a player, I want to view my past game results, personal bests, and achievements so that I can monitor my progress over time.
 
 ### User Story 4: Player Authentication
 As a player, I want to create and securely access my account so that my game results and progress remain associated with my profile across sessions.
@@ -43,6 +36,57 @@ As a player, I want to create and securely access my account so that my game res
 - Start Trivia Quiz
 - Submit Trivia Answer
 - Review Trivia Results
+
+#### Use Case 1: Start Trivia Quiz
+
+- **Primary actor:** Player
+- **Supporting actor:** The Trivia API
+- **Preconditions:** The player is logged in and has opened the trivia game.
+- **Trigger:** The player chooses a category and difficulty and asks to start a quiz.
+- **Success outcome:** A new ten-question quiz has started and the first question is shown.
+
+**Main success scenario:**
+1. The player chooses a category and a difficulty level.
+2. The player asks to start a quiz.
+3. The system gets ten matching questions from The Trivia API.
+4. The system creates a new quiz, with each question's answers in random order.
+5. The system shows question 1 of 10.
+
+**Extensions:**
+- 3a. The request fails (for example, a brief network problem): the system tries again, up to three attempts in total.
+- 3b. Every attempt fails: the system says the questions could not be loaded, and no quiz is started.
+
+#### Use Case 2: Submit Trivia Answer
+
+- **Primary actor:** Player
+- **Preconditions:** A quiz is in progress.
+- **Trigger:** The player chooses an answer and asks to submit it.
+- **Success outcome:** The answer is recorded, the score is updated, and the next question (or the final score) is shown.
+
+**Main success scenario:**
+1. The player chooses one of the four answers.
+2. The player asks to submit it.
+3. The system checks the answer and updates the score.
+4. The system shows whether it was correct (and the right answer if not).
+5. The system shows the next question.
+
+**Extensions:**
+- 2a. No answer was chosen: the system asks the player to choose one and stays on the same question.
+- 5a. That was the tenth question: the system shows the final score, saves it to the player's progress, and lets them review their results.
+
+#### Use Case 3: Review Trivia Results
+
+- **Primary actor:** Player
+- **Preconditions:** The player has answered all ten questions.
+- **Trigger:** The player asks to review their results.
+- **Success outcome:** The player sees how they answered each question.
+
+**Main success scenario:**
+1. The player asks to review their results.
+2. The system shows the final score and, for each question, the player's answer, whether it was correct, and the correct answer.
+
+**Extensions:**
+- 1a. The quiz is not finished yet: the system says all ten questions must be answered first.
 
 ### Memory Challenge — Alsade
 - Select a memory game difficulty 
@@ -108,22 +152,31 @@ Extensions:
 | Alsade | Play Memory challenge | Player can play an easy card matching game on a 3x4 grid and receives a final message on whether they won or lost|
 | Fatma | Player authentication | Player signs in into the app, player's username and password saved for future login, and user be able to logout anytime with automatic saving |
 | Angela | Progress tracking | Player can view highscores and score history for all games from logged in menu. |
-The MVP will be a Java Swing applications that allows users to register and log in, play a card-matching memory game, API-based trivia quiz game, and memory.view their saved game results. Each team member will use clean architecture to implement the use case they are leading.
+
+The MVP will be a Java Swing applications that allows users to register and log in, play a card-matching memory game, API-based trivia quiz game, and view their saved game results. Each team member will use clean architecture to implement the use case they are leading.
 
 
 ## Entities
 
 ### Shared Entities
 
-- **Player:** Represents a registered user of the application, including their unique player ID, username, and account information. Used by authentication, gameplay, and progress tracking.
+- **User:** a registered player account. Used by authentication, and to link game results to the logged-in player.
+  - Instance variables: name, password
+  - Methods: getName(), getPassword()
 
-- **GameResult:** Represents the outcome of a completed mini-game, including the player ID, game type, difficulty, final score, and completion date. Used by both games and the progress-tracking feature.
+- **ScoreRecord:** one saved game result. Both games save one when a game ends, and progress tracking reads them.
+  - Instance variables: username, gameName (Trivia or Memory), score, maxScore, playedAt
+  - Methods: getUsername(), getGameName(), getScore(), getMaxScore(), getPlayedAt(), getFormattedDate()
 
 ### Trivia Challenge Entities (Laila)
 
-- **TriviaQuestion:** Represents a multiple-choice trivia question, including the question text, four answer options, the correct answer, category, and difficulty.
+- **TriviaQuestion:** one multiple-choice question.
+  - Instance variables: questionText, options (the four answers), correctAnswer, category, difficulty
+  - Methods: isCorrect(answer), plus getters for each variable
 
-- **TriviaSession:** Represents an active trivia quiz containing ten questions. Tracks the player's submitted answers, current question, score, and completion status.
+- **TriviaSession:** one ten-question quiz in progress.
+  - Instance variables: questions (the ten questions), submittedAnswers, score
+  - Methods: getCurrentQuestion(), submitAnswer(answer), isComplete(), getScore(), getAnsweredCount()
 
 ### Memory Game Entities (Alsade)
 
@@ -135,7 +188,6 @@ The MVP will be a Java Swing applications that allows users to register and log 
 ### Progress Tracking Entities
 - **ScoreRecord:** Represents a single persisted game score entry for a player, including the username, game name (Trivia or Memory), achieved score, maximum score, and time played (playedAt). Used to build score history and compute per-game high scores.
 
-- **ProgressSummary:** Represents aggregated progress data for a player across games or within a selected game filter, including high scores by game and sorted past score records.
 
 ## API Usage 
 ### The Trivia API
@@ -143,4 +195,68 @@ The MVP will be a Java Swing applications that allows users to register and log 
 - **API Name:** The Trivia API
 - **Documentation:** https://the-trivia-api.com/docs/
   
-- The Trivia Challenge will use The Trivia API to retrieve multiple-choice questions based on the player's selected category and difficulty level.
+- The Trivia Challenge uses The Trivia API to retrieve multiple-choice questions based on the player's selected category and difficulty level. For each quiz, the app sends one request, for example:
+ 
+```
+GET https://the-trivia-api.com/v2/questions?limit=10&categories=science&difficulties=easy
+```
+The response is a JSON list of ten questions. For each one, the app reads the question text, the correct answer, the three incorrect answers, the category, and the difficulty. It shuffles the four answers (the API lists the correct answer separately) and builds a `TriviaQuestion` entity.
+ 
+How it fits the architecture:
+- All HTTP and JSON code is in `TriviaApiDataAccessObject` (data access layer). The Start Trivia Quiz interactor only calls `fetchQuestions(category, difficulty)` on `StartTriviaQuizDataAccessInterface`, so it depends only on an abstraction, never on low-level details like HTTP or JSON, and the API could be swapped by changing one class. This keeps coupling low and follows the Dependency Inversion Principle.
+- `RetryingTriviaQuestionDataAccessObject` wraps the API class and tries the request up to three times (one second apart) before giving up.
+- If the request still fails (no internet, a non-200 status, or bad JSON), the error is turned into one message ("Could not load trivia questions. Please try again.") that the player sees. The app does not crash.
+
+## Design Patterns
+
+- **Decorator:** `RetryingTriviaQuestionDataAccessObject` implements the same interface as `TriviaApiDataAccessObject`, holds it, and adds automatic retries around its `fetchQuestions` calls. Neither the API class nor the interactor changed; only one line in `AppBuilder` wraps the API class.
+- **Observer:** each view listens to its view model (`PropertyChangeSupport`). Presenters update the view model's state, and the view model notifies the view, which redraws.
+- **Builder:** `AppBuilder` creates the real objects and connects the views, controllers, interactors, presenters, and data access objects step by step.
+
+## Testing
+
+Tests are in `src/test/java` and use JUnit. Run them with mvn test, or in IntelliJ by right-clicking `src/test/java` and choosing **Run 'All Tests'**.
+
+The interactors are tested with fake data access objects and recording presenters, so success and failure cases (such as the API failing or no answer being selected) can be tested without a UI, files, or internet. The trivia entities and use cases have 100% line coverage.
+
+## Code Quality
+
+The project uses Checkstyle with the course's Google style rules (`checkstyle/google_checks.xml`). It runs as part of the Maven build (`mvn validate`) and in IntelliJ with the CheckStyle-IDEA plugin. It lists warnings without failing the build. The project uses 4-space indentation and underscore package names (such as `trivia_use_case`) throughout, which Google style flags, so those two warning types are expected.
+
+---
+
+## Design Diagrams
+
+### UML Class Diagram
+
+**Submit Trivia Answer (Laila)**
+
+![UML class diagram for Submit Trivia Answer](images/Submit_Trivia_Answer_UML.png)
+
+The diagram is split into the four Clean Architecture layers. Every dependency that crosses a layer points inward, toward the use case and entities. The data access objects implement interfaces owned by the use case (dependency inversion).
+
+### Sequence Diagrams
+
+**Submit Trivia Answer (Laila)**
+
+![Sequence diagram for Submit Trivia Answer](images/Submit_Trivia_Answer_Sequence.png)
+
+What happens, in order, when the player clicks Submit answer: the controller passes the answer to the interactor, the interactor gets the session and lets the `TriviaSession` entity check the answer, saves the session, saves the final score once the quiz is complete, and sends the result to the presenter. The presenter updates the view model, which notifies the view to redraw.
+
+---
+
+## How to Run
+
+1. Open the project in IntelliJ with JDK 11 or newer, and let Maven load the dependencies.
+2. Run `src/main/java/app/Main.java`.
+3. Sign up, log in, and choose a game from the home screen. The trivia game needs an internet connection.
+
+Accounts are saved in `users.csv` and scores in `scores.csv`, in the project folder, so they persist between sessions.
+
+---
+
+## Notes
+
+- The trivia game needs an internet connection, because questions come from The Trivia API.
+- CheckStyle: 4-space indentation and underscore package names are project-wide conventions, so those warnings are expected.
+- Possible future improvements: caching trivia questions for offline play, and adding more game types.

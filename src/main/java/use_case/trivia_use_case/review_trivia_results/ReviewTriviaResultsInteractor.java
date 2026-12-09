@@ -2,14 +2,19 @@ package use_case.trivia_use_case.review_trivia_results;
 
 import entity.trivia_entity.TriviaQuestion;
 import entity.trivia_entity.TriviaSession;
-
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Builds the score and question-by-question review of a finished quiz.
+ */
 public class ReviewTriviaResultsInteractor implements ReviewTriviaResultsInputBoundary {
     private final ReviewTriviaResultsDataAccessInterface sessionDataAccess;
     private final ReviewTriviaResultsOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with where to find the quiz and who to present results to.
+     */
     public ReviewTriviaResultsInteractor(ReviewTriviaResultsDataAccessInterface sessionDataAccess,
                                          ReviewTriviaResultsOutputBoundary presenter) {
         this.sessionDataAccess = sessionDataAccess;

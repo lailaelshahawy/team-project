@@ -1,4 +1,7 @@
-package use_case.progress_tracker;
+package data_access.progress_tracker_data_access;
+
+import entity.progress_tracker_entity.ScoreRecord;
+import use_case.progress_tracker_use_case.ViewProgressDataAccessInterface;
 
 import java.io.*;
 import java.nio.file.*;

@@ -17,6 +17,9 @@ public class SubmitTriviaAnswerOutputData {
     private final String nextQuestionText;
     private final List<String> nextOptions;
 
+    /**
+     * Creates the output for one answered question.
+     */
     public SubmitTriviaAnswerOutputData(boolean correct, String correctAnswer, int score,
                                         int totalQuestions, boolean quizComplete,
                                         int nextQuestionNumber, String nextQuestionText,

@@ -1,4 +1,4 @@
-package use_case.progress_tracker;
+package use_case.progress_tracker_use_case;
 
 import java.util.List;
 import java.util.Map;
@@ -6,14 +6,14 @@ import java.util.Map;
 public class ViewProgressOutputData {
     private final String selectedGame;
     private final Map<String, Integer> highScoresByGame;
-    private final List<ScoreRecord> scoreHistory;
+    private final List<String> formattedHistory;
 
     public ViewProgressOutputData(String selectedGame,
                                   Map<String, Integer> highScoresByGame,
-                                  List<ScoreRecord> scoreHistory) {
+                                  List<String> formattedHistory) {
         this.selectedGame = selectedGame;
         this.highScoresByGame = highScoresByGame;
-        this.scoreHistory = scoreHistory;
+        this.formattedHistory = formattedHistory;
     }
 
     public String getSelectedGame() {
@@ -24,7 +24,7 @@ public class ViewProgressOutputData {
         return highScoresByGame;
     }
 
-    public List<ScoreRecord> getScoreHistory() {
-        return scoreHistory;
+    public List<String> getFormattedHistory() {
+        return formattedHistory;
     }
 }

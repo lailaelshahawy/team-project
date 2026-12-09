@@ -4,23 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/create_game/CreateGameInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/create_game/CreateGameInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/create_game/CreateGameOutputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/create_game/CreateGameOutputData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameInputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameInputBoundary.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameInputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameInputData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameOutputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameOutputBoundary.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameOutputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/play_game/PlayGameOutputData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInputBoundary.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInputData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/memory_view/CreateGameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/memory_view/CreateGameView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/MemoryGameTest/Create Easy Game Use Case Test.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/MemoryGameTest/Create Hard Game Use Case Test.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/MemoryGameTest/Select Difficulty Use Case Test.png" beforeDir="false" />
-    </list>
+    <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -49,8 +33,8 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/lailaelshahawy/team-project.git&quot;,
-    &quot;accountId&quot;: &quot;47371644-f6c1-49ce-80de-137bcefa097a&quot;
+    &quot;url&quot;: &quot;https://github.com/Misty-Unicorn/team-project.git&quot;,
+    &quot;accountId&quot;: &quot;73bbc981-8b5f-4567-93a8-8b8862e000cc&quot;
   },
   &quot;recentNewPullRequestHead&quot;: {
     &quot;server&quot;: {
@@ -63,6 +47,65 @@
     &quot;repository&quot;: &quot;team-project&quot;
   }
 }</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.7227927121314546" />
+      <entry key="MS500" value="3.652848554929457" />
+      <entry key="S2" value="6.097167562329106" />
+      <entry key="S5" value="9.382447000534057" />
+      <entry key="S10" value="15.559954758396085" />
+      <entry key="S30" value="40.554322835974" />
+      <entry key="S60" value="60.696778024525095" />
+      <entry key="M2" value="80.30085515743833" />
+      <entry key="M5" value="109.38678908955826" />
+      <entry key="M10" value="133.69878512724986" />
+      <entry key="M15" value="146.65838272697331" />
+      <entry key="M30" value="163.8139536738013" />
+      <entry key="H1" value="174.50842106441237" />
+      <entry key="H2" value="180.50822362282406" />
+      <entry key="H4" value="183.68971121259085" />
+      <entry key="D1" value="186.4390823799467" />
+      <entry key="W1" value="186.91964008530869" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.6688517273497787" />
+      <entry key="MS500" value="3.60372477266174" />
+      <entry key="S2" value="6.077479451557024" />
+      <entry key="S5" value="9.372574012175912" />
+      <entry key="S10" value="15.55274116120998" />
+      <entry key="S30" value="40.54857401093103" />
+      <entry key="S60" value="60.69254322498394" />
+      <entry key="M2" value="80.29805334593209" />
+      <entry key="M5" value="109.38523131783028" />
+      <entry key="M10" value="133.6978110998351" />
+      <entry key="M15" value="146.6576621165654" />
+      <entry key="M30" value="163.8135455341587" />
+      <entry key="H1" value="174.50820193821235" />
+      <entry key="H2" value="180.5081098161303" />
+      <entry key="H4" value="183.68965318149375" />
+      <entry key="D1" value="186.4390725454372" />
+      <entry key="W1" value="186.91963867631426" />
+    </decayedShown>
+  </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -75,39 +118,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Application.MemoryGameDemo.executor": "Run",
-    "Application.TriviaDemo.executor": "Run",
-    "Application.app.MemoryGameDemo.executor": "Run",
-    "JUnit.CreateGameInteractorTest.executor": "Run",
-    "JUnit.LoginInteractorTest.executor": "Run",
-    "JUnit.LogoutInteractorTest.executor": "Run",
-    "JUnit.PlayGameInteractorTest.endingGameMarksItAsOver.executor": "Run",
-    "JUnit.PlayGameInteractorTest.executor": "Run",
-    "JUnit.RecordResultInteractorTest.executor": "Run",
-    "JUnit.SignupInteractorTest.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "chore/project-architecture-setup",
-    "git.auto.fetch.suggestion.counter": "1",
-    "kotlin-language-version-configured": "true",
-    "last_directory_selection": "C:/Users/alsad/IdeaProjects/team-project/src/main/java/use_case",
-    "last_opened_file_path": "C:/Users/alsad/IdeaProjects/team-project/src/main/java/use_case",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.TriviaDemo.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LoginInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LogoutInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.SignupInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ViewProgressInteractorTest.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/FatamahAlzahra/IdeaProjects/team-project/src/main/java&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
   }
 }</component>
   <component name="RecentsManager">
@@ -216,8 +253,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10315.125" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10315.125" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
       </set>
     </attachedChunks>
   </component>

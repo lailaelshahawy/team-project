@@ -3,8 +3,8 @@ package data_access.trivia_data_access;
 import entity.login_entity.User;
 import org.junit.Test;
 import use_case.login_use_case.login.LoginUserDataAccessInterface;
-import use_case.progress_tracker.ScoreRecord;
-import use_case.progress_tracker.ViewProgressDataAccessInterface;
+import entity.progress_tracker_entity.ScoreRecord;
+import use_case.progress_tracker_use_case.ViewProgressDataAccessInterface;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,7 @@
-package use_case.progress_tracker;
+package interface_adapter.progress_tracker_interface_adapter;
+
+import use_case.progress_tracker_use_case.ViewProgressInputBoundary;
+import use_case.progress_tracker_use_case.ViewProgressInputData;
 
 public class ViewProgressController {
     private final ViewProgressInputBoundary interactor;

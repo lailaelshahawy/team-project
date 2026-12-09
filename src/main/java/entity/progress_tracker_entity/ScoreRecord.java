@@ -1,4 +1,4 @@
-package use_case.progress_tracker;
+package entity.progress_tracker_entity;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
