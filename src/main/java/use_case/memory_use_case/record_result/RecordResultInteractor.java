@@ -3,9 +3,14 @@ package use_case.memory_use_case.record_result;
 
 import entity.memory_entity.MemoryGame;
 import entity.memory_entity.Progress;
+import use_case.progress_tracker.ScoreRecord;
+import use_case.progress_tracker.ViewProgressDataAccessInterface;
 
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.function.Supplier;
+
 
 /**
  * Interactor responsible for recording the results of completed memory games.
@@ -24,18 +29,44 @@ public class RecordResultInteractor
     private final Progress progress;
 
     /**
+     * The data access object used to save score records.
+     */
+    private final ViewProgressDataAccessInterface progressDataAccess;
+
+    /**
+     * Supplies the username of the current player.
+     */
+    private final Supplier<String> currentUsernameSupplier;
+
+    /**
      * The IDs of games whose results have already been recorded.
      */
     private final Set<String> recordedGameIds = new HashSet<>();
 
     /**
-     * Constructs a RecordResultInteractor with the progress entity
-     * that will be updated when game results are recorded.
+     * Constructs a RecordResultInteractor with the given progress entity.
      *
      * @param progress the progress entity to update
      */
-    public RecordResultInteractor(Progress progress){
+    public RecordResultInteractor(Progress progress) {
+        this(progress, null, null);
+    }
+
+    /**
+     * Constructs a RecordResultInteractor with progress tracking
+     * and data access dependencies.
+     *
+     * @param progress the progress entity to update
+     * @param progressDataAccess the data access object used to save score records
+     * @param currentUsernameSupplier supplies the current player's username
+     */
+    public RecordResultInteractor(
+            Progress progress,
+            ViewProgressDataAccessInterface progressDataAccess,
+            Supplier<String> currentUsernameSupplier) {
         this.progress = progress;
+        this.progressDataAccess = progressDataAccess;
+        this.currentUsernameSupplier = currentUsernameSupplier;
     }
 
     /**
@@ -79,7 +110,18 @@ public class RecordResultInteractor
             progress.recordLoss(memoryGame.getDifficulty());
         }
 
+        String username = currentUsernameSupplier != null ? currentUsernameSupplier.get() : null;
+        if (username != null && !username.isBlank() && progressDataAccess != null) {
+            int gameScore = gameWon ? (1 + memoryGame.getMistakesLeft()) : 0;
+            int maxScore = 11; // 1 win point + up to 10 mistakesLeft
+            progressDataAccess.saveScoreRecord(new ScoreRecord(
+                    username,
+                    "Memory",
+                    gameScore,
+                    maxScore,
+                    LocalDateTime.now()
+            ));
+        }
+
         recordedGameIds.add(gameId);
     }
-
-}

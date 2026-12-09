@@ -62,6 +62,11 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
     private final JButton startButton;
 
     /**
+    * Button used to return to home
+    */
+    private final JButton backButton = new JButton("Back to Home");
+
+    /**
      * Label used to display game creation error messages.
      */
     private final JLabel errorMessageLabel;
@@ -127,6 +132,16 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
             }
         });
     }
+    
+  /**
+  * Sets the action to perform when the back button is clicked.
+  *
+  * @param backToHomeAction the action to execute when returning to the home screen
+  */
+   public void setBackToHomeAction(Runnable backToHomeAction) {
+        backButton.setVisible(true);
+        backButton.addActionListener(e -> backToHomeAction.run());
+    }
 
     /**
      * Initializes the layout and visual components of the create game screen.
@@ -151,6 +166,8 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         mediumButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         hardButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        backButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        backButton.setVisible(false);
         errorMessageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel instructionsLabel = new JLabel(instructions);
@@ -188,6 +205,8 @@ public class CreateGameView extends JPanel implements CreateGameViewModelListene
         add(Box.createVerticalStrut(25));
         add(startButton);
         add(Box.createVerticalStrut(15));
+        add(Box.createVerticalStrut(10));
+        add(backButton);
         add(errorMessageLabel);
         add(Box.createVerticalStrut(25));
         add(instructionsLabel);

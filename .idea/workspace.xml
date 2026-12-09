@@ -49,8 +49,8 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/Misty-Unicorn/team-project.git&quot;,
-    &quot;accountId&quot;: &quot;73bbc981-8b5f-4567-93a8-8b8862e000cc&quot;
+    &quot;url&quot;: &quot;https://github.com/lailaelshahawy/team-project.git&quot;,
+    &quot;accountId&quot;: &quot;47371644-f6c1-49ce-80de-137bcefa097a&quot;
   },
   &quot;recentNewPullRequestHead&quot;: {
     &quot;server&quot;: {
@@ -63,65 +63,6 @@
     &quot;repository&quot;: &quot;team-project&quot;
   }
 }</component>
-  <component name="NextEditCompletionFeaturesState">
-    <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000001903733" />
-      <entry key="S30" value="1.0016402514998324" />
-      <entry key="S60" value="1.09559839894724" />
-      <entry key="M2" value="1.8196060351467325" />
-      <entry key="M5" value="4.31118697893308" />
-      <entry key="M10" value="6.416940289829316" />
-      <entry key="M15" value="7.404493578722202" />
-      <entry key="M30" value="8.585377435967558" />
-      <entry key="H1" value="9.26061980825799" />
-      <entry key="H2" value="9.621904357128805" />
-      <entry key="H4" value="9.808800102553889" />
-      <entry key="D1" value="9.967830044663263" />
-      <entry key="W1" value="9.995396806026575" />
-    </decayedCancelled>
-    <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
-    </decayedSelected>
-    <decayedShown>
-      <entry key="MS100" value="0.9012504626108302" />
-      <entry key="MS500" value="0.9794202975869268" />
-      <entry key="S2" value="0.9948148855014217" />
-      <entry key="S5" value="0.9979227189990506" />
-      <entry key="S10" value="0.9989608197220542" />
-      <entry key="S30" value="1.0012415133127404" />
-      <entry key="S60" value="1.0939587250967777" />
-      <entry key="M2" value="1.8135170008854118" />
-      <entry key="M5" value="4.301867056384564" />
-      <entry key="M10" value="6.4094510142020225" />
-      <entry key="M15" value="7.39862488656817" />
-      <entry key="M30" value="8.58192207353481" />
-      <entry key="H1" value="9.258743704017187" />
-      <entry key="H2" value="9.620926669298802" />
-      <entry key="H4" value="9.808301015742176" />
-      <entry key="D1" value="9.967745411692693" />
-      <entry key="W1" value="9.995384679660193" />
-    </decayedShown>
-  </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -168,17 +109,12 @@
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2"
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\alsad\IdeaProjects\team-project\src\main\java\use_case" />
-      <recent name="C:\Users\alsad\IdeaProjects\team-project\src\main\java\use_case\memory_use_case" />
       <recent name="$PROJECT_DIR$/src/main/java" />
       <recent name="$PROJECT_DIR$/src/main" />
       <recent name="$PROJECT_DIR$/src/login-interface/java" />
-    </key>
-    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
-      <recent name="interface_adapter.memory_interface_adapter" />
     </key>
   </component>
   <component name="RunManager" selected="JUnit.PlayGameInteractorTest.endingGameMarksItAsOver">
@@ -280,7 +216,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10315.125" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10315.125" />
       </set>
     </attachedChunks>
   </component>

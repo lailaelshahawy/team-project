@@ -3,6 +3,8 @@ package view.login_view;
 import interface_adapter.login_interface_adapter.login.LoginController;
 import interface_adapter.login_interface_adapter.login.LoginState;
 import interface_adapter.login_interface_adapter.login.LoginViewModel;
+import interface_adapter.login_interface_adapter.ViewManagerModel;
+import interface_adapter.login_interface_adapter.signup.SignupViewModel;
 
 import interface_adapter.login_interface_adapter.login.LoginViewModelListener;
 import javax.swing.*;
@@ -15,9 +17,10 @@ import java.awt.event.ActionListener;
 /**
  * The View for when the user is logging into the program.
  */
-public class LoginView extends JPanel implements ActionListener, LoginViewModelListener {
+public class LoginView extends JPanel implements LoginViewModelListener {
 
     private final LoginViewModel loginViewModel;
+    private final ViewManagerModel viewManagerModel;
 
     private final JTextField usernameInputField = new JTextField(15);
     private final JLabel loginErrorField = new JLabel();
@@ -25,12 +28,13 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
     private final JPasswordField passwordInputField = new JPasswordField(15);
 
     private final JButton logIn;
-    private final JButton cancel;
+    private final JButton backButton;
     private LoginController loginController = null;
 
-    public LoginView(LoginViewModel loginViewModel) {
+    public LoginView(LoginViewModel loginViewModel, ViewManagerModel viewManagerModel) {
 
         this.loginViewModel = loginViewModel;
+        this.viewManagerModel = viewManagerModel;
         this.loginViewModel.addListener(this);
 
         final JLabel title = new JLabel("Login Screen");
@@ -44,8 +48,8 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
         final JPanel buttons = new JPanel();
         logIn = new JButton("log in");
         buttons.add(logIn);
-        cancel = new JButton("cancel");
-        buttons.add(cancel);
+        backButton = new JButton("Back to Sign Up");
+        buttons.add(backButton);
 
         logIn.addActionListener(
                 new ActionListener() {
@@ -62,7 +66,10 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
                 }
         );
 
-        cancel.addActionListener(this);
+        backButton.addActionListener(evt -> {
+            viewManagerModel.setState(SignupViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
 
         usernameInputField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -89,6 +96,7 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
         });
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.add(Box.createVerticalGlue());
 
         passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -121,14 +129,6 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
         this.add(buttons);
     }
 
-    /**
-     * React to a button click that results in evt.
-     * @param evt the ActionEvent to react to
-     */
-    public void actionPerformed(ActionEvent evt) {
-        System.out.println("Click " + evt.getActionCommand());
-    }
-
     @Override
     public void stateChanged() {
         setFields(loginViewModel.getState());
@@ -137,8 +137,8 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
 
     private void setFields(LoginState state) {
         usernameInputField.setText(state.getUsername());
+        passwordInputField.setText(state.getPassword());
     }
-
     public void setLoginController(LoginController loginController) {
         this.loginController = loginController;
     }
