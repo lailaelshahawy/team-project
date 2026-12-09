@@ -1,4 +1,8 @@
-package use_case.progress_tracker;
+package interface_adapter.progress_tracker_interface_adapter;
+
+import entity.progress_tracker_entity.ScoreRecord;
+import use_case.progress_tracker_use_case.ViewProgressOutputData;
+import use_case.progress_tracker_use_case.ViewProgressOutputBoundary;
 
 import java.util.ArrayList;
 import java.util.List;
