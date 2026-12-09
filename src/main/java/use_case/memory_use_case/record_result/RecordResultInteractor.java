@@ -125,3 +125,4 @@ public class RecordResultInteractor
 
         recordedGameIds.add(gameId);
     }
+}
