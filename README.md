@@ -258,9 +258,17 @@ The MVP will be a Java Swing applications that allows users to register and log 
 ### Memory Game Entities (Alsade)
 
 - **MemoryGame:** Represents a card matching game session with game ID, difficulty and score.
+  - Instance variables: gameId, difficulty, board, mistakesLeft, firstSelectedCard, secondSelectedCard, waitingForMismatch, gameOver
+  - Methods: getMistakesLeft(), getBoard(), getDifficulty(), getGameID(), selectCard(row, column), getInstructions(), hideUnmatchedCards(), isGameComplete(), endGame(), isGameOver()
 - **Board:** Represents a game board with rows, columns, cards, difficulty.
-- **Card** Represents a game card that can be flipped etc. 
-- **Progress** Tracks the player's overall performance across memory games of different difficulty levels. It maintains the player's total score, as well as the number of games won and lost for each difficulty level 
+  - Instance variables: rows, columns, cardsLayout
+  - Methods: createBoard(list of cards), getLayout()
+- **Card** Represents a game card that can be flipped etc.
+  - Instance variables: pairId, faceUp, matched, imagePath 
+  - Methods: isFaceUp(), setFaceUp(faceUp), getPairId(), isMatched(), setMatched(matched), checkMatch(card), getImagePath()
+- **Progress** Tracks the player's overall performance across memory games of different difficulty levels. It maintains the player's total score, as well as the number of games won and lost for each difficulty level
+   - Instance variables: totalScore, gamesWon, gamesLost
+   - Methods: recordWin(difficulty, mistakesLeft), recordLoss(difficulty), getTotalScore(), getGamesWon(difficulty), getGamesLost(difficulty)
 
 ### Progress Tracking Entities
 - **ScoreRecord:** Represents a single persisted game score entry for a player, including the username, game name (Trivia or Memory), achieved score, maximum score, and time played (playedAt). Used to build score history and compute per-game high scores.
