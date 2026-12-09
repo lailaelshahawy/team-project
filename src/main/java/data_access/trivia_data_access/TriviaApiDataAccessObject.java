@@ -1,11 +1,6 @@
 package data_access.trivia_data_access;
 
 import entity.trivia_entity.TriviaQuestion;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.json.JSONException;
-import use_case.trivia_use_case.start_trivia_quiz.StartTriviaQuizDataAccessInterface;
-
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -17,7 +12,14 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import use_case.trivia_use_case.start_trivia_quiz.StartTriviaQuizDataAccessInterface;
 
+/**
+ * Fetches trivia questions from The Trivia API and turns the JSON into TriviaQuestion entities.
+ */
 public class TriviaApiDataAccessObject implements StartTriviaQuizDataAccessInterface {
     private final HttpClient client = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10)).build();
@@ -30,9 +32,11 @@ public class TriviaApiDataAccessObject implements StartTriviaQuizDataAccessInter
         HttpRequest request = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(20)).GET().build();
         try {
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response =
+                    client.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() != 200) {
-                throw new IllegalStateException("Trivia API returned HTTP " + response.statusCode());
+                throw new IllegalStateException(
+                        "Trivia API returned HTTP " + response.statusCode());
             }
             JSONArray rows = new JSONArray(response.body());
             List<TriviaQuestion> questions = new ArrayList<>();
@@ -54,7 +58,8 @@ public class TriviaApiDataAccessObject implements StartTriviaQuizDataAccessInter
             Thread.currentThread().interrupt();
             throw new IllegalStateException("Question request interrupted.", ex);
         } catch (IOException | JSONException | IllegalArgumentException ex) {
-            throw new IllegalStateException("Could not load trivia questions. Please try again.", ex);
+            throw new IllegalStateException(
+                    "Could not load trivia questions. Please try again.", ex);
         }
     }
 }

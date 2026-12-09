@@ -1,14 +1,12 @@
 package view.trivia_view;
 
+import interface_adapter.login_interface_adapter.ViewManagerModel;
+import interface_adapter.login_interface_adapter.home.HomeViewModel;
+import interface_adapter.trivia_interface_adapter.TriviaState;
+import interface_adapter.trivia_interface_adapter.TriviaViewModel;
 import interface_adapter.trivia_interface_adapter.review_trivia_results.ReviewTriviaResultsController;
 import interface_adapter.trivia_interface_adapter.start_trivia_quiz.StartTriviaQuizController;
 import interface_adapter.trivia_interface_adapter.submit_trivia_answer.SubmitTriviaAnswerController;
-import interface_adapter.trivia_interface_adapter.TriviaState;
-import interface_adapter.trivia_interface_adapter.TriviaViewModel;
-import interface_adapter.login_interface_adapter.ViewManagerModel;
-import interface_adapter.login_interface_adapter.home.HomeViewModel;
-
-import javax.swing.*;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
@@ -17,6 +15,18 @@ import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
+import javax.swing.BoxLayout;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 
 /**
  * The trivia screen. Sends user actions to the three controllers and redraws itself
@@ -32,7 +42,8 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
     private final JComboBox<String> category = new JComboBox<>(new String[]{
             "science", "geography", "history", "music", "film_and_tv", "sport_and_leisure",
             "arts_and_literature", "food_and_drink", "general_knowledge", "society_and_culture"});
-    private final JComboBox<String> difficulty = new JComboBox<>(new String[]{"easy", "medium", "hard"});
+    private final JComboBox<String> difficulty =
+            new JComboBox<>(new String[]{"easy", "medium", "hard"});
     private final JButton startButton = new JButton("Start quiz");
     private final JButton backButton = new JButton("Back to Home");
 
@@ -47,6 +58,9 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
     private final JTextArea reviewArea = new JTextArea(12, 40);
     private final JScrollPane reviewScroll = new JScrollPane(reviewArea);
 
+    /**
+     * Creates the trivia screen and starts listening for view model changes.
+     */
     public TriviaView(TriviaViewModel viewModel,  ViewManagerModel viewManagerModel) {
         super(new BorderLayout(8, 8));
         this.viewModel = viewModel;
@@ -99,8 +113,8 @@ public class TriviaView extends JPanel implements PropertyChangeListener {
 
     /** The API call is slow, so run it off the Swing thread. */
     private void startQuiz() {
-        String selectedCategory = (String) category.getSelectedItem();
-        String selectedDifficulty = (String) difficulty.getSelectedItem();
+        final String selectedCategory = (String) category.getSelectedItem();
+        final String selectedDifficulty = (String) difficulty.getSelectedItem();
         startButton.setEnabled(false);
         submitButton.setEnabled(false);
         questionLabel.setText("Loading questions…");

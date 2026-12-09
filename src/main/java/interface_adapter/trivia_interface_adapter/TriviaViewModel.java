@@ -22,10 +22,16 @@ public class TriviaViewModel {
         this.state = state;
     }
 
+    /**
+     * Tells every listener (the trivia view) that the state has changed.
+     */
     public void firePropertyChanged() {
         support.firePropertyChange(STATE_PROPERTY, null, state);
     }
 
+    /**
+     * Registers a listener to be told whenever the state changes.
+     */
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         support.addPropertyChangeListener(listener);
     }

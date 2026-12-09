@@ -7,5 +7,8 @@ import entity.trivia_entity.TriviaSession;
  * so that later use cases (Submit Answer, Review Results) can find it.
  */
 public interface StartTriviaQuizSessionDataAccessInterface {
+    /**
+     * Stores the new quiz session so later use cases can find it.
+     */
     void saveSession(TriviaSession session);
 }
