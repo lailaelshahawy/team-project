@@ -37,35 +37,6 @@ public class MemoryGameViewModel {
         listeners.add(listener);
     }
 
-    public SelectionResult selectCard(int row, int column) {
-        if (memoryGame == null) {
-            return SelectionResult.INVALID_SELECTION;
-        }
-
-        SelectionResult result = memoryGame.selectCard(row, column);
-        notifyListeners();
-
-        return result;
-    }
-
-    public void hideUnmatchedCards() {
-        if (memoryGame == null) {
-            return;
-        }
-
-        memoryGame.hideUnmatchedCards();
-        notifyListeners();
-    }
-
-    public void endGame() {
-        if (memoryGame == null) {
-            return;
-        }
-
-        memoryGame.endGame();
-        notifyListeners();
-    }
-
     private void notifyListeners() {
         for (MemoryGameViewModelListener listener : listeners) {
             listener.memoryGameViewModelChanged();

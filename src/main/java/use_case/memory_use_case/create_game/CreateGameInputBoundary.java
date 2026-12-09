@@ -5,7 +5,7 @@ package use_case.memory_use_case.create_game;
  */
 public interface CreateGameInputBoundary {
     /**
-     * Executes the create game use case.
+     * Executes the create-game use case.
      * @param createGameInputData the input data
      */
     void execute(CreateGameInputData createGameInputData);
