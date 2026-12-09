@@ -1,7 +1,10 @@
-package use_case.progress_tracker;
+package view.progress_tracker_view;
 
 import interface_adapter.login_interface_adapter.ViewManagerModel;
 import interface_adapter.login_interface_adapter.home.HomeViewModel;
+import interface_adapter.progress_tracker_interface_adapter.ProgressState;
+import interface_adapter.progress_tracker_interface_adapter.ProgressViewModel;
+import interface_adapter.progress_tracker_interface_adapter.ViewProgressController;
 
 import javax.swing.*;
 import java.awt.*;

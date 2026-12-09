@@ -1,7 +1,7 @@
-package use_case.progress_tracker;
+package interface_adapter.progress_tracker_interface_adapter;
 
-import java.util.ArrayList;
-import java.util.List;
+import use_case.progress_tracker_use_case.ViewProgressOutputBoundary;
+import use_case.progress_tracker_use_case.ViewProgressOutputData;
 
 public class ViewProgressPresenter implements ViewProgressOutputBoundary {
     private final ProgressViewModel viewModel;
@@ -16,16 +16,7 @@ public class ViewProgressPresenter implements ViewProgressOutputBoundary {
         state.setSelectedGame(outputData.getSelectedGame());
         state.setHighScoresByGame(outputData.getHighScoresByGame());
         state.setErrorMessage(null);
-
-        final List<String> formattedRows = new ArrayList<>();
-        for (ScoreRecord record : outputData.getScoreHistory()) {
-            formattedRows.add(String.format("%s | %s: %d / %d",
-                    record.getFormattedDate(),
-                    record.getGameName(),
-                    record.getScore(),
-                    record.getMaxScore()));
-        }
-        state.setHistoryRows(formattedRows);
+        state.setHistoryRows(outputData.getFormattedHistory());
 
         viewModel.setState(state);
         viewModel.firePropertyChanged();

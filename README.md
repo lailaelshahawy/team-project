@@ -135,7 +135,6 @@ The MVP will be a Java Swing applications that allows users to register and log 
 ### Progress Tracking Entities
 - **ScoreRecord:** Represents a single persisted game score entry for a player, including the username, game name (Trivia or Memory), achieved score, maximum score, and time played (playedAt). Used to build score history and compute per-game high scores.
 
-- **ProgressSummary:** Represents aggregated progress data for a player across games or within a selected game filter, including high scores by game and sorted past score records.
 
 ## API Usage 
 ### The Trivia API

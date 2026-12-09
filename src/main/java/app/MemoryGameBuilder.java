@@ -21,7 +21,7 @@ import use_case.memory_use_case.create_game.ImageDataAccessInterface;
 import use_case.memory_use_case.play_game.PlayGameInteractor;
 import use_case.memory_use_case.play_game.PlayGameOutputBoundary;
 import use_case.memory_use_case.record_result.RecordResultInteractor;
-import use_case.progress_tracker.ViewProgressDataAccessInterface;
+import use_case.progress_tracker_use_case.ViewProgressDataAccessInterface;
 import java.util.function.Supplier;
 
 import view.memory_view.CreateGameView;
