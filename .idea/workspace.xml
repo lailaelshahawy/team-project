@@ -4,32 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_11_29_26,_2_42 PM_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_11_29_26,_2_51 PM_[Changes]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_11_29_26__2_42PM__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_11_29_26__2_51PM__Changes_1.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/MemoryGameBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/MemoryGameBuilder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/data_access/trivia_data_access/TriviaResultDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/data_access/trivia_data_access/TriviaResultDataAccessObject.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/memory_use_case/record_result/RecordResultInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/FileProgressDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/data_access/progress_tracker_data_access/FileProgressDataAccessObject.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ProgressState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/progress_tracker_interface_adapter/ProgressState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ProgressView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/progress_tracker_view/ProgressView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ProgressViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/progress_tracker_interface_adapter/ProgressViewModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ScoreRecord.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/progress_tracker_entity/ScoreRecord.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ViewProgressController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/progress_tracker_interface_adapter/ViewProgressController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ViewProgressDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker_use_case/ViewProgressDataAccessInterface.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ViewProgressInputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker_use_case/ViewProgressInputBoundary.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ViewProgressInputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker_use_case/ViewProgressInputData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ViewProgressInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker_use_case/ViewProgressInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ViewProgressOutputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker_use_case/ViewProgressOutputBoundary.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ViewProgressOutputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker_use_case/ViewProgressOutputData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/progress_tracker/ViewProgressPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/progress_tracker_interface_adapter/ViewProgressPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/login_view/HomeView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/login_view/HomeView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/data_access/trivia_data_access/TriviaResultDataAccessObjectTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/data_access/trivia_data_access/TriviaResultDataAccessObjectTest.java" afterDir="false" />
-    </list>
+    <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -74,23 +49,23 @@
 }]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.641499013000296" />
-      <entry key="MS500" value="3.255005632112311" />
-      <entry key="S2" value="5.656602403365226" />
-      <entry key="S5" value="9.715851510117918" />
-      <entry key="S10" value="17.092931607025477" />
-      <entry key="S30" value="31.366345284880097" />
-      <entry key="S60" value="37.75651006479315" />
-      <entry key="M2" value="41.74732714629403" />
-      <entry key="M5" value="44.63990347333464" />
-      <entry key="M10" value="45.75904987725968" />
-      <entry key="M15" value="46.15728683134088" />
-      <entry key="M30" value="46.57039209319389" />
-      <entry key="H1" value="46.78302304481624" />
-      <entry key="H2" value="46.89095374927543" />
-      <entry key="H4" value="46.94533556684355" />
-      <entry key="D1" value="46.99086947446303" />
-      <entry key="W1" value="46.99869515252721" />
+      <entry key="MS100" value="1.7047819079065285" />
+      <entry key="MS500" value="3.3866897149370803" />
+      <entry key="S2" value="8.510820785257993" />
+      <entry key="S5" value="16.592546484178165" />
+      <entry key="S10" value="24.517931113584897" />
+      <entry key="S30" value="35.20052964210004" />
+      <entry key="S60" value="39.220283203221854" />
+      <entry key="M2" value="42.4515957591502" />
+      <entry key="M5" value="52.85044306928611" />
+      <entry key="M10" value="65.0098202884308" />
+      <entry key="M15" value="71.57467178562815" />
+      <entry key="M30" value="80.04719565071476" />
+      <entry key="H1" value="85.17154493126064" />
+      <entry key="H2" value="87.99187791855323" />
+      <entry key="H4" value="89.47168677596508" />
+      <entry key="D1" value="90.74184456615865" />
+      <entry key="W1" value="90.96303558752813" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -112,23 +87,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.5784460886806373" />
-      <entry key="MS500" value="3.2149562567652605" />
-      <entry key="S2" value="5.637890469647806" />
-      <entry key="S5" value="9.705324018650607" />
-      <entry key="S10" value="17.08466325733244" />
-      <entry key="S30" value="31.361179267793162" />
-      <entry key="S60" value="37.75332132209612" />
-      <entry key="M2" value="41.745533326982894" />
-      <entry key="M5" value="44.63912475016066" />
-      <entry key="M10" value="45.75864813082064" />
-      <entry key="M15" value="46.15701600668046" />
-      <entry key="M30" value="46.57025511226846" />
-      <entry key="H1" value="46.78295414749601" />
-      <entry key="H2" value="46.89091919694276" />
-      <entry key="H4" value="46.94531826450642" />
-      <entry key="D1" value="46.990866587083524" />
-      <entry key="W1" value="46.99869473995463" />
+      <entry key="MS100" value="1.6482232950778175" />
+      <entry key="MS500" value="3.342898567475564" />
+      <entry key="S2" value="8.486908774143094" />
+      <entry key="S5" value="16.577383967586588" />
+      <entry key="S10" value="24.507084654647414" />
+      <entry key="S30" value="35.19520356634043" />
+      <entry key="S60" value="39.217274754459446" />
+      <entry key="M2" value="42.44995057694222" />
+      <entry key="M5" value="52.849602897752376" />
+      <entry key="M10" value="65.00929280896807" />
+      <entry key="M15" value="71.57428128899933" />
+      <entry key="M30" value="80.04697526067626" />
+      <entry key="H1" value="85.17142711505251" />
+      <entry key="H2" value="87.99181691054392" />
+      <entry key="H4" value="89.47165572070183" />
+      <entry key="D1" value="90.7418393113899" />
+      <entry key="W1" value="90.96303483488389" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
