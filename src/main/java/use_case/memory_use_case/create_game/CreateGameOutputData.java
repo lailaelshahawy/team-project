@@ -18,20 +18,13 @@ public class CreateGameOutputData {
     private final MemoryGame game;
 
     /**
-     * The instructions for playing the memory game.
-     */
-    private final String instructions;
-
-    /**
      * Constructs output data containing the created game and its
      * instructions.
      *
      * @param memoryGame the memory game that was created
-     * @param instructions the instructions to display to the player
      */
-    public CreateGameOutputData(MemoryGame memoryGame, String instructions) {
+    public CreateGameOutputData(MemoryGame memoryGame) {
         this.game = memoryGame;
-        this.instructions = instructions;
     }
 
     /**
@@ -41,14 +34,5 @@ public class CreateGameOutputData {
      */
     public MemoryGame getGame() {
         return game;
-    }
-
-    /**
-     * Returns the instructions for playing the memory game.
-     *
-     * @return the memory game instructions
-     */
-    public String getInstructions() {
-        return instructions;
     }
 }

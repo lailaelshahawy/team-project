@@ -13,7 +13,7 @@ public class FileProgressDataAccessObject implements ViewProgressDataAccessInter
     private static final String HEADER = "username,gameName,score,maxScore,playedAt";
     private final Path csvPath;
 
-    public FileProgressDataAccessObject(String csvFilePath) {
+    public FileProgressDataAccessObject (String csvFilePath) {
         this.csvPath = Paths.get(csvFilePath);
         initializeFile();
     }

@@ -71,7 +71,6 @@ public class AppBuilder {
     private static final long TRIVIA_API_RETRY_DELAY_MILLIS = 1000;
 
     private final JPanel cardPanel = new JPanel();
-    private final CardLayout cardLayout = new CardLayout();
     final UserFactory userFactory = new UserFactory();
     final ViewManagerModel viewManagerModel = new ViewManagerModel();
     final FileProgressDataAccessObject progressDataAccessObject =
@@ -100,6 +99,7 @@ public class AppBuilder {
     private TriviaView triviaView;
 
     public AppBuilder() {
+        CardLayout cardLayout = new CardLayout();
         cardPanel.setLayout(cardLayout);
     }
 

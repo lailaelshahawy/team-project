@@ -2,6 +2,7 @@
 package app;
 
 import data_access.memory_data_access.MemoryGameImageDataAccessObject;
+import data_access.progress_tracker_data_access.FileProgressDataAccessObject;
 import entity.memory_entity.MemoryGame;
 import entity.memory_entity.Progress;
 
@@ -17,7 +18,6 @@ import interface_adapter.memory_interface_adapter.play_game.PlayGamePresenter;
 import use_case.memory_use_case.create_game.CreateGameInteractor;
 import use_case.memory_use_case.play_game.PlayGameInteractor;
 import use_case.memory_use_case.record_result.RecordResultInteractor;
-import use_case.progress_tracker.ViewProgressDataAccessInterface;
 
 import view.memory_view.CreateGameView;
 import view.memory_view.MemoryGameView;
@@ -43,7 +43,7 @@ public class MemoryGameBuilder {
      */
     public ViewManager buildPanel(
             Runnable backToHomeAction,
-            ViewProgressDataAccessInterface progressDataAccess,
+            FileProgressDataAccessObject progressDataAccess,
             Supplier<String> currentUsernameSupplier) {
 
         // Create the shared Progress object.
@@ -118,7 +118,8 @@ public class MemoryGameBuilder {
                 new MemoryGameView(
                         memoryGameViewModel,
                         viewManagerModel,
-                        playGameController
+                        playGameController,
+                        imageDataAccessObject
                 );
 
         // Register the views.

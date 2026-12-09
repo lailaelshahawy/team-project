@@ -94,15 +94,9 @@ public class CreateGameInteractor implements CreateGameInputBoundary {
          */
         MemoryGame memoryGame = new MemoryGame(difficulty, board);
 
-        /*
-        Get memory game instructions
-         */
-        String instructions = MemoryGame.getInstructions();
-
         final CreateGameOutputData createGameOutputData =
                 new CreateGameOutputData(
-                        memoryGame,
-                        instructions
+                        memoryGame
                 );
 
         gamePresenter.prepareSuccessView(createGameOutputData);

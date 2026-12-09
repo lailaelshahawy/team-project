@@ -9,8 +9,7 @@ import entity.memory_entity.SelectionResult;
  * during a memory game.
  *
  * <p>Contains the updated memory game and the result of the player's
- * card selection. Also provides methods to check whether the game
- * is over, won, or lost.</p>
+ * card selection.</p>
  */
 public class PlayGameOutputData {
 
@@ -57,33 +56,4 @@ public class PlayGameOutputData {
         return selectionResult;
     }
 
-    /**
-     * Checks whether the memory game has ended.
-     *
-     * @return {@code true} if the game is over, and {@code false} otherwise
-     */
-    public boolean isGameOver() {
-        return memoryGame.isGameOver();
-    }
-
-    /**
-     * Checks whether the player has successfully matched all card pairs.
-     *
-     * @return {@code true} if the game is complete, and {@code false} otherwise
-     */
-    public boolean isGameWon() {
-        return memoryGame.isGameComplete();
-    }
-
-    /**
-     * Checks whether the player has lost by using all available mistakes.
-     *
-     * @return {@code true} if the game is over, incomplete, and has no
-     *         mistakes remaining; {@code false} otherwise
-     */
-    public boolean isGameLost() {
-        return memoryGame.isGameOver()
-                && !memoryGame.isGameComplete()
-                && memoryGame.getMistakesLeft() == 0;
-    }
 }
