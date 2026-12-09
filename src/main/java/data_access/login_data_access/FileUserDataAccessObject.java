@@ -2,15 +2,14 @@ package data_access.login_data_access;
 
 import entity.login_entity.User;
 import entity.login_entity.UserFactory;
-import use_case.login_use_case.change_password.ChangePasswordUserDataAccessInterface;
-import use_case.login_use_case.login.LoginUserDataAccessInterface;
-import use_case.login_use_case.logout.LogoutUserDataAccessInterface;
-import use_case.login_use_case.signup.SignupUserDataAccessInterface;
-
 import java.io.*;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import use_case.login_use_case.change_password.ChangePasswordUserDataAccessInterface;
+import use_case.login_use_case.login.LoginUserDataAccessInterface;
+import use_case.login_use_case.logout.LogoutUserDataAccessInterface;
+import use_case.login_use_case.signup.SignupUserDataAccessInterface;
 
 /**
  * DAO for user data implemented using a File to persist the data.
@@ -42,8 +41,7 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
 
         if (csvFile.length() == 0) {
             save();
-        }
-        else {
+        } else {
 
             try (BufferedReader reader = new BufferedReader(new FileReader(csvFile))) {
                 final String header = reader.readLine();
@@ -60,8 +58,7 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
                     final User user = userFactory.create(username, password);
                     accounts.put(username, user);
                 }
-            }
-            catch (IOException ex) {
+            } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
         }
@@ -83,8 +80,7 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
 
             writer.close();
 
-        }
-        catch (IOException ex) {
+        } catch (IOException ex) {
             throw new RuntimeException(ex);
         }
     }

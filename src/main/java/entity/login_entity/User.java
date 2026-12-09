@@ -10,12 +10,11 @@ public class User {
 
     /**
      * Creates a new user with the given non-empty name and non-empty password.
+     *
      * @param name the username
      * @param password the password
      * @throws IllegalArgumentException if the password or name are empty or contain commas
      */
-
-
     public User(String name, String password) {
         if ("".equals(name)) {
             throw new IllegalArgumentException("Username cannot be empty");

@@ -3,9 +3,9 @@ package app;
 import data_access.login_data_access.FileUserDataAccessObject;
 import entity.login_entity.UserFactory;
 import interface_adapter.login_interface_adapter.ViewManagerModel;
-import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModel;
 import interface_adapter.login_interface_adapter.change_password.ChangePasswordController;
 import interface_adapter.login_interface_adapter.change_password.ChangePasswordPresenter;
+import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModel;
 import interface_adapter.login_interface_adapter.home.HomeViewModel;
 import interface_adapter.login_interface_adapter.login.LoginController;
 import interface_adapter.login_interface_adapter.login.LoginPresenter;
@@ -33,7 +33,6 @@ import view.login_view.LoginView;
 import view.login_view.SignupView;
 import view.login_view.ViewManager;
 
-
 import data_access.trivia_data_access.InMemoryTriviaSessionDataAccessObject;
 import data_access.trivia_data_access.RetryingTriviaQuestionDataAccessObject;
 import data_access.trivia_data_access.TriviaApiDataAccessObject;
@@ -54,7 +53,6 @@ import use_case.trivia_use_case.start_trivia_quiz.StartTriviaQuizInteractor;
 import use_case.trivia_use_case.submit_trivia_answer.SubmitTriviaAnswerInputBoundary;
 import use_case.trivia_use_case.submit_trivia_answer.SubmitTriviaAnswerInteractor;
 import view.trivia_view.TriviaView;
-
 
 import javax.swing.*;
 import java.awt.*;
@@ -78,7 +76,8 @@ public class AppBuilder {
     // set which data access implementation to use, can be any
     // of the classes from the data_access package
     // DAO version using local file storage
-    final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject("users.csv", userFactory);
+    final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject("users.csv",
+            userFactory);
 
     private SignupView signupView;
     private SignupViewModel signupViewModel;
