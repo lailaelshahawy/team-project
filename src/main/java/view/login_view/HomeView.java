@@ -1,17 +1,21 @@
 package view.login_view;
 
-import interface_adapter.login_interface_adapter.home.HomeViewModel;
-import interface_adapter.login_interface_adapter.logout.LogoutController;
-import interface_adapter.login_interface_adapter.home.HomeViewModelListener;
 import interface_adapter.login_interface_adapter.ViewManagerModel;
-import interface_adapter.trivia_interface_adapter.TriviaViewModel;
 import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModel;
+import interface_adapter.login_interface_adapter.home.HomeViewModel;
+import interface_adapter.login_interface_adapter.home.HomeViewModelListener;
+import interface_adapter.login_interface_adapter.logout.LogoutController;
+import interface_adapter.trivia_interface_adapter.TriviaViewModel;
+import java.awt.*;
+import javax.swing.*;
 import use_case.progress_tracker.ProgressView;
 import use_case.progress_tracker.ProgressViewModel;
 
-import javax.swing.*;
-import java.awt.*;
-
+/**
+ * The view for the Home Screen.
+ * Displays the available application features and responds to state changes
+ * in the Home View Model.
+ */
 public class HomeView extends JPanel implements HomeViewModelListener {
 
     private final HomeViewModel homeViewModel;
@@ -22,6 +26,12 @@ public class HomeView extends JPanel implements HomeViewModelListener {
     private ChangePasswordViewModel changePasswordViewModel;
     private final JButton changePasswordButton = new JButton("Change Password");
 
+    /**
+     * Constructs the Home View.
+     *
+     * @param homeViewModel the view model for the Home View
+     * @param viewManagerModel the model responsible for managing view navigation
+     */
     public HomeView(HomeViewModel homeViewModel,
                     ViewManagerModel viewManagerModel) {
         this.homeViewModel = homeViewModel;
@@ -40,13 +50,13 @@ public class HomeView extends JPanel implements HomeViewModelListener {
             viewManagerModel.notifyViewChanged();
         });
 
-        JLabel title = new JLabel("Welcome to NeuroArcade!");
-        JLabel subtitle = new JLabel("What would you like to do today?");
+        final JLabel title = new JLabel("Welcome to NeuroArcade!");
+        final JLabel subtitle = new JLabel("What would you like to do today?");
 
-        JButton triviaButton = new JButton("Trivia Game");
-        JButton memoryButton = new JButton("Memory Game");
-        JButton progressButton = new JButton("Progress Tracker");
-        JButton logoutButton = new JButton("Log Out");
+        final JButton triviaButton = new JButton("Trivia Game");
+        final JButton memoryButton = new JButton("Memory Game");
+        final JButton progressButton = new JButton("Progress Tracker");
+        final JButton logoutButton = new JButton("Log Out");
 
         Dimension smallButtonSize = new Dimension(120, 20);
         changePasswordButton.setPreferredSize(smallButtonSize);

@@ -10,6 +10,11 @@ public class ChangePasswordPresenter implements ChangePasswordOutputBoundary {
 
     private final ChangePasswordViewModel changePasswordViewModel;
 
+    /**
+     * Constructs a presenter for the Change Password Use Case.
+     *
+     * @param changePasswordViewModel the view model for the Change Password Use Case
+     */
     public ChangePasswordPresenter(ChangePasswordViewModel changePasswordViewModel) {
         this.changePasswordViewModel = changePasswordViewModel;
     }

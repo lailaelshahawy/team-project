@@ -11,7 +11,15 @@ public class ChangePasswordInteractor implements ChangePasswordInputBoundary {
     private final ChangePasswordOutputBoundary userPresenter;
     private final UserFactory userFactory;
 
-    public ChangePasswordInteractor(ChangePasswordUserDataAccessInterface changePasswordDataAccessInterface,
+    /**
+     * Constructs an interactor for the Change Password Use Case.
+     *
+     * @param changePasswordDataAccessInterface the interface for accessing and updating user data
+     * @param changePasswordOutputBoundary the output boundary for presenting the use case results
+     * @param userFactory the factory responsible for creating user objects
+     */
+    public ChangePasswordInteractor(
+            ChangePasswordUserDataAccessInterface changePasswordDataAccessInterface,
                                     ChangePasswordOutputBoundary changePasswordOutputBoundary,
                                     UserFactory userFactory) {
         this.userDataAccessObject = changePasswordDataAccessInterface;
@@ -23,14 +31,14 @@ public class ChangePasswordInteractor implements ChangePasswordInputBoundary {
     public void execute(ChangePasswordInputData changePasswordInputData) {
         if ("".equals(changePasswordInputData.getPassword())) {
             userPresenter.prepareFailView("New password cannot be empty");
-        }
-        else {
+        } else {
             final User user = userFactory.create(changePasswordInputData.getUsername(),
                     changePasswordInputData.getPassword());
 
             userDataAccessObject.changePassword(user);
 
-            final ChangePasswordOutputData changePasswordOutputData = new ChangePasswordOutputData(user.getName());
+            final ChangePasswordOutputData changePasswordOutputData = new ChangePasswordOutputData(
+                    user.getName());
             userPresenter.prepareSuccessView(changePasswordOutputData);
         }
     }

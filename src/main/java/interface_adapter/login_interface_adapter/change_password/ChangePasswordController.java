@@ -9,12 +9,20 @@ import use_case.login_use_case.change_password.ChangePasswordInputData;
 public class ChangePasswordController {
     private final ChangePasswordInputBoundary userChangePasswordUseCaseInteractor;
 
-    public ChangePasswordController(ChangePasswordInputBoundary userChangePasswordUseCaseInteractor) {
+    /**
+     * Constructs a controller for the Change Password Use Case.
+     *
+     * @param userChangePasswordUseCaseInteractor the input boundary for the
+     *                                            Change Password Use Case
+     */
+    public ChangePasswordController(ChangePasswordInputBoundary
+                                            userChangePasswordUseCaseInteractor) {
         this.userChangePasswordUseCaseInteractor = userChangePasswordUseCaseInteractor;
     }
 
     /**
      * Executes the Change Password Use Case.
+     *
      * @param password the new password
      * @param username the user whose password to change
      */

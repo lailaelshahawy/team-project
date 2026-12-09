@@ -15,6 +15,13 @@ public class SignupPresenter implements SignupOutputBoundary {
     private final LoginViewModel loginViewModel;
     private final ViewManagerModel viewManagerModel;
 
+    /**
+     * Constructs a presenter for the Signup Use Case.
+     *
+     * @param viewManagerModel the model responsible for managing view navigation
+     * @param signupViewModel the view model for the Signup View
+     * @param loginViewModel the view model for the Login View
+     */
     public SignupPresenter(ViewManagerModel viewManagerModel,
                            SignupViewModel signupViewModel,
                            LoginViewModel loginViewModel) {

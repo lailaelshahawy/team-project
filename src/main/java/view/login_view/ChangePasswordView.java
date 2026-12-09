@@ -1,21 +1,25 @@
 package view.login_view;
 
-import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModel;
-import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModelListener;
 import interface_adapter.login_interface_adapter.change_password.ChangePasswordController;
 import interface_adapter.login_interface_adapter.change_password.ChangePasswordState;
+import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModel;
+import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModelListener;
 import interface_adapter.login_interface_adapter.logout.LogoutController;
-
-import javax.swing.JPanel;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPasswordField;
-import javax.swing.BoxLayout;
-import javax.swing.Box;
-import javax.swing.JOptionPane;
 import java.awt.Component;
 import java.awt.Dimension;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 
+/**
+ * The view for the Change Password Use Case.
+ * Displays the password change form and responds to state changes
+ * in the Change Password View Model.
+ */
 public class ChangePasswordView extends JPanel
         implements ChangePasswordViewModelListener {
 
@@ -29,7 +33,12 @@ public class ChangePasswordView extends JPanel
     private final JButton backButton = new JButton("Back to Login");
     private final JLabel passwordErrorLabel = new JLabel();
 
-
+    /**
+     * Constructs the Change Password View and registers it as a listener
+     * to receive state change notifications.
+     *
+     * @param changePasswordViewModel the view model for the Change Password View
+     */
     public ChangePasswordView(ChangePasswordViewModel changePasswordViewModel) {
         this.changePasswordViewModel = changePasswordViewModel;
         this.changePasswordViewModel.addListener(this);
@@ -63,7 +72,8 @@ public class ChangePasswordView extends JPanel
 
         this.add(Box.createVerticalGlue());
 
-        changePasswordButton.addActionListener(e -> {String password = new String(passwordField.getPassword());
+        changePasswordButton.addActionListener(e -> { String password =
+                new String(passwordField.getPassword());
 
             ChangePasswordState state = changePasswordViewModel.getState();
             state.setPassword(password);

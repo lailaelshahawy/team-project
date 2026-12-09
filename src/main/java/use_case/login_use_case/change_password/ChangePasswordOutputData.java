@@ -7,6 +7,11 @@ public class ChangePasswordOutputData {
 
     private final String username;
 
+    /**
+     * Constructs the output data for the Change Password Use Case.
+     *
+     * @param username the username of the player whose password was changed
+     */
     public ChangePasswordOutputData(String username) {
         this.username = username;
     }

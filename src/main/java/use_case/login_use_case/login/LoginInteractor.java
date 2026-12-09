@@ -9,6 +9,12 @@ public class LoginInteractor implements LoginInputBoundary {
     private final LoginUserDataAccessInterface userDataAccessObject;
     private final LoginOutputBoundary loginPresenter;
 
+    /**
+     * Constructs an interactor for the Login Use Case.
+     *
+     * @param userDataAccessInterface the interface for accessing user data
+     * @param loginOutputBoundary the output boundary for presenting the login results
+     */
     public LoginInteractor(LoginUserDataAccessInterface userDataAccessInterface,
                            LoginOutputBoundary loginOutputBoundary) {
         this.userDataAccessObject = userDataAccessInterface;
@@ -22,22 +28,15 @@ public class LoginInteractor implements LoginInputBoundary {
 
         if (loginInputData.getUsername().contains(",")) {
             loginPresenter.prepareFailView(username + ": Username cannot contain commas.");
-        }
-
-        else if (loginInputData.getPassword().contains(",")) {
+        } else if (loginInputData.getPassword().contains(",")) {
             loginPresenter.prepareFailView(password + ": Password cannot contain commas.");
-        }
-
-        else if (!userDataAccessObject. existsByName(username)) {
+        } else if (!userDataAccessObject. existsByName(username)) {
             loginPresenter.prepareFailView(username + ": Account does not exist.");
-        }
-
-        else {
+        } else {
             final String pwd = userDataAccessObject.get(username).getPassword();
             if (!password.equals(pwd)) {
                 loginPresenter.prepareFailView("Incorrect password for \"" + username + "\".");
-            }
-            else {
+            } else {
 
                 final User user = userDataAccessObject.get(loginInputData.getUsername());
 

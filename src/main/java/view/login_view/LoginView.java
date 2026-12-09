@@ -1,18 +1,18 @@
 package view.login_view;
 
+import interface_adapter.login_interface_adapter.ViewManagerModel;
 import interface_adapter.login_interface_adapter.login.LoginController;
 import interface_adapter.login_interface_adapter.login.LoginState;
 import interface_adapter.login_interface_adapter.login.LoginViewModel;
-import interface_adapter.login_interface_adapter.ViewManagerModel;
-import interface_adapter.login_interface_adapter.signup.SignupViewModel;
-
 import interface_adapter.login_interface_adapter.login.LoginViewModelListener;
-import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
+import interface_adapter.login_interface_adapter.signup.SignupViewModel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+
 
 /**
  * The View for when the user is logging into the program.
@@ -31,6 +31,12 @@ public class LoginView extends JPanel implements LoginViewModelListener {
     private final JButton backButton;
     private LoginController loginController = null;
 
+    /**
+     * Constructs the Login View.
+     *
+     * @param loginViewModel the view model for the Login View
+     * @param viewManagerModel the model responsible for managing view navigation
+     */
     public LoginView(LoginViewModel loginViewModel, ViewManagerModel viewManagerModel) {
 
         this.loginViewModel = loginViewModel;

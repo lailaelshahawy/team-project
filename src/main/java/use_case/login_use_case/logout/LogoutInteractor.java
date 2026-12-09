@@ -10,6 +10,12 @@ public class LogoutInteractor implements LogoutInputBoundary, LoginInputBoundary
     private LogoutUserDataAccessInterface userDataAccessObject;
     private LogoutOutputBoundary logoutPresenter;
 
+    /**
+     * Constructs an interactor for the Logout Use Case.
+     *
+     * @param userDataAccessInterface the interface for accessing user data
+     * @param logoutOutputBoundary the output boundary for presenting the logout results
+     */
     public LogoutInteractor(LogoutUserDataAccessInterface userDataAccessInterface,
                             LogoutOutputBoundary logoutOutputBoundary) {
         this.userDataAccessObject = userDataAccessInterface;

@@ -9,6 +9,13 @@ public class SignupInputData {
     private final String password;
     private final String repeatPassword;
 
+    /**
+     * Constructs the input data for the Signup Use Case.
+     *
+     * @param username the player's chosen username
+     * @param password the player's chosen password
+     * @param repeatPassword the repeated password for confirmation
+     */
     public SignupInputData(String username, String password, String repeatPassword) {
         this.username = username;
         this.password = password;

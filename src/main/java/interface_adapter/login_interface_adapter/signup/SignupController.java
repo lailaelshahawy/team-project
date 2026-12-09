@@ -10,12 +10,18 @@ public class SignupController {
 
     private final SignupInputBoundary userSignupUseCaseInteractor;
 
+    /**
+     * Constructs a controller for the Signup Use Case.
+     *
+     * @param userSignupUseCaseInteractor the input boundary for the Signup Use Case
+     */
     public SignupController(SignupInputBoundary userSignupUseCaseInteractor) {
         this.userSignupUseCaseInteractor = userSignupUseCaseInteractor;
     }
 
     /**
      * Executes the Signup Use Case.
+     *
      * @param username the username to sign up
      * @param password1 the password
      * @param password2 the password repeated

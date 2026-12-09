@@ -3,14 +3,13 @@ package view.login_view;
 import interface_adapter.login_interface_adapter.signup.SignupController;
 import interface_adapter.login_interface_adapter.signup.SignupState;
 import interface_adapter.login_interface_adapter.signup.SignupViewModel;
-
 import interface_adapter.login_interface_adapter.signup.SignupViewModelListener;
-import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  * The View for the Signup Use Case.
@@ -26,6 +25,11 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
     private final JButton signUp;
     private final JButton toLogin;
 
+    /**
+     * Constructs the Signup View.
+     *
+     * @param signupViewModel the view model for the Signup View
+     */
     public SignupView(SignupViewModel signupViewModel) {
         this.signupViewModel = signupViewModel;
         signupViewModel.addListener(this);

@@ -1,5 +1,10 @@
 package interface_adapter.login_interface_adapter.change_password;
 
+/**
+ * Represents the state of the Change Password View.
+ * Stores the player's username, new password, error message,
+ * and whether the password has been successfully changed.
+ */
 public class ChangePasswordState {
     private String username = "";
     private String password = "";
