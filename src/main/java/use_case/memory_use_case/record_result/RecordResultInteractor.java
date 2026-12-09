@@ -3,8 +3,8 @@ package use_case.memory_use_case.record_result;
 
 import entity.memory_entity.MemoryGame;
 import entity.memory_entity.Progress;
-import use_case.progress_tracker.ScoreRecord;
-import use_case.progress_tracker.ViewProgressDataAccessInterface;
+import entity.progress_tracker_entity.ScoreRecord;
+import use_case.progress_tracker_use_case.ViewProgressDataAccessInterface;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;

@@ -1,11 +1,10 @@
 package data_access.trivia_data_access;
 
-import use_case.login_use_case.login.LoginUserDataAccessInterface;
-import use_case.progress_tracker.ScoreRecord;
-import use_case.progress_tracker.ViewProgressDataAccessInterface;
-import use_case.trivia_use_case.submit_trivia_answer.TriviaResultDataAccessInterface;
-
 import java.time.LocalDateTime;
+import use_case.login_use_case.login.LoginUserDataAccessInterface;
+import entity.progress_tracker_entity.ScoreRecord;
+import use_case.progress_tracker_use_case.ViewProgressDataAccessInterface;
+import use_case.trivia_use_case.submit_trivia_answer.TriviaResultDataAccessInterface;
 
 /**
  * Connects the trivia use case to the existing login and progress-tracking storage.
@@ -19,6 +18,9 @@ public class TriviaResultDataAccessObject implements TriviaResultDataAccessInter
     private final LoginUserDataAccessInterface userDataAccess;
     private final ViewProgressDataAccessInterface progressDataAccess;
 
+    /**
+     * Creates the adapter from the existing user and progress data access objects.
+     */
     public TriviaResultDataAccessObject(LoginUserDataAccessInterface userDataAccess,
                                         ViewProgressDataAccessInterface progressDataAccess) {
         this.userDataAccess = userDataAccess;

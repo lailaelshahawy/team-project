@@ -6,8 +6,8 @@ import interface_adapter.login_interface_adapter.home.HomeViewModelListener;
 import interface_adapter.login_interface_adapter.ViewManagerModel;
 import interface_adapter.trivia_interface_adapter.TriviaViewModel;
 import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModel;
-import use_case.progress_tracker.ProgressView;
-import use_case.progress_tracker.ProgressViewModel;
+import view.progress_tracker_view.ProgressView;
+import interface_adapter.progress_tracker_interface_adapter.ProgressViewModel;
 
 import javax.swing.*;
 import java.awt.*;

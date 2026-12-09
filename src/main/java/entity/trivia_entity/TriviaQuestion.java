@@ -12,6 +12,10 @@ public class TriviaQuestion {
     private final String category;
     private final String difficulty;
 
+    /**
+     * Creates a multiple-choice question, checking it has four distinct options including the
+     * correct answer.
+     */
     public TriviaQuestion(String questionText, List<String> options, String correctAnswer,
                           String category, String difficulty) {
         this.questionText = questionText;
@@ -37,6 +41,9 @@ public class TriviaQuestion {
         }
     }
 
+    /**
+     * Returns whether the selected answer is the correct one.
+     */
     public boolean isCorrect(String selectedAnswer) {
         return correctAnswer.equals(selectedAnswer);
     }

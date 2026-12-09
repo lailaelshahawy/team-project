@@ -1,4 +1,4 @@
-package use_case.progress_tracker;
+package interface_adapter.progress_tracker_interface_adapter;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;

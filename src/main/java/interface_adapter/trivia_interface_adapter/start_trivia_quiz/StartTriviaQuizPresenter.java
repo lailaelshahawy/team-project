@@ -5,9 +5,15 @@ import interface_adapter.trivia_interface_adapter.TriviaViewModel;
 import use_case.trivia_use_case.start_trivia_quiz.StartTriviaQuizOutputBoundary;
 import use_case.trivia_use_case.start_trivia_quiz.StartTriviaQuizOutputData;
 
+/**
+ * Shows the first question of a new quiz, or an error if the quiz could not start.
+ */
 public class StartTriviaQuizPresenter implements StartTriviaQuizOutputBoundary {
     private final TriviaViewModel viewModel;
 
+    /**
+     * Creates a presenter that updates the given trivia view model.
+     */
     public StartTriviaQuizPresenter(TriviaViewModel viewModel) {
         this.viewModel = viewModel;
     }

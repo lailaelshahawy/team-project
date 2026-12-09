@@ -10,7 +10,11 @@ public class ReviewTriviaResultsOutputData {
     private final int totalQuestions;
     private final List<QuestionReview> reviews;
 
-    public ReviewTriviaResultsOutputData(int score, int totalQuestions, List<QuestionReview> reviews) {
+    /**
+     * Creates the output with the final score and one review per question.
+     */
+    public ReviewTriviaResultsOutputData(int score, int totalQuestions,
+                                         List<QuestionReview> reviews) {
         this.score = score;
         this.totalQuestions = totalQuestions;
         this.reviews = List.copyOf(reviews);
@@ -37,6 +41,9 @@ public class ReviewTriviaResultsOutputData {
         private final String correctAnswer;
         private final boolean correct;
 
+        /**
+         * Creates the review of one question.
+         */
         public QuestionReview(String questionText, String selectedAnswer,
                               String correctAnswer, boolean correct) {
             this.questionText = questionText;

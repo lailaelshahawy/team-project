@@ -1,6 +1,8 @@
 package app;
 
 import data_access.login_data_access.FileUserDataAccessObject;
+import data_access.progress_tracker_data_access.FileProgressDataAccessObject;
+import view.progress_tracker_view.ProgressView;
 import entity.login_entity.UserFactory;
 import interface_adapter.login_interface_adapter.ViewManagerModel;
 import interface_adapter.login_interface_adapter.change_password.ChangePasswordViewModel;
@@ -15,6 +17,9 @@ import interface_adapter.login_interface_adapter.logout.LogoutPresenter;
 import interface_adapter.login_interface_adapter.signup.SignupController;
 import interface_adapter.login_interface_adapter.signup.SignupPresenter;
 import interface_adapter.login_interface_adapter.signup.SignupViewModel;
+import interface_adapter.progress_tracker_interface_adapter.ProgressViewModel;
+import interface_adapter.progress_tracker_interface_adapter.ViewProgressController;
+import interface_adapter.progress_tracker_interface_adapter.ViewProgressPresenter;
 import use_case.login_use_case.change_password.ChangePasswordInputBoundary;
 import use_case.login_use_case.change_password.ChangePasswordInteractor;
 import use_case.login_use_case.change_password.ChangePasswordOutputBoundary;
@@ -27,6 +32,9 @@ import use_case.login_use_case.logout.LogoutOutputBoundary;
 import use_case.login_use_case.signup.SignupInputBoundary;
 import use_case.login_use_case.signup.SignupInteractor;
 import use_case.login_use_case.signup.SignupOutputBoundary;
+import use_case.progress_tracker_use_case.ViewProgressInputBoundary;
+import use_case.progress_tracker_use_case.ViewProgressInteractor;
+import use_case.progress_tracker_use_case.ViewProgressOutputBoundary;
 import view.login_view.ChangePasswordView;
 import view.login_view.HomeView;
 import view.login_view.LoginView;
@@ -44,8 +52,6 @@ import interface_adapter.trivia_interface_adapter.start_trivia_quiz.StartTriviaQ
 import interface_adapter.trivia_interface_adapter.submit_trivia_answer.SubmitTriviaAnswerController;
 import interface_adapter.trivia_interface_adapter.submit_trivia_answer.SubmitTriviaAnswerPresenter;
 import interface_adapter.trivia_interface_adapter.TriviaViewModel;
-
-import use_case.progress_tracker.*;
 import use_case.trivia_use_case.review_trivia_results.ReviewTriviaResultsInputBoundary;
 import use_case.trivia_use_case.review_trivia_results.ReviewTriviaResultsInteractor;
 import use_case.trivia_use_case.start_trivia_quiz.StartTriviaQuizInputBoundary;

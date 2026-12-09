@@ -6,9 +6,15 @@ import use_case.trivia_use_case.review_trivia_results.ReviewTriviaResultsOutputB
 import use_case.trivia_use_case.review_trivia_results.ReviewTriviaResultsOutputData;
 import use_case.trivia_use_case.review_trivia_results.ReviewTriviaResultsOutputData.QuestionReview;
 
+/**
+ * Formats the final score and per-question review into text for the trivia screen.
+ */
 public class ReviewTriviaResultsPresenter implements ReviewTriviaResultsOutputBoundary {
     private final TriviaViewModel viewModel;
 
+    /**
+     * Creates a presenter that updates the given trivia view model.
+     */
     public ReviewTriviaResultsPresenter(TriviaViewModel viewModel) {
         this.viewModel = viewModel;
     }
