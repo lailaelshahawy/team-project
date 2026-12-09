@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case" />
+    <list default="true" id="5f3cdb17-65c6-4115-879a-d927d9b20b87" name="Changes" comment="update the files for user authentication use case">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -49,23 +51,23 @@
 }]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.7047819079065285" />
-      <entry key="MS500" value="3.3866897149370803" />
-      <entry key="S2" value="8.510820785257993" />
-      <entry key="S5" value="16.592546484178165" />
-      <entry key="S10" value="24.517931113584897" />
-      <entry key="S30" value="35.20052964210004" />
-      <entry key="S60" value="39.220283203221854" />
-      <entry key="M2" value="42.4515957591502" />
-      <entry key="M5" value="52.85044306928611" />
-      <entry key="M10" value="65.0098202884308" />
-      <entry key="M15" value="71.57467178562815" />
-      <entry key="M30" value="80.04719565071476" />
-      <entry key="H1" value="85.17154493126064" />
-      <entry key="H2" value="87.99187791855323" />
-      <entry key="H4" value="89.47168677596508" />
-      <entry key="D1" value="90.74184456615865" />
-      <entry key="W1" value="90.96303558752813" />
+      <entry key="MS100" value="1.5275548494584859" />
+      <entry key="MS500" value="3.609771269571095" />
+      <entry key="S2" value="7.337591263941572" />
+      <entry key="S5" value="13.946576402236122" />
+      <entry key="S10" value="22.795541565785584" />
+      <entry key="S30" value="41.31327736227322" />
+      <entry key="S60" value="51.52546812128713" />
+      <entry key="M2" value="62.89283476841024" />
+      <entry key="M5" value="85.31426662144774" />
+      <entry key="M10" value="106.58724137384968" />
+      <entry key="M15" value="118.25044894084408" />
+      <entry key="M30" value="133.83145368982127" />
+      <entry key="H1" value="143.5863499301472" />
+      <entry key="H2" value="149.06660714190653" />
+      <entry key="H4" value="151.97405295168838" />
+      <entry key="D1" value="154.48721451521521" />
+      <entry key="W1" value="154.92653462943483" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -87,23 +89,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6482232950778175" />
-      <entry key="MS500" value="3.342898567475564" />
-      <entry key="S2" value="8.486908774143094" />
-      <entry key="S5" value="16.577383967586588" />
-      <entry key="S10" value="24.507084654647414" />
-      <entry key="S30" value="35.19520356634043" />
-      <entry key="S60" value="39.217274754459446" />
-      <entry key="M2" value="42.44995057694222" />
-      <entry key="M5" value="52.849602897752376" />
-      <entry key="M10" value="65.00929280896807" />
-      <entry key="M15" value="71.57428128899933" />
-      <entry key="M30" value="80.04697526067626" />
-      <entry key="H1" value="85.17142711505251" />
-      <entry key="H2" value="87.99181691054392" />
-      <entry key="H4" value="89.47165572070183" />
-      <entry key="D1" value="90.7418393113899" />
-      <entry key="W1" value="90.96303483488389" />
+      <entry key="MS100" value="1.482632877091868" />
+      <entry key="MS500" value="3.5653040797765123" />
+      <entry key="S2" value="7.316683676301591" />
+      <entry key="S5" value="13.93427011117044" />
+      <entry key="S10" value="22.786751236068834" />
+      <entry key="S30" value="41.30817838080047" />
+      <entry key="S60" value="51.522255516634935" />
+      <entry key="M2" value="62.89082333781134" />
+      <entry key="M5" value="85.31311393571477" />
+      <entry key="M10" value="106.58649050175765" />
+      <entry key="M15" value="118.24988316940151" />
+      <entry key="M30" value="133.83112676731932" />
+      <entry key="H1" value="143.5861725748414" />
+      <entry key="H2" value="149.0665145464161" />
+      <entry key="H4" value="151.97400561270183" />
+      <entry key="D1" value="154.48720647520483" />
+      <entry key="W1" value="154.92653347710944" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -125,6 +127,7 @@
     "JUnit.LoginInteractorTest.executor": "Run",
     "JUnit.LogoutInteractorTest.executor": "Run",
     "JUnit.SignupInteractorTest.executor": "Run",
+    "JUnit.ViewProgressInteractorTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
