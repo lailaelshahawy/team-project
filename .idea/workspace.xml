@@ -72,6 +72,65 @@
     "repository": "team-project"
   }
 }]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.641499013000296" />
+      <entry key="MS500" value="3.255005632112311" />
+      <entry key="S2" value="5.656602403365226" />
+      <entry key="S5" value="9.715851510117918" />
+      <entry key="S10" value="17.092931607025477" />
+      <entry key="S30" value="31.366345284880097" />
+      <entry key="S60" value="37.75651006479315" />
+      <entry key="M2" value="41.74732714629403" />
+      <entry key="M5" value="44.63990347333464" />
+      <entry key="M10" value="45.75904987725968" />
+      <entry key="M15" value="46.15728683134088" />
+      <entry key="M30" value="46.57039209319389" />
+      <entry key="H1" value="46.78302304481624" />
+      <entry key="H2" value="46.89095374927543" />
+      <entry key="H4" value="46.94533556684355" />
+      <entry key="D1" value="46.99086947446303" />
+      <entry key="W1" value="46.99869515252721" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.5784460886806373" />
+      <entry key="MS500" value="3.2149562567652605" />
+      <entry key="S2" value="5.637890469647806" />
+      <entry key="S5" value="9.705324018650607" />
+      <entry key="S10" value="17.08466325733244" />
+      <entry key="S30" value="31.361179267793162" />
+      <entry key="S60" value="37.75332132209612" />
+      <entry key="M2" value="41.745533326982894" />
+      <entry key="M5" value="44.63912475016066" />
+      <entry key="M10" value="45.75864813082064" />
+      <entry key="M15" value="46.15701600668046" />
+      <entry key="M30" value="46.57025511226846" />
+      <entry key="H1" value="46.78295414749601" />
+      <entry key="H2" value="46.89091919694276" />
+      <entry key="H4" value="46.94531826450642" />
+      <entry key="D1" value="46.990866587083524" />
+      <entry key="W1" value="46.99869473995463" />
+    </decayedShown>
+  </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
