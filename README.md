@@ -138,10 +138,87 @@ Extensions:
 - View Game History
 - View Personal Bests
 
-### Player Authentication — Fatma
+### User Authentication — Fatma
 - Register Player Account
 - Log In
 - Log Out
+- Change Password
+
+#### Use Case 1: Register Player Account
+
+- **Primary actor:** Player
+- **Supporting actor:** None
+- **Preconditions:** The player is not logged in and has opened the signup screen.
+- **Trigger:** The player chooses to create a new account.
+- **Success outcome:** A new player account is created and saved, and the player is directed to the login screen.
+
+**Main success scenario:**
+1. The player enters a username and password.
+2. The player enters the password again for confirmation.
+3. The player asks to sign up.
+4. The system checks that the username is not already registered.
+5. The system checks that the two passwords match.
+6. The system creates and saves the new player account.
+7. The system directs the player to the login screen.
+
+**Extensions:**
+- The username already exists: the system displays an error message and no account is created.
+- The passwords do not match: the system displays an error message and asks the player to correct their input.
+
+#### Use Case 2: Log In
+
+- **Primary actor:** Player
+- **Supporting actor:** None
+- **Preconditions:** The player has a registered account and has opened the login screen.
+- **Trigger:** The player asks to log in.
+- **Success outcome:** The player is successfully authenticated and directed to the home screen.
+
+**Main success scenario:**
+1. The player enters their username and password.
+2. The player asks to log in.
+3. The system checks whether the username exists.
+4. The system verifies that the entered password matches the account's password.
+5. The system logs the player in.
+6. The system displays the home screen, where the player can access the application's features.
+
+**Extensions:**
+- The username does not exist: the system displays an error message and the player remains on the login screen.
+- The password is incorrect: the system displays an error message and the player remains on the login screen.
+
+#### Use Case 3: Log Out
+- **Primary actor:** Player
+- **Supporting actor:** None
+- **Preconditions:** The player is logged in and has opened the home screen.
+- **Trigger:** The player chooses to log out.
+- **Success outcome:** The player is logged out and returned to the login screen, with the previous password cleared.
+
+**Main success scenario:**
+1. The player selects the Log Out button.
+2. The system ends the player's authenticated session.
+3. The system clears the password from the login state.
+4. The system directs the player to the login screen.
+
+**Extensions:**
+- None.
+
+#### Use Case 4: Change Password
+- **Primary actor:** Player
+- **Supporting actor:** None
+- **Preconditions:** The player is logged in and has opened the home screen.
+- **Trigger:** The player chooses to change their password.
+- **Success outcome:** The player's password is updated and saved, allowing them to use the new password for future logins.
+  
+**Main success scenario:**
+1. The player selects the Change Password button.
+2. The system displays the change password screen.
+3. The player enters a new password.
+4. The player asks to save the new password.
+5. The system checks that the new password is not empty.
+6. The system updates and saves the player's password.
+7. The system notifies the player that the password has been successfully changed.
+   
+**Extensions:**
+- The new password is empty: the system displays an error message and the existing password remains unchanged.
 
 
 ## Minimum Viable Product
