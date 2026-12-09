@@ -135,8 +135,75 @@ Extensions:
 7a. Player attempts to select another card before the unmatched cards are turned face-down. System prevents the selection.
 
 ### Progress Tracking — Angela
-- View Game History
-- View Personal Bests
+- View Progress and High Scores
+- Filter Score History by Game
+- Record Completed Game Score to Progress
+
+#### Use Case 1: View Progress and High Scores
+
+- **Primary actor:** Player
+- **Supporting actor:** Progress Storage (`scores.csv` / `ViewProgressDataAccessInterface`)
+- **Preconditions:** The player is logged in and on the home screen.
+- **Trigger:** The player clicks **Progress Tracker** on the home screen.
+- **Success outcome:** The player's high scores per game and formatted score history (newest first) are displayed on the progress screen.
+
+**Main success scenario:**
+1. The player clicks **Progress Tracker** on the home screen.
+2. The system sets the active username on the progress state, switches to the progress view, and requests progress data with the `"ALL"` game filter.
+3. The system retrieves all score records for the active user from progress storage.
+4. The system calculates the highest score achieved for each game and formats the matching history entries (`yyyy-MM-dd HH:mm | <gameName>: <score> / <maxScore>`), sorted newest first.
+5. The system displays the high scores by game and the score history list.
+
+**Extensions:**
+- 2a. The player selects a specific game filter (`"ALL"`, `"Trivia"`, or `"Memory"`) from the filter dropdown: the system re-runs the progress query with the chosen filter and refreshes the displayed history list while keeping the high scores by game summary.
+- 3a. No active user is found (username is null or blank): the system displays a failure message (`"No active user found."`) and does not update the high scores or history list.
+- 4a. The player has no recorded scores yet: the system displays `"No games played yet."` in the high scores area and an empty score history list.
+
+
+
+#### Use Case 2: Filter Score History by Game
+
+- **Primary actor:** Player
+- **Supporting actor:** Progress Storage (`scores.csv` / `ViewProgressDataAccessInterface`)
+- **Preconditions:** The player is viewing the progress screen.
+- **Trigger:** The player selects a game filter (`"ALL"`, `"Trivia"`, or `"Memory"`) from the game filter dropdown.
+- **Success outcome:** The score history list updates to show only entries matching the selected game filter (or all games if `"ALL"` is selected), sorted newest first.
+
+**Main success scenario:**
+1. The player chooses `"ALL"`, `"Trivia"`, or `"Memory"` in the game filter dropdown on the progress view.
+2. The system requests progress data for the current username using the selected game filter.
+3. The system retrieves the user's score records from progress storage.
+4. The system filters records by the selected game (case-insensitively, or keeps all if `"ALL"`), sorts them newest first by play time, formats each row, and updates the progress view.
+
+**Extensions:**
+- 2a. The filter value is null or blank: the system defaults the filter to `"ALL"`.
+- 3a. No active user is found (username is null or blank): the system displays `"No active user found."`.
+
+
+
+#### Use Case 3: Record Completed Game Score to Progress
+
+- **Primary actor:** Player (completing or ending a game)
+- **Supporting actor:** Progress Storage (`scores.csv` / `ViewProgressDataAccessInterface`)
+- **Preconditions:** A game session (`TriviaSession` or `MemoryGame`) is in progress.
+- **Trigger:** The player finishes a 10-question trivia quiz, or a memory game ends (win, loss from zero mistakes left, or quitting the game).
+- **Success outcome:** If a player is logged in, a `ScoreRecord` with the game name, score, max score, and current timestamp is saved to progress storage for later viewing.
+
+**Main success scenario (Trivia):**
+1. The player submits an answer that completes the 10-question trivia quiz.
+2. The system checks for the currently logged-in username.
+3. Because a logged-in username is present, the system creates a `ScoreRecord` for `"Trivia"` with the player's score, `10` as the max score, and the current timestamp, and appends it to progress storage.
+
+**Main success scenario (Memory):**
+1. A card selection causes the memory game to end (all pairs matched or zero mistakes remaining).
+2. The system checks that the game is over and has not already been recorded (`gameId` not yet recorded).
+3. If won, the system records a win on the memory `Progress` entity (`1 + mistakesLeft`) and sets the score to `1 + mistakesLeft`; otherwise, it records a loss on `Progress` and sets the score to `0` (with `maxScore` set to `11`).
+4. If a non-blank username is available and progress storage is configured, the system saves a `ScoreRecord` for `"Memory"` with the current timestamp and marks `gameId` as recorded.
+
+**Extensions:**
+- 2a. (Trivia) No player is logged in (username is null or blank): the quiz still completes normally, but no `ScoreRecord` is saved to progress storage.
+- 3a. (Memory) The `gameId` has already been recorded: the system skips recording a duplicate entry.
+- 4a. (Memory) No username is supplied or progress storage is null: in-memory `Progress` is still updated, while file/DAO score history persistence is skipped.
 
 ### User Authentication — Fatma
 - Register Player Account
